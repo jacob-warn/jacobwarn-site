@@ -1,0 +1,82 @@
+# jacobwarn.com - instructions for Claude
+
+This is the rebuild of Jacob Warn's personal site, jacobwarn.com, moving it off WordPress/Divi (hosted on 20i) to a hand-built site hosted on Cloudflare. It is also a test run: if it works well, Circular Design (Jacob's non-profit web agency) may offer the same set-up to charity clients.
+
+Read this whole file before starting work. Ask Jacob before anything you can't undo.
+
+## Who Jacob is (for copy on the site)
+
+- Social entrepreneur living in Barcelona (Can Collet, a co-living house he shares with 13 other people).
+- Runs Circular Design, a UK Community Interest Company building websites for charities.
+- Co-founder of the Gaza Food Project (funds community-led kitchens in Gaza).
+- Trustee, formerly Chair, of The Vegan Society.
+- Previously: Executive Director of Action for Education (schools for asylum-seeking young people in Greece), Strategic Lead of Europe Must Act, learning coordinator on Comic Relief's Across Borders programme, founder of the Global Solidarity Foundation. Co-founded The Poor Print at Oriel College, Oxford (2014). Studied English and Classics at Oxford.
+- Writing a book, working title 'How to stop hurting animals' (first draft done).
+- Writes 5 Bullet Friday, a fortnightly newsletter (via MailerLite). The Warn family records a Christmas song every year.
+- Never invent facts, quotes, dates, roles or testimonials. If something isn't confirmed here or on the old site, ask.
+
+## Writing style (all copy on the site is in Jacob's voice)
+
+- British English. Short spaced hyphens ( - ), never em or en dashes. Single quotation marks.
+- Warm, plain-spoken, wry and self-deprecating. Short paragraphs, concrete detail, soft hedging ('I think', 'perhaps').
+- Alliteration and wordplay welcome in headings and the newsletter, not forced.
+- Avoid corporate or AI-sounding phrasing ('delve', 'leverage', 'the long one lives on the About page' type lines). Jacob specifically flagged techy-sounding microcopy as not him.
+- Good examples from the prototype: 'I start good things. Some of them even work.' / 'For the long one, put the kettle on and head to my About page.' / 'Five ideas, every other Friday. Free, friendly and finished before your coffee goes cold.'
+
+## Design (approved - keep it)
+
+The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat it as the source of truth for look and behaviour.
+
+- Concept: 'Everything comes in fives' - the site behaves like a numbered edition. The homepage hero is the live issue number of the latest 5 Bullet Friday (currently 57) with a green highlighter stroke swiped through it. It must update automatically from the newest newsletter post.
+- Only two things are numbered: 'Me, in five' and 'This Friday's five'. Everything else gets its own marker (years, issue numbers).
+- Colours: paper #f5f3ec, ink #131513, green #75c577 (highlighter, never body text), deep green #1e5a37 (links), vermilion #ff4f2e (new-edition dot only). Panel fields: green, sky #dcebf2, deep sea #0b2230, velvet red #6e1f2b, ink. Dark mode via `light-dark()`.
+- Type: Schibsted Grotesk (headings, UI) + Newsreader (reading). No monospace.
+- Homepage: six full-colour panels (cover, Me in five, This Friday's five, deep sea feature 'A trillion ways to die', songs, Write to me). On wide screens vertical scroll drives a pinned horizontal track (`scripts/journey.js`), with page numbers bottom-right, arrow-key navigation and colour crossfade. Phones and reduced-motion users get a normal vertical stack. No scroll hijacking.
+- Signature motion: highlighter swipe on key phrases; odometer on the issue number; fish that scatter from the cursor; record sleeves that lift.
+- Easter eggs (keep): click the green fish to save it ('One fish saved. 999,999,999,999 to go.', remembered in localStorage, it reappears by the porch light); type 'warn' for Christmas mode (star-shaped snow, red stroke); console greeting pointing to Circular Design; tab title 'Come back - the fish miss you'.
+- Minimal lines and rules - colour changes do the dividing.
+- Photos: none in the prototype yet. Jacob will choose 3-4. The issue number is designed to show a photo through the letterforms later.
+
+## Tech decisions
+
+- Astro, static output only. Posts as Markdown in content collections with Zod schemas (title, slug, date, type: essay | newsletter | music, issue for newsletters, excerpt, lang, tags, cover, draft). Fields already match `prototype/data/posts.json`.
+- Plain CSS with tokens as custom properties and `@layer` (see `prototype/styles/`). No Tailwind, no UI framework, no heavy animation libraries. Ship little or no client JS beyond the prototype's scripts.
+- Hosting: Cloudflare Workers with static assets, connected to this repo with Workers Builds. `wrangler.jsonc` currently serves `./prototype`; switch `assets.directory` to `./dist` once Astro builds.
+- Self-host the fonts (woff2) in the real build.
+- Newsletter sign-up: a small Worker route (e.g. `/api/subscribe`) calling the MailerLite API. The API key goes in a Cloudflare secret, never in the repo or chat. Add Turnstile for spam.
+- Music videos: lightweight YouTube facade, not full embeds.
+- Analytics: Cloudflare Web Analytics (no cookie banner).
+
+## How changes are made
+
+- Never commit straight to `main`. Every change: new branch, pull request, Cloudflare preview URL, Jacob approves, squash-merge.
+- Content changes should only touch content and media folders. Keep design and content changes in separate pull requests.
+- Run the build and a link check before opening a pull request.
+- Long-term goal: Jacob (and later clients) email a change request, an agent makes it as a pull request, a preview link comes back by email, and it goes live only after approval.
+
+## Migration from WordPress
+
+- 99 posts on the old site: 57 '5 Bullet Friday' editions, 28 blog essays, 12 music posts; plus pages Bio, Meet (Google Calendar booking embed), Subscribe. Comments are closed.
+- Old URLs look like `/YYYY/MM/DD/slug/`, and categories `/category/blog/`, `/category/music/`, `/category/5-bullet-friday/`. Keep slugs. Add 301s in `_redirects` (e.g. `/:y/:m/:d/:slug/ /writing/:slug/ 301`), keep RSS at `/feed/`, add a sitemap and canonical URLs.
+- Pull content from the WordPress REST API (`/wp-json/wp/v2/posts`), use rendered content, convert to Markdown, download images and rewrite paths. Clean up Divi leftovers by hand where needed. If this environment can't reach jacobwarn.com, ask Jacob to export the content instead.
+- Spanish: the old site uses TranslatePress (`/es/`). Not decided yet whether Spanish launches with the new site - ask.
+- 5 Bullet Friday edition numbers: '57' was counted from the old archive. Confirm the real numbering with Jacob before relying on it.
+
+## DNS and email - do not break
+
+DNS for jacobwarn.com is on Cloudflare (moved from 20i on 9 Dec 2026). Email is Google Workspace; newsletters go through MailerLite.
+
+- Never change or proxy: MX (`smtp.google.com`), the SPF TXT (`v=spf1 include:_spf.google.com include:_spf.mlsend.com include:spf.stackmail.com -all`), `litesrv._domainkey` (MailerLite DKIM), the Google `ghs.googlehosted.com` CNAMEs, `ftp`, `autodiscover`.
+- All records are 'DNS only' for now. The website A/AAAA records still point to the WordPress site on 20i (185.151.30.139). Only switch jacobwarn.com to the new Worker when Jacob says go.
+- To do later: add Google DKIM (`google._domainkey`) and a DMARC record; tidy old `_xmpp-server` SRV and StackMail leftovers.
+
+## Build to-do list
+
+1. Set up Astro in the repo, port the prototype into components (the HTML has `<!-- component: Name -->` markers).
+2. Content collections and schema; migrate all posts and images.
+3. Generate the homepage lists and the issue number from content at build time.
+4. Edition page template (from `prototype/friday.html`), essay and music templates, archive pages.
+5. Redirects, sitemap, RSS, 404 page.
+6. MailerLite sign-up Worker.
+7. Spanish (if Jacob wants it at launch).
+8. Point `wrangler.jsonc` at `dist/`, test the preview thoroughly, then switch the domain with Jacob.
