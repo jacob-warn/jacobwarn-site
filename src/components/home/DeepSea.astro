@@ -1,0 +1,42 @@
+---
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts();
+const feature = posts.find(p => p.type === 'essay' && p.featured);
+const more = posts.filter(p => p.type === 'essay' && !p.featured).slice(0, 2);
+---
+<!-- panel 4: Deep sea -->
+<section class="panel p-sea" id="writing" aria-labelledby="sea-title"><i class="probe"></i>
+  <svg class="shoal" id="shoal" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <path id="fish" d="M0 4C3 0 9 0 12 4C9 8 3 8 0 4ZM11.5 4L16 .8V7.2Z"/>
+      <pattern id="school" width="46" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+        <use href="#fish" x="2" y="3" fill="#ecebe4" opacity=".26"/>
+        <use href="#fish" x="24" y="9" fill="#ecebe4" opacity=".14"/>
+        <use href="#fish" x="11" y="20" fill="#ecebe4" opacity=".2"/>
+        <use href="#fish" x="31" y="26" fill="#ecebe4" opacity=".1"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="800" fill="url(#school)"/>
+    <g id="swimmers"></g>
+  </svg>
+  <button class="goldfish" id="goldfish" type="button" aria-label="A green fish. Set it free?">
+    <svg viewBox="0 0 16 8" aria-hidden="true"><use href="#fish" fill="currentColor"/><circle cx="3" cy="3.4" r=".55" fill="#0b2230"/></svg>
+  </button>
+  <div class="wrap">
+    <p class="hello">A long read</p>
+    <h2 id="sea-title"><span class="hl" data-swipe>A trillion</span> ways to die</h2>
+    <p class="lede">An interactive story about the fish we never count. One of them is green. Can you save it?</p>
+    {feature && (
+      <div class="acts">
+        <a class="btn" href={feature.url}>Try the experiment <span aria-hidden="true">→</span></a>
+      </div>
+    )}
+    <p class="saved-note" id="saved-note" aria-live="polite"></p>
+    <div class="more">
+      <span>More long reads</span>
+      {more.map(p => <a href={p.url}>{p.shortTitle ?? p.title}</a>)}
+      <a href="https://jacobwarn.com/category/blog/">Every essay <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import Signup from '../Signup.astro';
+import { getLatestEdition, nextEditionDate, longDate } from '../../lib/posts';
+
+const latest = await getLatestEdition();
+const next = nextEditionDate(latest);
+---
+<!-- panel 1: Cover -->
+<section class="panel p-cover" id="cover" aria-labelledby="hero-title"><i class="probe"></i>
+  <div class="dots" data-depth=".75" aria-hidden="true"></div>
+  <div class="wrap">
+    <figure class="issue" data-depth=".85">
+      <div class="issue-num" id="odo" data-photo="https://jacobwarn.com/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-08-at-16.10.57-2.jpeg" aria-label={`Edition ${latest.issue}`}>{latest.issue}</div>
+      <figcaption>
+        <p class="sans"><span class="new-dot" aria-hidden="true"></span>Edition {latest.issue} of 5 Bullet Friday.{next && ` The next one lands on ${longDate(next, { weekday: true, year: false })}.`}</p>
+      </figcaption>
+    </figure>
+    <div>
+      <p class="hello">Hello, wonderful people.</p>
+      <h1 id="hero-title">I start good things. <span class="hl" data-swipe>Some of them even work.</span></h1>
+      <p class="lede">I'm Jacob, a social entrepreneur in Barcelona. Every other Friday I send out five small ideas for a better world - and you're very welcome to join in.</p>
+      <Signup id="email-hero" />
+    </div>
+  </div>
+</section>

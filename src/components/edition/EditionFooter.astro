@@ -1,0 +1,30 @@
+---
+import Signup from '../Signup.astro';
+import { getPosts, nextEditionDate, getLatestEdition, longDate, isoDate } from '../../lib/posts';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const posts = await getPosts();
+const latest = await getLatestEdition();
+const next = nextEditionDate(latest);
+const earlier = posts.filter(p => p.type === 'newsletter' && p.slug !== slug).slice(0, 6);
+---
+<!-- component: EditionFooter -->
+<section class="band edition-foot" aria-label="Subscribe and earlier editions">
+  <div class="wrap">
+    <Signup id="email-ed" label="Email address" heading="Get the next one in your inbox">
+      {next && `No. ${latest.issue! + 1} lands on ${longDate(next, { weekday: true, year: false })}. `}Free, fortnightly and fairly short.
+    </Signup>
+    <div>
+      <h2 style="font-size:var(--step-1);margin-bottom:12px">Earlier editions</h2>
+      <ul class="archive">
+        {earlier.map(p => (
+          <li><a href={p.url}>
+            <span class="no">{p.issue}</span>
+            <span><h3><span class="hl">{p.title}</span></h3><time datetime={isoDate(p.date)}>{longDate(p.date)}</time></span>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

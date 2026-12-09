@@ -1,0 +1,15 @@
+---
+/* Newsletter sign-up. Not connected yet: build step 6 adds the MailerLite Worker. */
+interface Props { id: string; label?: string; heading?: string }
+const { id, label = 'Your email address', heading } = Astro.props;
+---
+<!-- component: Signup -->
+<form class="signup" novalidate>
+  {heading && <h2 style="font-size:var(--step-1)">{heading}</h2>}
+  <label for={id} class="visually-hidden">{label}</label>
+  <div class="row">
+    <input id={id} type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+    <button type="submit">Subscribe</button>
+  </div>
+  <p class="note" aria-live="polite"><slot>Free, fortnightly and fairly short.</slot></p>
+</form>

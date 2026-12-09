@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { getLatestEdition } from '../lib/posts';
+
+const latest = await getLatestEdition();
+---
+<Base
+  title="About Jacob Warn"
+  description="Jacob Warn, in five chapters: words, Greece, learning across borders, building things, and now."
+  current="about"
+>
+<main>
+<!-- component: AboutHeader -->
+<section class="hero about-head" aria-labelledby="about-title">
+  <div class="wrap">
+    <div>
+      <div class="folio"><span>About</span><span>Barcelona</span><span>In five chapters</span></div>
+      <h1 id="about-title" style="margin-top:14px">Hello, I'm Jacob. I like <span class="hl" data-swipe>starting things</span> with good people.</h1>
+      <p class="lede">A storyteller, organiser and social entrepreneur. I've spent most of my working life in and around charities - running them, advising them and, lately, building their websites.</p>
+    </div>
+    <figure class="portrait" data-photo="https://jacobwarn.com/wp-content/uploads/2023/07/jacob.jpeg" data-alt="Jacob Warn">
+      <div class="fallback" aria-hidden="true">JW</div>
+      <figcaption>Jacob, mid-sentence</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- component: Chapters -->
+<section class="band" aria-label="Jacob's story in five chapters">
+  <div class="wrap chapters">
+    <article class="chapter">
+      <span class="n" aria-hidden="true">1</span>
+      <div>
+        <h2>Words first</h2>
+        <p>I studied English and Classics at Oxford, where a few of us launched The Poor Print, a student paper for Oriel College. It went on to celebrate six years and more than fifty issues - which taught me early that small, stubborn projects can outlast you.</p>
+        <p>I've been telling stories for good causes ever since. Happily, I no longer write like an undergraduate.</p>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <span class="n" aria-hidden="true">2</span>
+      <div>
+        <h2>Greece</h2>
+        <p>I was Executive Director of Action for Education, a charity running schools for asylum-seeking young people in Greece, and Strategic Lead of Europe Must Act, a pan-European campaign for refugee rights.</p>
+        <p>In March 2020 I spoke to the <a href="https://jacobwarn.com/2022/04/16/violence-in-the-aegean-bbc-world-service-interview/">BBC World Service</a> about violence in the Aegean, and wrote about <a href="https://jacobwarn.com/2022/04/15/greek-refugee-pushbacks-how-to-count-each-and-every-one-for-yourself/">how to count each pushback for yourself</a>.</p>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <span class="n" aria-hidden="true">3</span>
+      <div>
+        <h2>Learning across borders</h2>
+        <p>With Tanya Murphy, I coordinated learning on Comic Relief's Across Borders programme. I've also worked with Refugee Action and on Hewlett Packard's sustainability and impact programmes, helping organisations tell the story of their impact in ways people actually remember.</p>
+        <p>Along the way I've led and joined communities of practice including ChangemakerXchange and Aspen UK.</p>
+      </div>
+    </article>
+
+    <article class="chapter">
+      <span class="n" aria-hidden="true">4</span>
+      <div>
+        <h2>Building things (websites and kitchens)</h2>
+        <p>I founded the Global Solidarity Foundation, focused on climate action and refugee rights, and in 2023 we set up GSF Creations, a non-profit web agency. Today I run <a href="https://circulardesign.io/">Circular Design</a>, a Community Interest Company making better websites for charities.</p>
+        <p>I also co-founded the <a href="https://gazafoodproject.com/">Gaza Food Project</a>, which funds community-led kitchens in Gaza. This winter we're aiming for 500 plates of hot food.</p>
+      </div>
+    </article>
+
+    <article class="chapter" id="now">
+      <span class="n" aria-hidden="true">5</span>
+      <div>
+        <h2>Now</h2>
+        <p>I live in Barcelona at Can Collet, a co-living house I share with 13 other people (yes, really). I'm a trustee of The Vegan Society (and its former Chair), I've just finished the first draft of a book - working title <em>How to stop hurting animals</em> - and I'm studying AGI strategy with BlueDot Impact.</p>
+        <p>In between, I write <a href={latest.url}>5 Bullet Friday</a>, practise my Spanish and sing, loudly, with my family every Christmas.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- component: Ledger -->
+<section class="band ledger-band" aria-labelledby="started-title">
+  <div class="wrap">
+    <h2 id="started-title" style="margin-bottom:clamp(24px,4vw,40px)">Things I've started <span class="hl" data-swipe>(and a few I've handed on)</span></h2>
+    <div class="ledger">
+      <div>
+        <h3>Now</h3>
+        <ul>
+          <li><b>Circular Design</b><span>Non-profit web agency (a CIC)</span><em class="y">Runs it</em></li>
+          <li><b>Gaza Food Project</b><span>Community-led kitchens in Gaza</span><em class="y">Co-founder</em></li>
+          <li><b>The Vegan Society</b><span>UK charity, founded 1944</span><em class="y">Trustee</em></li>
+          <li><b>5 Bullet Friday</b><span>Fortnightly newsletter</span><em class="y num">{latest.issue} editions</em></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Before</h3>
+        <ul>
+          <li><b>Action for Education</b><span>Schools for asylum-seeking young people in Greece</span><em class="y">Exec. Director</em></li>
+          <li><b>Europe Must Act</b><span>Pan-European campaign for refugee rights</span><em class="y">Strategic Lead</em></li>
+          <li><b>Global Solidarity Foundation</b><span>Climate action and refugee rights</span><em class="y">Founder</em></li>
+          <li><b>The Poor Print</b><span>Student paper at Oriel College, Oxford</span><em class="y num">2014</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<SiteFooter />
+</Base>

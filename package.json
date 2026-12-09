@@ -1,0 +1,19 @@
+{
+  "name": "jacobwarn-site",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "check:links": "node tools/check-links.mjs",
+    "test": "npm run build && npm run check:links"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.1"
+  }
+}

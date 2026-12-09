@@ -1,0 +1,22 @@
+---
+import { getLatestEdition } from '../lib/posts';
+
+interface Props { current?: 'fridays' | 'about'; home?: boolean }
+const { current, home = false } = Astro.props;
+const latest = await getLatestEdition();
+const h = home ? '' : '/'; // on the homepage, section links stay on the page
+---
+<!-- component: SiteHeader -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href={home ? '#cover' : '/'}>Jacob Warn</a>
+    <nav class="nav" aria-label="Main">
+      <a href={latest.url} aria-current={current === 'fridays' ? 'page' : undefined}>Fridays</a>
+      <a href={`${h}#writing`}>Writing</a>
+      <a href={`${h}#songs`}>Music</a>
+      <a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>About</a>
+      <a href="https://jacobwarn.com/meet/">Meet</a>
+      <a class="lang" href="https://jacobwarn.com/es/" hreflang="es" lang="es">Español</a>
+    </nav>
+  </div>
+</header>

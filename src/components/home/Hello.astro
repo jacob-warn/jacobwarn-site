@@ -1,0 +1,14 @@
+---
+import WriteToMe from '../WriteToMe.astro';
+---
+<!-- panel 6: Write to me -->
+<section class="panel p-hello" id="hello" aria-labelledby="hello-title"><i class="probe"></i>
+  <div class="porch" data-depth=".7" aria-hidden="true"></div>
+  <svg class="homefish" id="homefish" viewBox="0 0 16 8" aria-hidden="true"><path d="M0 4C3 0 9 0 12 4C9 8 3 8 0 4ZM11.5 4L16 .8V7.2Z" fill="currentColor"/></svg>
+  <div class="wrap">
+    <WriteToMe>
+      <p class="lede" slot="lede">I'm off most social media, so email really is the best way to say hello - ideas, feedback and things for the next edition all welcome.</p>
+      <Fragment slot="psst">Psst - this page has a few secrets. One of them swims.</Fragment>
+    </WriteToMe>
+  </div>
+</section>

@@ -41,11 +41,20 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 
 - Astro, static output only. Posts as Markdown in content collections with Zod schemas (title, slug, date, type: essay | newsletter | music, issue for newsletters, excerpt, lang, tags, cover, draft). Fields already match `prototype/data/posts.json`.
 - Plain CSS with tokens as custom properties and `@layer` (see `prototype/styles/`). No Tailwind, no UI framework, no heavy animation libraries. Ship little or no client JS beyond the prototype's scripts.
-- Hosting: Cloudflare Workers with static assets, connected to this repo with Workers Builds. `wrangler.jsonc` currently serves `./prototype`; switch `assets.directory` to `./dist` once Astro builds.
-- Self-host the fonts (woff2) in the real build.
+- Hosting: Cloudflare Workers with static assets, connected to this repo with Workers Builds. `wrangler.jsonc` serves `./dist` and runs `npm run build` itself before each deploy.
+- Fonts are self-hosted in `public/fonts/` (woff2, latin and latin-ext), declared in `src/styles/fonts.css`.
 - Newsletter sign-up: a small Worker route (e.g. `/api/subscribe`) calling the MailerLite API. The API key goes in a Cloudflare secret, never in the repo or chat. Add Turnstile for spam.
 - Music videos: lightweight YouTube facade, not full embeds.
 - Analytics: Cloudflare Web Analytics (no cookie banner).
+
+## Where things live
+
+- `src/content/posts/` - one Markdown file per post. Schema in `src/content.config.ts`.
+- `src/data/legacy-posts.json` - temporary: posts not yet migrated, linking to the old site. Delete once the WordPress migration lands.
+- `src/lib/posts.ts` - the single list of posts every page uses; `src/lib/rehype-bullets.mjs` turns an edition's `##` headings into numbered bullets.
+- `src/components/` - one file per `<!-- component: -->` marker from the prototype (`home/` holds the six panels).
+- `src/styles/` and `src/scripts/` - the prototype's CSS and JS, moved across.
+- `tools/check-links.mjs` - the link check (`npm test` runs build and link check).
 
 ## How changes are made
 
@@ -79,4 +88,4 @@ DNS for jacobwarn.com is on Cloudflare (moved from 20i on 9 Dec 2026). Email is 
 5. Redirects, sitemap, RSS, 404 page.
 6. MailerLite sign-up Worker.
 7. Spanish (if Jacob wants it at launch).
-8. Point `wrangler.jsonc` at `dist/`, test the preview thoroughly, then switch the domain with Jacob.
+8. Test the preview thoroughly, then switch the domain with Jacob.
