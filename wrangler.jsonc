@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker that serves the site as static files.
+  // For now it serves the prototype; the Astro build will switch this to ./dist.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jacobwarn-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./prototype",
+    "not_found_handling": "404-page"
+  }
+}
