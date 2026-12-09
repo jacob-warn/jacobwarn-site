@@ -1,0 +1,60 @@
+@layer reset {
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  body, h1, h2, h3, h4, p, ol, ul, figure, blockquote { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  img, svg { display: block; max-width: 100%; }
+  button, input { font: inherit; color: inherit; }
+}
+
+@layer base {
+  html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--step-0)/1.6 var(--serif);
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3 { font-family: var(--sans); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: var(--step-2); }
+  h3 { font-size: var(--step-1); line-height: 1.2; }
+  p { text-wrap: pretty; }
+  a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 3px; }
+  ::selection { background: var(--green); color: #131513; }
+
+  .wrap { max-width: var(--max); margin-inline: auto; }
+  .band { padding: clamp(48px, 7vw, 104px) var(--gutter); }
+  .sans { font-family: var(--sans); }
+  .muted { color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Folio: the small running line that marks every page like an edition */
+  .folio { font: 600 .8125rem/1.4 var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; display: flex; flex-wrap: wrap; gap: .25em .6em; }
+  .folio span + span::before { content: "·"; margin-right: .6em; color: var(--rule); }
+
+  /* Section head: title left, a plain-language aside right */
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 32px; margin-bottom: clamp(28px, 4vw, 48px); }
+  .section-head p { font: 500 1rem/1.5 var(--sans); color: var(--muted); max-width: 34ch; }
+
+  /* Cross-page morph of the issue number, where supported */
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    @view-transition { navigation: none; }
+  }
+}
+
+@layer utilities {
+  /* The signature: a highlighter swipe, drawn once as the words arrive */
+  .hl {
+    background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 0% 58%;
+    padding-inline: .08em; margin-inline: -.08em;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+    transition: background-size var(--swipe) var(--ease);
+  }
+  .hl.is-in, .no-js .hl { background-size: 100% 58%; }
+  @media (prefers-reduced-motion: reduce) { .hl { background-size: 100% 58%; } }
+}

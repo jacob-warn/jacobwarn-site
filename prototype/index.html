@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacob Warn</title>
+<meta name="claude:search" content="A redesigned personal website for a social entrepreneur and newsletter writer, shown as a working prototype. On wide screens the homepage slides sideways through six full-colour panels like the sections of a magazine; on phones they stack. Visitors read the latest numbered newsletter edition, try an essay about fish, browse family Christmas songs and sign up by email. It has a giant issue number with a green highlighter stroke and a few hidden surprises.">
+<meta name="description" content="Jacob Warn - social entrepreneur in Barcelona. Home of 5 Bullet Friday, five social ideas every other Friday.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%2375c577'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/journey.css">
+<link rel="stylesheet" href="styles/eggs.css">
+</head>
+<body class="home">
+
+<!-- component: SiteHeader -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#cover">Jacob Warn</a>
+    <nav class="nav" aria-label="Main">
+      <a href="friday.html">Fridays</a>
+      <a href="#writing">Writing</a>
+      <a href="#songs">Music</a>
+      <a href="about.html">About</a>
+      <a href="https://jacobwarn.com/meet/">Meet</a>
+      <a class="lang" href="https://jacobwarn.com/es/" hreflang="es" lang="es">Español</a>
+    </nav>
+  </div>
+</header>
+
+<main class="journey" id="journey" style="--n:6">
+ <div class="track" id="track">
+  <div class="rail" id="rail">
+
+  <!-- panel 1: Cover -->
+  <section class="panel p-cover" id="cover" aria-labelledby="hero-title"><i class="probe"></i>
+    <div class="dots" data-depth=".75" aria-hidden="true"></div>
+    <div class="wrap">
+      <figure class="issue" data-depth=".85">
+        <div class="issue-num" id="odo" data-issue data-photo="https://jacobwarn.com/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-08-at-16.10.57-2.jpeg" aria-label="Edition 57">57</div>
+        <figcaption>
+          <p class="sans"><span class="new-dot" aria-hidden="true"></span>Edition 57 of 5 Bullet Friday. The next one lands on Friday 18 December.</p>
+        </figcaption>
+      </figure>
+      <div>
+        <p class="hello">Hello, wonderful people.</p>
+        <h1 id="hero-title">I start good things. <span class="hl" data-swipe>Some of them even work.</span></h1>
+        <p class="lede">I'm Jacob, a social entrepreneur in Barcelona. Every other Friday I send out five small ideas for a better world - and you're very welcome to join in.</p>
+        <form class="signup" novalidate>
+          <label for="email-hero" class="visually-hidden">Your email address</label>
+          <div class="row">
+            <input id="email-hero" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+          <p class="note" aria-live="polite">Free, fortnightly and fairly short.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- panel 2: Me, in five -->
+  <section class="panel p-me" id="me" aria-labelledby="me-title"><i class="probe"></i>
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="me-title">Me, in five</h2>
+        <p>The short version, for busy people. For the long one, put the kettle on and head to <a href="about.html">my About page</a>.</p>
+      </div>
+      <ol class="fives" data-depth="1.12">
+        <li><a href="https://circulardesign.io/"><span class="n">1</span><h3>Circular Design</h3><p>A non-profit web agency. Better websites for good causes.</p></a></li>
+        <li><a href="https://gazafoodproject.com/"><span class="n">2</span><h3>Gaza Food Project</h3><p>Hot meals through community-led kitchens. 500 plates this winter.</p></a></li>
+        <li><a href="https://www.vegansociety.com/"><span class="n">3</span><h3>The Vegan Society</h3><p>Trustee, and once Chair, of the charity that coined 'vegan'.</p></a></li>
+        <li><a href="about.html#now"><span class="n">4</span><h3>A book</h3><p><em>How to stop hurting animals.</em> Draft one: done. Polishing: ongoing.</p></a></li>
+        <li><a href="#songs"><span class="n">5</span><h3>A Christmas song</h3><p>Every year, with my family. Nobody has asked us to stop.</p></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- panel 3: This Friday's five -->
+  <section class="panel p-friday" id="friday" aria-labelledby="friday-title"><i class="probe"></i>
+    <div class="sun" data-depth=".6" aria-hidden="true"></div>
+    <svg class="roofs" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="currentColor"><path d="M0 200 L0 111 L90 111 L90 62 L150 62 L150 66 L210 66 L210 77 L320 77 L320 76 L450 76 L450 102 L510 102 L510 56 L640 56 L640 59 L700 59 L700 77 L790 77 L790 91 L920 91 L920 117 L1000 117 L1000 83 L1080 83 L1080 58 L1140 58 L1140 62 L1250 62 L1250 56 L1360 56 L1360 92 L1450 92 L1440 200Z"/><path d="M16 111V65M4 77H28M8 87H24" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="109" y="36" width="26" height="26" rx="3"/><rect x="113" y="32" width="18" height="5" rx="2"/><rect x="161" y="40" width="26" height="26" rx="3"/><rect x="165" y="36" width="18" height="5" rx="2"/><rect x="225" y="51" width="26" height="26" rx="3"/><rect x="229" y="47" width="18" height="5" rx="2"/><rect x="402" y="50" width="26" height="26" rx="3"/><rect x="406" y="46" width="18" height="5" rx="2"/><rect x="461" y="84" width="8" height="18"/><rect x="473" y="90" width="8" height="12"/><path d="M548 56V10M536 22H560M540 32H556" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="717" y="51" width="26" height="26" rx="3"/><rect x="721" y="47" width="18" height="5" rx="2"/><rect x="885" y="73" width="8" height="18"/><rect x="897" y="79" width="8" height="12"/><rect x="968" y="99" width="8" height="18"/><rect x="980" y="105" width="8" height="12"/><rect x="1032" y="57" width="26" height="26" rx="3"/><rect x="1036" y="53" width="18" height="5" rx="2"/><rect x="1093" y="32" width="26" height="26" rx="3"/><rect x="1097" y="28" width="18" height="5" rx="2"/><path d="M1190 62V16M1178 28H1202M1182 38H1198" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="1381" y="66" width="26" height="26" rx="3"/><rect x="1385" y="62" width="18" height="5" rx="2"/><path d="M1032 200V40l9-32 9 32V200Z"/><path d="M1062 200V58l8-28 8 28V200Z"/></svg>
+    <div class="wrap">
+      <div>
+        <h2 id="friday-title">This Friday's <span class="hl" data-swipe>five</span></h2>
+        <p class="lede">Five ideas, every other Friday. Free, friendly and finished before your coffee goes cold.</p>
+        <form class="signup" novalidate>
+          <label for="email-fri" class="visually-hidden">Your email address</label>
+          <div class="row">
+            <input id="email-fri" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <button type="submit">Subscribe</button>
+          </div>
+          <p class="note" aria-live="polite">Or <a href="friday.html">read edition 57 first</a> - no pressure.</p>
+        </form>
+      </div>
+      <ol class="leads" data-depth="1.12">
+        <li><span class="i">1.</span><a href="friday.html">AI 2040, a choose-your-own future</a></li>
+        <li><span class="i">2.</span><a href="friday.html">Winter gifts for Gaza</a></li>
+        <li><span class="i">3.</span><a href="friday.html">Why I've finally moved to Signal</a></li>
+        <li><span class="i">4.</span><a href="friday.html">Hope over horror, from Animal Think Tank</a></li>
+        <li><span class="i">5.</span><a href="friday.html">My book's first draft (it's done!)</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- panel 4: Deep sea -->
+  <section class="panel p-sea" id="writing" aria-labelledby="sea-title"><i class="probe"></i>
+    <svg class="shoal" id="shoal" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <path id="fish" d="M0 4C3 0 9 0 12 4C9 8 3 8 0 4ZM11.5 4L16 .8V7.2Z"/>
+        <pattern id="school" width="46" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+          <use href="#fish" x="2" y="3" fill="#ecebe4" opacity=".26"/>
+          <use href="#fish" x="24" y="9" fill="#ecebe4" opacity=".14"/>
+          <use href="#fish" x="11" y="20" fill="#ecebe4" opacity=".2"/>
+          <use href="#fish" x="31" y="26" fill="#ecebe4" opacity=".1"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="800" fill="url(#school)"/>
+      <g id="swimmers"></g>
+    </svg>
+    <button class="goldfish" id="goldfish" type="button" aria-label="A green fish. Set it free?">
+      <svg viewBox="0 0 16 8" aria-hidden="true"><use href="#fish" fill="currentColor"/><circle cx="3" cy="3.4" r=".55" fill="#0b2230"/></svg>
+    </button>
+    <div class="wrap">
+      <p class="hello">A long read</p>
+      <h2 id="sea-title"><span class="hl" data-swipe>A trillion</span> ways to die</h2>
+      <p class="lede">An interactive story about the fish we never count. One of them is green. Can you save it?</p>
+      <div class="acts">
+        <a class="btn" href="https://jacobwarn.com/2025/12/19/a-trillion-ways-to-die-an-interactive-story-telling-experiment/">Try the experiment <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="saved-note" id="saved-note" aria-live="polite"></p>
+      <div class="more">
+        <span>More long reads</span>
+        <a href="https://jacobwarn.com/2026/01/29/welcome-to-can-collet-life-in-barcelona/">Welcome to Can Collet - life in Barcelona</a>
+        <a href="https://jacobwarn.com/2026/01/09/welcome-to-the-land-of-oz-an-anti-speciesist-review-of-wicked-for-good/">An anti-speciesist review of Wicked</a>
+        <a href="https://jacobwarn.com/category/blog/">Every essay <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- panel 5: Songs -->
+  <section class="panel p-songs" id="songs" aria-labelledby="songs-title"><i class="probe"></i>
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="songs-title">Nine Christmases <span class="hl" data-swipe>and counting</span></h2>
+        <p>Nine years running, and the family still haven't staged an intervention. Grab a mince pie (vegan, naturally) and press play.</p>
+      </div>
+      <div class="fan" data-list="fan" data-depth="1.15"></div>
+      <p class="all"><a href="https://jacobwarn.com/category/music/">Hear them all <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- panel 6: Write to me -->
+  <section class="panel p-hello" id="hello" aria-labelledby="hello-title"><i class="probe"></i>
+    <div class="porch" data-depth=".7" aria-hidden="true"></div>
+    <svg class="homefish" id="homefish" viewBox="0 0 16 8" aria-hidden="true"><path d="M0 4C3 0 9 0 12 4C9 8 3 8 0 4ZM11.5 4L16 .8V7.2Z" fill="currentColor"/></svg>
+    <div class="wrap">
+      <h2 id="hello-title">Write to me</h2>
+      <p class="lede">I'm off most social media, so email really is the best way to say hello - ideas, feedback and things for the next edition all welcome.</p>
+      <a class="mail" href="mailto:hello@jacobwarn.com">hello@jacobwarn.com</a>
+      <div class="acts">
+        <button class="btn" type="button" data-copy="hello@jacobwarn.com">Copy address</button>
+        <a class="btn ghost" href="https://jacobwarn.com/meet/">Book a call</a>
+      </div>
+      <div class="small">
+        <span>© <span data-year>2026</span> Jacob Warn · Made in Barcelona · Design preview, version 2</span>
+        <span>Psst - this page has a few secrets. One of them swims.</span>
+      </div>
+    </div>
+  </section>
+
+  </div>
+ </div>
+</main>
+
+<nav class="pager" id="pager" aria-label="Pages">
+  <span>No. 57 · p. <b id="pg">1</b> of 6</span>
+  <ol>
+    <li><button type="button" data-go="0" aria-label="Cover">1</button></li>
+    <li><button type="button" data-go="1" aria-label="Me, in five">2</button></li>
+    <li><button type="button" data-go="2" aria-label="This Friday's five">3</button></li>
+    <li><button type="button" data-go="3" aria-label="A trillion ways to die">4</button></li>
+    <li><button type="button" data-go="4" aria-label="Songs">5</button></li>
+    <li><button type="button" data-go="5" aria-label="Write to me">6</button></li>
+  </ol>
+</nav>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<script src="scripts/site.js"></script>
+<script src="scripts/journey.js"></script>
+<script src="scripts/eggs.js"></script>
+</body>
+</html>
