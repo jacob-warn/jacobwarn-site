@@ -54,6 +54,7 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - `src/lib/posts.ts` - the single list of posts every page uses; `src/lib/rehype-bullets.mjs` turns an edition's `##` headings into numbered bullets.
 - `src/components/` - one file per `<!-- component: -->` marker from the prototype (`home/` holds the six panels).
 - `src/styles/` and `src/scripts/` - the prototype's CSS and JS, moved across.
+- `worker/index.js` - the only server code: `/api/subscribe` adds people to the '5 Bullet Friday' group in MailerLite (found by name). Secrets `MAILERLITE_API_KEY` and `TURNSTILE_SECRET_KEY` live in Cloudflare; the public Turnstile site key goes in `src/data/site.ts`.
 - `tools/check-links.mjs` - the link check (`npm test` runs build and link check).
 
 ## How changes are made

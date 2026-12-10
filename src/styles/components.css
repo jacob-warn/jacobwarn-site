@@ -99,6 +99,10 @@ body > main { transition: transform 600ms var(--spring), opacity 300ms; transfor
 .signup button:hover, .btn:hover { background: var(--link); color: #fff; }
 .signup .note { font: 500 .875rem/1.45 var(--sans); color: var(--muted); }
 .signup .note[data-state=done] { color: var(--ink); }
+.signup .note[data-state=error] { color: var(--ink); font-weight: 700; }
+.signup .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.signup .ts:empty { display: none; }
+.signup[aria-busy=true] button { opacity: .6; cursor: progress; }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: var(--paper); }
 
