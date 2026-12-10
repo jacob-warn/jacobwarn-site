@@ -1,0 +1,25 @@
+---
+import Signup from '../Signup.astro';
+import { getLatestEdition } from '../../lib/posts';
+
+/* The five one-liners come from the latest edition's `leads` frontmatter. */
+const latest = await getLatestEdition();
+const leads = latest.leads ?? [];
+---
+<!-- panel 3: This Friday's five -->
+<section class="panel p-friday" id="friday" aria-labelledby="friday-title"><i class="probe"></i>
+  <div class="sun" data-depth=".6" aria-hidden="true"></div>
+  <svg class="roofs" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" fill="currentColor"><path d="M0 200 L0 111 L90 111 L90 62 L150 62 L150 66 L210 66 L210 77 L320 77 L320 76 L450 76 L450 102 L510 102 L510 56 L640 56 L640 59 L700 59 L700 77 L790 77 L790 91 L920 91 L920 117 L1000 117 L1000 83 L1080 83 L1080 58 L1140 58 L1140 62 L1250 62 L1250 56 L1360 56 L1360 92 L1450 92 L1440 200Z"/><path d="M16 111V65M4 77H28M8 87H24" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="109" y="36" width="26" height="26" rx="3"/><rect x="113" y="32" width="18" height="5" rx="2"/><rect x="161" y="40" width="26" height="26" rx="3"/><rect x="165" y="36" width="18" height="5" rx="2"/><rect x="225" y="51" width="26" height="26" rx="3"/><rect x="229" y="47" width="18" height="5" rx="2"/><rect x="402" y="50" width="26" height="26" rx="3"/><rect x="406" y="46" width="18" height="5" rx="2"/><rect x="461" y="84" width="8" height="18"/><rect x="473" y="90" width="8" height="12"/><path d="M548 56V10M536 22H560M540 32H556" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="717" y="51" width="26" height="26" rx="3"/><rect x="721" y="47" width="18" height="5" rx="2"/><rect x="885" y="73" width="8" height="18"/><rect x="897" y="79" width="8" height="12"/><rect x="968" y="99" width="8" height="18"/><rect x="980" y="105" width="8" height="12"/><rect x="1032" y="57" width="26" height="26" rx="3"/><rect x="1036" y="53" width="18" height="5" rx="2"/><rect x="1093" y="32" width="26" height="26" rx="3"/><rect x="1097" y="28" width="18" height="5" rx="2"/><path d="M1190 62V16M1178 28H1202M1182 38H1198" stroke="currentColor" stroke-width="2.5" fill="none"/><rect x="1381" y="66" width="26" height="26" rx="3"/><rect x="1385" y="62" width="18" height="5" rx="2"/><path d="M1032 200V40l9-32 9 32V200Z"/><path d="M1062 200V58l8-28 8 28V200Z"/></svg>
+  <div class="wrap">
+    <div>
+      <h2 id="friday-title">This Friday's <span class="hl" data-swipe>five</span></h2>
+      <p class="lede">Five ideas, every other Friday. Free, friendly and finished before your coffee goes cold.</p>
+      <Signup id="email-fri">Or <a href={latest.url}>read edition {latest.issue} first</a> - no pressure.</Signup>
+    </div>
+    <ol class="leads" data-depth="1.12">
+      {leads.map((lead, i) => (
+        <li><span class="i">{i + 1}.</span><a href={`${latest.url}#bullet-${i + 1}`}>{lead}</a></li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu B - Colour cards</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); }
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f3ec, #121412); --paper-2: light-dark(#ecebe2, #1a1d1a);
+  --ink: light-dark(#131513, #ecebe4); --muted: light-dark(#585d56, #a6aaa1);
+  --green: #75c577; --hl: light-dark(#75c577, rgb(117 197 119 / .42)); --signal: #ff4f2e;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; --serif: "Newsreader", Georgia, serif;
+  --gutter: 20px; --spring: cubic-bezier(.32, .72, 0, 1); --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--serif); -webkit-font-smoothing: antialiased; }
+a { color: inherit; } ul { list-style: none; }
+.hl { background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 0% 58%; padding-inline: .08em; margin-inline: -.08em; transition: background-size 520ms var(--ease); }
+
+/* ---------- header ---------- */
+.site-header { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; height: 60px; padding: 0 var(--gutter); background: var(--paper); }
+.brand { font: 800 1.1875rem/1 var(--sans); letter-spacing: -.02em; text-decoration: none; display: inline-flex; align-items: center; gap: .45em; }
+.brand::before { content: ""; width: .62em; height: .62em; border-radius: 50%; background: var(--green); }
+.toggle { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 4px 0 14px; border: 0; background: none; color: var(--ink); font: 700 1rem/1 var(--sans); cursor: pointer; text-decoration: none; }
+/* the icon: five little colour fields, one per page of the homepage */
+.fives { display: grid; gap: 2px; width: 22px; }
+.fives i { height: 3px; border-radius: 2px; transition: transform 460ms var(--spring), opacity 200ms; }
+.fives i:nth-child(1) { background: #9cc9de; } .fives i:nth-child(2) { background: #0b2230; } .fives i:nth-child(3) { background: #6e1f2b; }
+.fives i:nth-child(4) { background: var(--green); } .fives i:nth-child(5) { background: var(--ink); }
+.fives i:nth-child(2) { transform: scaleX(.75); } .fives i:nth-child(4) { transform: scaleX(.6); }
+.toggle:hover .fives i { transform: none; }
+.fives i { transform-origin: center; }
+.toggle[aria-expanded=true] .fives i { transform: scaleX(0); opacity: 0; }
+.toggle[aria-expanded=true] .fives i:nth-child(2) { transform: translateY(5px) rotate(45deg); opacity: 1; background: var(--ink); }
+.toggle[aria-expanded=true] .fives i:nth-child(4) { transform: translateY(-5px) rotate(-45deg); opacity: 1; background: var(--ink); }
+.toggle .lbl { display: grid; text-align: right; } .toggle .lbl > * { grid-area: 1/1; transition: opacity 200ms, transform 300ms var(--spring); }
+.toggle .shut { opacity: 0; transform: translateY(6px); }
+.toggle[aria-expanded=true] .open { opacity: 0; transform: translateY(-6px); }
+.toggle[aria-expanded=true] .shut { opacity: 1; transform: none; }
+.js .nojs-link, .no-js button.toggle { display: none; }
+
+/* ---------- the sheet ---------- */
+.sheet { position: fixed; inset: 60px 0 0; z-index: 20; display: flex; flex-direction: column; background: var(--paper); visibility: hidden; transition: visibility 0s 700ms; }
+.sheet.is-open, .sheet:target { visibility: visible; transition: none; }
+.cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px var(--gutter) 22px; opacity: 0; transition: opacity 300ms var(--ease); }
+.is-open .cta, .sheet:target .cta { opacity: 1; transition-delay: 200ms; }
+.cta p { font: 500 .9375rem/1.3 var(--sans); color: var(--muted); max-width: 26ch; }
+.cta p b { color: var(--ink); font-weight: 700; display: block; }
+.btn { display: inline-flex; align-items: center; height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 .9375rem/1 var(--sans); text-decoration: none; white-space: nowrap; }
+
+.cards { flex: 1; display: flex; flex-direction: column; }
+.cards li { flex: 1; display: flex; margin-top: -26px; transform: translateY(105vh); transition: transform 760ms var(--spring); }
+.cards li:first-child { margin-top: 0; }
+.is-open .cards li, .sheet:target .cards li { transform: none; }
+.is-open .cards li:nth-child(2) { transition-delay: 35ms } .is-open .cards li:nth-child(3) { transition-delay: 70ms }
+.is-open .cards li:nth-child(4) { transition-delay: 105ms } .is-open .cards li:nth-child(5) { transition-delay: 140ms }
+.cards li:nth-child(1) { transition-delay: 140ms } .cards li:nth-child(2) { transition-delay: 105ms } .cards li:nth-child(3) { transition-delay: 70ms } .cards li:nth-child(4) { transition-delay: 35ms }
+.cards a { --hl: rgb(117 197 119 / .55); flex: 1; display: grid; grid-template-columns: 1fr auto; align-content: start; gap: 4px 12px; padding: 20px var(--gutter) 40px; border-radius: 26px 26px 0 0; background: var(--bg); color: var(--fg); text-decoration: none; -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 -10px 24px -14px rgb(0 0 0 / .35); transition: transform 360ms var(--spring); }
+.cards a:active { transform: translateY(-6px); }
+.f-sky   { --bg: light-dark(#dcebf2, #0f1d29); --fg: light-dark(#131513, #e6eef2); --hl: light-dark(#75c577, rgb(117 197 119 / .5)) !important; }
+.f-sea   { --bg: #0b2230; --fg: #ecebe4; }
+.f-red   { --bg: #6e1f2b; --fg: #f6e9e4; --hl: rgb(255 236 228 / .22) !important; }
+.f-green { --bg: light-dark(#75c577, #24553a); --fg: light-dark(#131513, #eef3ea); --hl: light-dark(#f5f3ec, rgb(245 243 236 / .2)) !important; }
+.f-ink   { --bg: light-dark(#131513, #000); --fg: #ecebe4; }
+.cards .w { font: 800 2.375rem/1 var(--sans); letter-spacing: -.045em; justify-self: start; }
+.cards .d { grid-column: 1; font: italic 400 1rem/1.3 var(--serif); opacity: .78; }
+.cards .go { grid-row: 1 / span 2; grid-column: 2; align-self: start; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px currentColor; font: 700 1.125rem/1 var(--sans); transition: transform 360ms var(--spring), background 200ms; }
+.cards .issue { grid-row: 1 / span 2; grid-column: 2; font: 900 2.75rem/.85 var(--sans); letter-spacing: -.06em; text-align: right; }
+.cards .issue small { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font: 700 .75rem/1 var(--sans); letter-spacing: 0; margin-bottom: 6px; }
+.cards .issue small i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+.cards a:hover .hl, .cards a:focus-visible .hl, .cards a:active .hl, .cards a[aria-current=page] .hl { background-size: 100% 58%; }
+.cards a:hover .go, .cards a:focus-visible .go { transform: translateX(4px); background: color-mix(in oklab, currentColor 14%, transparent); }
+.cards a:focus-visible { outline: 3px solid var(--green); outline-offset: -6px; }
+.here { font: 700 .75rem/1 var(--sans); letter-spacing: .02em; opacity: .7; margin-left: 8px; vertical-align: .55em; }
+
+/* page behind scales back a touch, like a sheet over an app */
+main { transition: transform 600ms var(--spring), opacity 300ms; transform-origin: 50% 0; }
+.open-menu main { transform: scale(.96); opacity: .4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cards li, .is-open .cards li { transform: none; transition: none; }
+  .sheet { opacity: 0; transition: opacity 200ms, visibility 0s 200ms; } .sheet.is-open { opacity: 1; transition: opacity 200ms; }
+  .open-menu main { transform: none; }
+}
+
+/* page behind */
+main { padding: 26px var(--gutter) 60px; }
+.num { position: relative; isolation: isolate; font: 900 13.5rem/.8 var(--sans); letter-spacing: -.075em; margin-left: -.05em; }
+.num::before { content: ""; position: absolute; z-index: -1; left: -2%; right: 8%; top: 38%; height: 26%; background: var(--green); border-radius: 4px 14px 6px 18px / 10px 6px 14px 8px; transform: rotate(-2.2deg); }
+.cap { font: 500 .9375rem/1.4 var(--sans); margin: 18px 0 26px; }
+.cap i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--signal); margin-right: 6px; }
+main h1 { font: 800 2.25rem/1.02 var(--sans); letter-spacing: -.035em; margin: 10px 0 16px; }
+main h1 .hl { background-size: 100% 58%; }
+.hello { font: 700 1rem/1 var(--sans); }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#">Jacob Warn</a>
+  <a class="toggle nojs-link" href="#menu">Menu</a>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="menu">
+    <span class="lbl"><span class="open">Menu</span><span class="shut" aria-hidden="true">Close</span></span>
+    <span class="fives" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+</header>
+
+<nav class="sheet" id="menu" aria-label="Main">
+  <div class="cta"><p><b>Never miss a Friday.</b>Free, friendly and fortnightly.</p><a class="btn" href="#">Subscribe</a></div>
+  <ul class="cards">
+    <li><a class="f-sky" href="#" aria-current="page"><span class="w"><span class="hl">Fridays</span></span><span class="issue"><small><i></i>Latest</small>57</span><span class="d">Super-intelligence, Signal and a sea of plates</span></a></li>
+    <li><a class="f-sea" href="#"><span class="w"><span class="hl">Writing</span></span><span class="go" aria-hidden="true">→</span><span class="d">The longer thoughts, with the kettle on</span></a></li>
+    <li><a class="f-red" href="#"><span class="w"><span class="hl">Music</span></span><span class="go" aria-hidden="true">→</span><span class="d">Including the family Christmas song</span></a></li>
+    <li><a class="f-green" href="#"><span class="w"><span class="hl">About</span></span><span class="go" aria-hidden="true">→</span><span class="d">Me, in rather more than five</span></a></li>
+    <li><a class="f-ink" href="#"><span class="w"><span class="hl">Meet</span></span><span class="go" aria-hidden="true">→</span><span class="d">Book a chat in my calendar</span></a></li>
+  </ul>
+</nav>
+
+<main id="main">
+  <div class="num" aria-label="Edition 57">57</div>
+  <p class="cap"><i></i>Edition 57 of 5 Bullet Friday. The next one lands on Friday 18 December.</p>
+  <p class="hello">Hello, wonderful people.</p>
+  <h1>I start good things. <span class="hl">Some of them even work.</span></h1>
+  <p>I'm Jacob, a social entrepreneur in Barcelona. Every other Friday I send out five small ideas for a better world - and you're very welcome to join in.</p>
+</main>
+
+<script>
+/* ~0.5 kB minified */
+document.documentElement.className = 'js';
+const btn = document.querySelector('button.toggle'), sheet = document.getElementById('menu'), main = document.getElementById('main'), brand = document.querySelector('.brand');
+function set(open) {
+  btn.setAttribute('aria-expanded', open);
+  sheet.classList.toggle('is-open', open);
+  document.body.classList.toggle('open-menu', open);
+  main.inert = brand.inert = open;
+  if (!open) btn.focus();
+}
+btn.onclick = () => set(btn.getAttribute('aria-expanded') !== 'true');
+addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') set(false); });
+if (/open/.test(location.search)) set(true);
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+---
+/* Header for archive and simple pages: folio line, big title with one highlighted phrase, short lede. */
+interface Props { folio: string[]; title: string; highlight?: string; lede?: string }
+const { folio, title, highlight, lede } = Astro.props;
+const [before, after] = highlight ? title.split(highlight) : [title, ''];
+---
+<!-- component: PageHead -->
+<header class="page-head">
+  <div class="wrap">
+    <div class="folio">{folio.map(f => <span>{f}</span>)}</div>
+    <h1>{before}{highlight && <span class="hl" data-swipe>{highlight}</span>}{after}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</header>

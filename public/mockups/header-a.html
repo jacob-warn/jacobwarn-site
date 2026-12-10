@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header A - Masthead</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("/fonts/newsreader-latin-opsz-italic.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f3ec, #121412); --paper-2: light-dark(#ecebe2, #1a1d1a);
+  --ink: light-dark(#131513, #ecebe4); --muted: light-dark(#585d56, #a6aaa1);
+  --green: #75c577; --hl: light-dark(#75c577, rgb(117 197 119 / .42)); --link: light-dark(#1e5a37, #93db95); --signal: #ff4f2e;
+  --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif; --serif: "Newsreader", Georgia, serif;
+  --gutter: max(5vw, 18px); --spring: cubic-bezier(.32, .72, 0, 1); --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { --pbg: var(--paper); --pfg: var(--ink); background: var(--pbg); color: var(--pfg); font: 400 1.0625rem/1.6 var(--serif); -webkit-font-smoothing: antialiased; transition: background 500ms var(--ease), color 500ms var(--ease); }
+a { color: inherit; } ul, ol { list-style: none; }
+.hl { background: linear-gradient(var(--hl), var(--hl)) no-repeat 0 88% / 0% 58%; padding-inline: .08em; margin-inline: -.08em; transition: background-size 520ms var(--ease); }
+/* colour fields, as in src/styles/journey.css; --hdr is what the header follows */
+body.f-me     { --pbg: light-dark(#75c577, #24553a); --pfg: light-dark(#131513, #eef3ea); --hl: light-dark(#f5f3ec, rgb(245 243 236 / .2)); }
+body.f-friday { --pbg: light-dark(#dcebf2, #0f1d29); --pfg: light-dark(#131513, #e6eef2); }
+body.f-sea    { --pbg: #0b2230; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
+body.f-songs  { --pbg: #6e1f2b; --pfg: #f6e9e4; --hl: rgb(255 236 228 / .2); }
+body.f-hello  { --pbg: #131513; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
+body { --hdr: var(--pfg); }
+.stage { min-height: 100vh; display: flex; align-items: center; padding: 120px var(--gutter) 90px; }
+.stage > div { width: 100%; max-width: 1240px; margin: 0 auto; }
+.panel { display: none; } body.f-cover .p-cover, body.f-me .p-me, body.f-friday .p-friday, body.f-sea .p-sea, body.f-songs .p-songs, body.f-hello .p-hello, body.f-inner .p-inner { display: block; }
+.stage h2 { font: 800 clamp(2.25rem, 1.5rem + 3vw, 4.25rem)/1 var(--sans); letter-spacing: -.035em; }
+.stage .hl { background-size: 100% 58%; }
+.p-cover > div { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+.p-cover .n { position: relative; isolation: isolate; font: 900 min(32vw, 60vh)/.8 var(--sans); letter-spacing: -.075em; }
+.p-cover .n::before { content: ""; position: absolute; z-index: -1; left: -2%; right: 4%; top: 38%; height: 26%; background: var(--green); border-radius: 4px 14px 6px 18px / 10px 6px 14px 8px; transform: rotate(-2.2deg); }
+.p-cover h1, .p-inner h1 { font: 800 clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem)/1.02 var(--sans); letter-spacing: -.035em; margin: 10px 0 18px; }
+.kick { font: 700 1.0625rem/1.3 var(--sans); }
+.lede { font-size: 1.25rem; max-width: 40ch; }
+.p-me .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; margin-top: 48px; }
+.p-me .row b { display: block; font: 900 6rem/.85 var(--sans); letter-spacing: -.06em; }
+.p-me .row h3 { font: 800 1.375rem/1.2 var(--sans); margin: 18px 0 8px; letter-spacing: -.02em; }
+.p-me .row p { font-size: 1rem; line-height: 1.45; }
+.p-inner { padding-top: 0; }
+.p-inner .folio { display: flex; gap: 18px; font: 600 .875rem/1 var(--sans); color: var(--muted); }
+.p-inner .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 80px; align-items: end; }
+.p-inner .ph { aspect-ratio: 4/5; border-radius: 14px; background: url(img/jacob-portrait.jpg) center 20% / cover; }
+.p-inner figcaption { font: 500 .875rem/1 var(--sans); color: var(--muted); margin-top: 10px; }
+.pager { position: fixed; right: var(--gutter); bottom: 22px; font: 600 .8125rem/1 var(--sans); color: var(--hdr); opacity: .8; }
+body.f-inner .pager { display: none; }
+.switch { position: fixed; left: 18px; bottom: 16px; z-index: 99; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: #131513; box-shadow: 0 0 0 1px rgb(255 255 255 / .15); font: 600 .75rem/1 var(--sans); }
+.switch a { color: #ecebe4; text-decoration: none; padding: 7px 10px; border-radius: 999px; opacity: .7; }
+.switch a[aria-current] { background: #ecebe4; color: #131513; opacity: 1; }
+.shot .switch { display: none; }
+
+.hdr { position: fixed; inset: 0 0 auto; z-index: 10; padding: 0 var(--gutter); color: var(--hdr); transition: color 500ms var(--ease), background 300ms; }
+.inner .hdr { background: color-mix(in oklab, var(--paper) 90%, transparent); backdrop-filter: blur(10px); }
+.hdr .in { max-width: 1240px; margin: 0 auto; }
+.strap { display: flex; justify-content: space-between; align-items: center; height: 34px; overflow: hidden; font: 600 .6875rem/1 var(--sans); letter-spacing: .09em; text-transform: uppercase; transition: height 420ms var(--spring), opacity 300ms; }
+.strap span { opacity: .72; display: inline-flex; align-items: center; gap: 8px; }
+.strap i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+.strap span:first-child { opacity: 1; }
+.compact .strap { height: 0; opacity: 0; }
+.row { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+.brand { font: 900 1.875rem/1 var(--sans); letter-spacing: -.045em; text-decoration: none; display: inline-flex; align-items: baseline; gap: .3em; transition: font-size 420ms var(--spring); }
+.brand em { font: italic 400 1.0625rem/1 var(--serif); letter-spacing: 0; opacity: .7; }
+.compact .brand { font-size: 1.375rem; }
+.nav { display: flex; align-items: center; gap: 30px; font: 600 1rem/1 var(--sans); }
+.nav a { text-decoration: none; padding: 8px 0; }
+.nav a:hover .hl, .nav a:focus-visible .hl, .nav a[aria-current=page] .hl { background-size: 100% 58%; }
+.nav a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 3px; }
+.sub { margin-left: 6px; padding: 12px 20px !important; border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; transition: background 250ms, color 250ms; }
+.sub:hover { background: var(--hdr); color: var(--pbg); }
+
+</style>
+</head>
+<body class="">
+<header class="hdr" id="hdr"><div class="in">
+  <div class="strap"><span><i aria-hidden="true"></i>No. 57 · Friday 4 December 2026</span><span>5 Bullet Friday</span><span>Next edition Friday 18 December</span></div>
+  <div class="row">
+    <a class="brand" href="#">Jacob Warn <em>from Barcelona</em></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#"><span class="hl">Fridays</span></a><a href="#"><span class="hl">Writing</span></a><a href="#"><span class="hl">Music</span></a><a href="#" data-about><span class="hl">About</span></a><a href="#"><span class="hl">Meet</span></a>
+      <a class="sub" href="#">Subscribe</a>
+    </nav>
+  </div>
+</div></header>
+
+<main class="stage">
+  <div class="panel p-cover"><div>
+    <div class="n" aria-label="Edition 57">57</div>
+    <div><p class="kick">Hello, wonderful people.</p><h1>I start good things. <span class="hl">Some of them even work.</span></h1>
+    <p class="lede">I'm Jacob, a social entrepreneur in Barcelona. Every other Friday I send out five small ideas for a better world - and you're very welcome to join in.</p></div>
+  </div></div>
+  <div class="panel p-me"><div>
+    <h2>Me, in five</h2>
+    <ol class="row">
+      <li><b>1</b><h3>Circular Design</h3><p>A non-profit web agency. Better websites for good causes.</p></li>
+      <li><b>2</b><h3>Gaza Food Project</h3><p>Hot meals through community-led kitchens. 500 plates this winter.</p></li>
+      <li><b>3</b><h3>The Vegan Society</h3><p>Trustee, and once Chair, of the charity that coined 'vegan'.</p></li>
+      <li><b>4</b><h3>A book</h3><p><em>How to stop hurting animals.</em> Draft one: done. Polishing: ongoing.</p></li>
+      <li><b>5</b><h3>A Christmas song</h3><p>Every year, with my family. Nobody has asked us to stop.</p></li>
+    </ol>
+  </div></div>
+  <div class="panel p-friday"><div><p class="kick">No. 57 · 4 December 2026</p><h2 style="margin:14px 0 18px">This Friday's five</h2><p class="lede">Super-intelligence, Signal and <span class="hl">a sea of plates</span>.</p></div></div>
+  <div class="panel p-sea"><div><p class="kick">A long read</p><h2 style="margin:14px 0 18px"><span class="hl">A trillion</span> ways to die</h2><p class="lede">An interactive story about the fish we never count. One of them is green. Can you save it?</p></div></div>
+  <div class="panel p-songs"><div><h2 style="margin-bottom:18px">Christmases <span class="hl">and counting</span></h2><p class="lede">The family still haven't staged an intervention. Grab a mince pie (vegan, naturally) and press play.</p></div></div>
+  <div class="panel p-hello"><div><h2 style="margin-bottom:18px">Write to me</h2><p class="lede">I'm off most social media, so email really is the best way to say hello - ideas, feedback and things for the next edition all welcome.</p></div></div>
+  <div class="panel p-inner"><div class="cols">
+    <div><div class="folio"><span>About</span><span>Barcelona</span><span>In five chapters</span></div>
+    <h1 style="margin-top:14px">Hello, I'm Jacob. I like <span class="hl">starting things</span> with good people.</h1>
+    <p class="lede">A storyteller, organiser and social entrepreneur. I've spent most of my working life in and around charities - running them, advising them and, lately, building their websites.</p></div>
+    <figure><div class="ph"></div><figcaption>Jacob, mid-sentence</figcaption></figure>
+  </div></div>
+</main>
+<p class="pager">No. 57 · p. <b id="pg">1</b> of 6</p>
+<nav class="switch" aria-label="Mockup: preview header on">
+  <a href="?f=cover">Cover</a><a href="?f=me">Green</a><a href="?f=friday">Sky</a><a href="?f=sea">Deep sea</a><a href="?f=songs">Velvet</a><a href="?f=hello">Ink</a><a href="?f=inner">Inner page</a>
+</nav>
+<script>
+/* mockup only: pick the colour field behind the header */
+const q = new URLSearchParams(location.search), f = q.get('f') || 'cover';
+document.body.classList.add('f-' + f); if (q.has('shot')) document.body.classList.add('shot');
+document.querySelector(`.switch a[href="?f=${f}"]`)?.setAttribute('aria-current', 'true');
+document.getElementById('pg').textContent = ['cover','me','friday','sea','songs','hello'].indexOf(f) + 1;
+if (f === 'inner') document.body.classList.add('inner');
+</script>
+<script>
+/* ~150 bytes: collapse the strap once you start reading (homepage: after the cover panel) */
+const h = document.getElementById('hdr');
+addEventListener('scroll', () => h.classList.toggle('compact', scrollY > 40), { passive: true });
+if (new URLSearchParams(location.search).has('compact')) h.classList.add('compact');
+if (document.body.classList.contains('inner')) document.querySelector('[data-about]')?.setAttribute('aria-current', 'page');
+</script>
+</body>
+</html>

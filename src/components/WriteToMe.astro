@@ -1,0 +1,15 @@
+---
+/* The 'Write to me' block. The homepage uses it as its last panel; other pages as the footer. */
+const year = new Date().getFullYear();
+---
+<h2 id="hello-title">Write to me</h2>
+<slot name="lede" />
+<a class="mail" href="mailto:hello@jacobwarn.com">hello@jacobwarn.com</a>
+<div class="acts">
+  <button class="btn" type="button" data-copy="hello@jacobwarn.com">Copy address</button>
+  <a class="btn ghost" href="/meet/">Book a call</a>
+</div>
+<div class="small">
+  <span>© <span data-year>{year}</span> Jacob Warn · Made in Barcelona</span>
+  <span><slot name="psst">Psst - try typing 'warn'.</slot></span>
+</div>

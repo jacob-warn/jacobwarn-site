@@ -1,11 +1,17 @@
 {
-  // Cloudflare Worker that serves the site as static files.
-  // For now it serves the prototype; the Astro build will switch this to ./dist.
+  // Cloudflare Worker that serves the site as static files from the Astro build.
+  // `build.command` runs before every `wrangler deploy` / `versions upload` / `dev`,
+  // so Workers Builds produces dist/ even if no build command is set in the dashboard.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "jacobwarn-site",
   "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "npm run build"
+  },
+  // Needed by Worker Previews (`wrangler preview`), which builds a preview link for each branch
+  "previews": {},
   "assets": {
-    "directory": "./prototype",
+    "directory": "./dist",
     "not_found_handling": "404-page"
   }
 }

@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getPosts } from '../../lib/posts';
+
+const essays = (await getPosts()).filter(p => p.type === 'essay');
+const TOPICS = [
+  { id: 'animals', label: 'Animals' },
+  { id: 'borders', label: 'Borders & solidarity' },
+  { id: 'charities', label: 'Doing good, better' },
+  { id: 'life', label: 'Life & other stories' },
+] as const;
+const count = (id: string) => essays.filter(p => p.topic === id).length;
+---
+<Base title="Writing - Jacob Warn" description="Essays by Jacob Warn on animals, charities, borders and whatever else wouldn't leave him alone." current="writing">
+<main>
+  <PageHead folio={['Writing', `${essays.length} essays`]} title="The longer thoughts" highlight="longer"
+    lede="Pieces written when something wouldn't leave me alone. Newest first - and if you'd rather have them in fives, there's always Friday." />
+  <section class="band" aria-label="Every essay" style="padding-top:clamp(24px,3vw,40px)">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Show essays about" hidden>
+        <button type="button" data-topic="" aria-pressed="true">All <span>{essays.length}</span></button>
+        {TOPICS.map(t => <button type="button" data-topic={t.id} aria-pressed="false">{t.label} <span>{count(t.id)}</span></button>)}
+      </div>
+      <p class="visually-hidden" aria-live="polite" id="filter-status"></p>
+      <ul class="reads" id="essays">
+        {essays.map(p => (
+          <li data-topic={p.topic}><a href={p.url}>
+            <span class="y">{p.date.getUTCFullYear()}</span>
+            <h3><span class="hl">{p.title}</span></h3>
+            <p>{p.excerpt}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</main>
+<SiteFooter />
+</Base>
+
+<script>
+  /* Topic filters. Without JavaScript the buttons stay hidden and every essay shows. Remembers the choice in the address (#animals). */
+  const group = document.querySelector<HTMLElement>('.filters')!;
+  const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+  const items = [...document.querySelectorAll<HTMLElement>('#essays li')];
+  const status = document.getElementById('filter-status')!;
+  const show = (topic: string) => {
+    if (!buttons.some(b => b.dataset.topic === topic)) topic = '';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+    let n = 0;
+    items.forEach(li => { const on = !topic || li.dataset.topic === topic; li.hidden = !on; if (on) n++; });
+    status.textContent = `Showing ${n} essays`;
+  };
+  group.hidden = false;
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const t = b.dataset.topic!;
+    history.replaceState(null, '', t ? `#${t}` : location.pathname);
+    show(t);
+  }));
+  show(location.hash.slice(1));
+</script>

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/home/Cover.astro';
+import MeInFive from '../components/home/MeInFive.astro';
+import FridayFive from '../components/home/FridayFive.astro';
+import DeepSea from '../components/home/DeepSea.astro';
+import Songs from '../components/home/Songs.astro';
+import Hello from '../components/home/Hello.astro';
+import Pager from '../components/home/Pager.astro';
+import '../styles/journey.css';
+---
+<Base
+  title="Jacob Warn"
+  description="Jacob Warn - social entrepreneur in Barcelona. Home of 5 Bullet Friday, five social ideas every other Friday."
+  home
+  bodyClass="home"
+>
+  <main class="journey" id="journey" style="--n:6">
+    <div class="track" id="track">
+      <div class="rail" id="rail">
+        <Cover />
+        <MeInFive />
+        <FridayFive />
+        <DeepSea />
+        <Songs />
+        <Hello />
+      </div>
+    </div>
+  </main>
+  <Pager />
+  <script src="../scripts/journey.js"></script>
+</Base>

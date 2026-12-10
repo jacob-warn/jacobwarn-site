@@ -1,0 +1,49 @@
+/*
+  VOICE   Warm, wry, plain-spoken - a personal newsletter that grew a website.
+  IDEA    A numbered edition: masthead, folio, issue number. Everything comes in fives.
+  PICTURE The live issue number, huge, with a green highlighter stroke through it.
+  COLOUR  Paper + ink, Jacob's green as a highlighter, deep green for links, one vermilion dot.
+  TYPE    Schibsted Grotesk (display, UI, folios) + Newsreader (reading).
+  LAYOUT  Masthead, poster hero, ruled sections, wide margins, one column on phones.
+
+  Design tokens. Moved here from prototype/styles/tokens.css unchanged.
+*/
+@layer reset, tokens, base, components, utilities;
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* colour */
+    --paper: light-dark(#f5f3ec, #121412);
+    --paper-2: light-dark(#ecebe2, #1a1d1a);
+    --ink: light-dark(#131513, #ecebe4);
+    --muted: light-dark(#585d56, #a6aaa1);
+    --rule: light-dark(#d4d1c6, #2e332d);
+    --green: #75c577;
+    --hl: light-dark(#75c577, rgb(117 197 119 / .42));
+    --link: light-dark(#1e5a37, #93db95);
+    --signal: #ff4f2e;
+    --spring: cubic-bezier(.32, .72, 0, 1);
+
+    /* type */
+    --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --step-0: 1.0625rem;                       /* body 17px */
+    --step-1: clamp(1.25rem, 1.1rem + .6vw, 1.5rem);
+    --step-2: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);   /* titles */
+    --step-poster: clamp(10rem, 34vw, 31rem);   /* the issue number */
+
+    /* space */
+    --gutter: max(5vw, 18px);
+    --max: 1240px;
+    --gap: clamp(20px, 3vw, 40px);
+    --radius: 10px;
+
+    /* motion */
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --swipe: 620ms;
+  }
+  :root[data-theme=light] { color-scheme: light; }
+  :root[data-theme=dark] { color-scheme: dark; }
+}

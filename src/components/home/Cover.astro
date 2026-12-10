@@ -1,0 +1,31 @@
+---
+import Signup from '../Signup.astro';
+import { getLatestEdition, nextEditionDate, longDate } from '../../lib/posts';
+
+const latest = await getLatestEdition();
+const next = nextEditionDate(latest);
+const hl = latest.highlight && latest.title.includes(latest.highlight) ? latest.highlight : '';
+const [before, after] = hl ? latest.title.split(hl) : [latest.title, ''];
+---
+<!-- panel 1: Cover -->
+<section class="panel p-cover" id="cover" aria-labelledby="hero-title"><i class="probe"></i>
+  <div class="dots" data-depth=".75" aria-hidden="true"></div>
+  <div class="wrap">
+    <figure class="cover-ed" data-depth=".85">
+      <p class="mast"><a href="/fridays/">5 Bullet Friday</a> <em>the latest edition</em></p>
+      <a class="issue" href={latest.url} aria-label={`Edition ${latest.issue}: ${latest.title}`}>
+        <span class="issue-num" id="odo" data-issue={latest.issue}>{latest.issue}</span>
+      </a>
+      <figcaption>
+        <p class="ed-title"><a href={latest.url}>{before}{hl && <span class="hl">{hl}</span>}{after}</a></p>
+        <p class="by"><span class="new-dot" aria-hidden="true"></span>{longDate(latest.date, { weekday: true, year: false })}{next && <span class="next"> · Next one on {longDate(next, { year: false })}</span>}</p>
+      </figcaption>
+    </figure>
+    <div>
+      <p class="hello">Hello, wonderful people.</p>
+      <h1 id="hero-title">I start good things. <span class="hl" data-swipe>Some of them even work.</span></h1>
+      <p class="lede">I'm Jacob, a social entrepreneur in Barcelona. Every other Friday I send out five small ideas for a better world - and you're very welcome to join in.</p>
+      <Signup id="email-hero" />
+    </div>
+  </div>
+</section>

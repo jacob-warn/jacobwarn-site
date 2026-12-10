@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>jacobwarn.com - design options</title>
+<style>
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; src: url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Newsreader"; font-weight: 200 800; src: url("/fonts/newsreader-latin-opsz-normal.woff2") format("woff2"); }
+:root { color-scheme: light dark; --paper: light-dark(#f5f3ec, #121412); --ink: light-dark(#131513, #ecebe4); --muted: light-dark(#585d56, #a6aaa1); --link: light-dark(#1e5a37, #93db95); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 1.125rem/1.55 "Newsreader", Georgia, serif; padding: 56px max(5vw, 18px); max-width: 1000px; margin: 0 auto; }
+h1, h2 { font-family: "Schibsted Grotesk", sans-serif; letter-spacing: -.03em; }
+h1 { font-size: 2.75rem; line-height: 1.05; } h2 { font-size: 1.5rem; margin: 44px 0 10px; }
+p.intro { color: var(--muted); margin-top: 12px; max-width: 60ch; }
+ul { padding: 0; list-style: none; display: grid; gap: 14px; }
+li { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: start; }
+a { color: var(--link); font: 700 1rem/1.4 "Schibsted Grotesk", sans-serif; }
+small { display: block; font: 500 .8125rem/1.4 "Schibsted Grotesk", sans-serif; color: var(--muted); }
+img { width: 100%; border-radius: 8px; display: block; box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 12%, transparent); }
+</style>
+</head>
+<body>
+<h1>Three things, a few ways each</h1>
+<p class="intro">Mockups for the mobile menu, the desktop header and the homepage issue number. Menus are built for a 390px phone (add <code>?open</code> to open them). Headers have a switcher bottom-left to try every colour panel and an inner page. Screenshots are in <code>shots/</code>.</p>
+
+<h2>Mobile menu</h2>
+<ul>
+  <li><img src="shots/menu-a-open.png" alt=""><div><a href="menu-a.html">Menu A - Contents page</a><p>A 'Contents' pill opens a full-height paper sheet that wipes down; big-type 'In this issue' list with a highlighter on the current page, the latest edition as a green card and the sign-up at the foot.</p><small>shots/menu-a-closed.png, menu-a-open.png</small></div></li>
+  <li><img src="shots/menu-b-open.png" alt=""><div><a href="menu-b.html">Menu B - Colour cards</a><p>Five stacked cards in the homepage's own colours spring up from the bottom like a wallet; the icon is five little colour fields that fold into a cross. Subscribe sits at the top.</p><small>shots/menu-b-open.png, menu-b-open-dark.png</small></div></li>
+  <li><img src="shots/menu-c-open.png" alt=""><div><a href="menu-c.html">Menu C - Thumb dock and sheet</a><p>A floating Menu / Subscribe dock within thumb reach; the menu rises as a dark iOS-style sheet while the page steps back behind it. Drag down, tap Done or press Escape to close.</p><small>shots/menu-c-closed.png, menu-c-open.png</small></div></li>
+</ul>
+
+<h2>Desktop header</h2>
+<ul>
+  <li><img src="shots/header-a-cover.png" alt=""><div><a href="header-a.html">Header A - Masthead</a><p>A newspaper-style strap (edition, date, next Friday) over a bigger wordmark and highlighter-swipe links; the strap folds away once you start reading.</p><small>shots/header-a-cover.png, header-a-velvet.png, header-a-inner-compact.png</small></div></li>
+  <li><img src="shots/header-b-green-hover.png" alt=""><div><a href="header-b.html">Header B - Capsule with a gliding highlighter</a><p>Links sit in a quiet capsule; a hand-drawn highlighter puck glides to whatever you point at and settles back on the current page. Solid Subscribe button and the live issue number on the right.</p><small>shots/header-b-cover.png, header-b-sea.png, header-b-green-hover.png, header-b-inner.png</small></div></li>
+  <li><img src="shots/header-c-sky-open.png" alt=""><div><a href="header-c.html">Header C - Edition chip</a><p>A 'No. 57' chip beside the name opens on hover to show the latest headline; links get a thin highlighter underline and Subscribe is permanently highlighted. No JavaScript.</p><small>shots/header-c-cover.png, header-c-sky-open.png, header-c-inner.png</small></div></li>
+</ul>
+
+<h2>Homepage issue number</h2>
+<ul>
+  <li><img src="shots/hero-a.png" alt=""><div><a href="hero-a.html">Hero A - The counter</a><p>The number as an odometer window: each digit rolls up to 57 on load, with the neighbouring digits faint above and below, then the highlighter swipes through.</p><small>shots/hero-a.png, hero-a-rolling.png, hero-a-dark.png</small></div></li>
+  <li><img src="shots/hero-b.png" alt=""><div><a href="hero-b.html">Hero B - The cover</a><p>The hero becomes the edition's front cover: masthead, 57 underlined in highlighter, the latest headline in italic and the five cover lines along the foot.</p><small>shots/hero-b.png</small></div></li>
+  <li><img src="shots/hero-c.png" alt=""><div><a href="hero-c.html">Hero C - Number and portrait</a><p>A photo sits beside the number, not inside it; one highlighter stroke runs through the 57 and doubles as the tape holding the photo down.</p><small>shots/hero-c.png, hero-c-dark.png</small></div></li>
+</ul>
+</body>
+</html>

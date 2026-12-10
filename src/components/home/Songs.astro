@@ -1,0 +1,28 @@
+---
+import { getPosts, numberWord } from '../../lib/posts';
+
+const music = (await getPosts()).filter(p => p.type === 'music');
+const family = music.filter(p => p.tags.includes('warn-family'));
+const christmases = numberWord(family.length);
+const tones = ['t0', 't3', 't1', 't2', 't0', 't1'];
+const fan = family.slice(0, 6); // only the Warn family Christmas songs - other projects live on /music/
+const yearOf = (p: (typeof music)[number]) => p.year ?? String(p.date.getUTCFullYear());
+---
+<!-- panel 5: Songs -->
+<section class="panel p-songs" id="songs" aria-labelledby="songs-title"><i class="probe"></i>
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="songs-title">{christmases} Christmases <span class="hl" data-swipe>and counting</span></h2>
+      <p>{christmases} years running, and the family still haven't staged an intervention. Grab a mince pie (vegan, naturally) and press play.</p>
+    </div>
+    <div class="fan" data-depth="1.15">
+      {fan.map((p, i) => (
+        <a class="sleeve" href={p.url}>
+          <div class={`art ${tones[i]}`} aria-hidden="true"><small>{p.credit ?? 'The Warns'}</small><b>{yearOf(p).slice(2)}</b></div>
+          <h3>{p.title}</h3><p>{yearOf(p)}</p>
+        </a>
+      ))}
+    </div>
+    <p class="all"><a href="/music/">Hear them all <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>

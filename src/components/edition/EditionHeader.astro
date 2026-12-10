@@ -1,0 +1,22 @@
+---
+/* Fields come from the post's frontmatter */
+import { longDate, isoDate } from '../../lib/posts';
+
+interface Props { issue: number; title: string; highlight?: string; date: Date; minutes: number }
+const { issue, title, highlight, date, minutes } = Astro.props;
+const at = highlight ? title.lastIndexOf(highlight) : -1;
+const before = at >= 0 ? title.slice(0, at) : title;
+const after = at >= 0 ? title.slice(at + highlight!.length) : '';
+---
+<!-- component: EditionHeader -->
+<header class="edition-head">
+  <div class="wrap">
+    <div class="issue">
+      <div class="issue-num" aria-label={`Edition ${issue}`}>{issue}</div>
+    </div>
+    <div>
+      <div class="folio"><span>5 Bullet Friday: the social edition</span><span>No. {issue}</span><span><time datetime={isoDate(date)}>{longDate(date, { weekday: true })}</time></span><span>{minutes} min read</span></div>
+      <h1>{before}{at >= 0 && <span class="hl" data-swipe>{highlight}</span>}{after}</h1>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,43 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/prose.css';
+import '../styles/eggs.css';
+import SiteHeader from '../components/SiteHeader.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'fridays' | 'writing' | 'music' | 'about' | 'meet';
+  home?: boolean;
+  bodyClass?: string;
+}
+const { title, description, current, home = false, bodyClass } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<slot name="head" />
+</head>
+<body class={bodyClass}>
+
+<SiteHeader current={current} home={home} />
+<div class="read-progress" aria-hidden="true"></div>
+
+<slot />
+
+<script src="../scripts/site.js"></script>
+<script src="../scripts/eggs.js"></script>
+</body>
+</html>

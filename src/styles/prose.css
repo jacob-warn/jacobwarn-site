@@ -1,0 +1,62 @@
+/* Long-form reading: everything that comes out of a post's Markdown. */
+@layer components {
+  .prose h2 { font-size: 1.5rem; line-height: 1.2; margin-top: 1.8em; }
+  .prose h3 { font-size: 1.25rem; margin-top: 1.5em; }
+  .prose ul { list-style: disc; padding-left: 1.3em; }
+  .prose ol { list-style: decimal; padding-left: 1.3em; }
+  .prose ul.opps { list-style: none; padding: 22px 24px; }
+  .prose li + li { margin-top: .35em; }
+  .prose img { border-radius: 6px; height: auto; }
+  .prose audio, .prose video { width: 100%; }
+  .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .prose th, .prose td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .prose blockquote { border-left: 3px solid var(--green); padding-left: 1em; font-style: italic; }
+
+  /* component: Embeds (YouTube facade, Spotify) */
+  .prose .yt { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #131513; }
+  .prose .yt img, .prose .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+  .prose .yt-link { display: block; position: absolute; inset: 0; }
+  .prose .yt-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: var(--green); box-shadow: 0 10px 30px -8px rgb(0 0 0 / .5); transition: transform 250ms var(--ease); }
+  .prose .yt-play::after { content: ""; position: absolute; left: 29px; top: 23px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #131513; }
+  .prose .yt-link:hover .yt-play, .prose .yt-link:focus-visible .yt-play { transform: scale(1.08); }
+  .prose iframe.spotify { width: 100%; border: 0; border-radius: 12px; }
+}
+
+/* Archive and simple page headers */
+@layer components {
+  .page-head { padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(8px, 2vw, 24px); }
+  .page-head .wrap { display: grid; gap: 18px; max-width: min(var(--max), 52rem); margin-inline: 0 auto; }
+  .page-head h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem); line-height: 1; }
+  .page-head .signup { max-width: 34rem; margin-top: 8px; }
+  .page-head-more { color: var(--muted); }
+  .archive-years { display: grid; gap: clamp(32px, 5vw, 56px); }
+  .archive-years .year { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px clamp(16px, 4vw, 48px); width: 100%; }
+  .archive-years h2, .list-title { font-size: var(--step-1); }
+  .list-title { margin-bottom: 16px; }
+  @media (max-width: 640px) { .archive-years .year { grid-template-columns: minmax(0, 1fr); } }
+  .booking { width: 100%; height: min(780px, 85svh); border: 0; border-radius: 12px; background: #fff; }
+}
+@layer components {
+  .post-head h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem); line-height: 1.05; max-width: 22ch; }
+  .post-head .folio a { color: inherit; }
+  .archive .no { min-width: 0; }
+}
+@layer components { .post-head .wrap { max-width: 40rem; margin-inline: auto; } }
+@layer components {
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(20px, 3vw, 32px); }
+  .filters[hidden] { display: none; }
+  .filters button { display: inline-flex; align-items: center; gap: .5em; min-height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
+    font: 600 .9375rem/1 var(--sans); color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1.5px var(--rule); transition: background 200ms, box-shadow 200ms; }
+  .filters button span { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .filters button:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .filters button[aria-pressed=true] { background: var(--ink); color: var(--paper); box-shadow: none; }
+  .filters button[aria-pressed=true] span { color: inherit; opacity: .7; }
+  .reads li[hidden] { display: none; }
+}
+@layer components {
+  .read-progress { position: fixed; z-index: 40; inset: 0 0 auto; height: 4px; background: var(--green); transform: scaleX(0); transform-origin: 0 50%; opacity: 0; transition: opacity 300ms; pointer-events: none; }
+  .read-progress.on { opacity: 1; }
+  @media (min-width: 900px) { .booking { height: 1150px; } }
+  @media (max-width: 899px) { .booking { height: 1600px; } }
+}
+@layer components { .about-head .portrait { aspect-ratio: 3 / 4; } .about-head .portrait img { object-position: 50% 30%; } }

@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import EditionHeader from '../../components/edition/EditionHeader.astro';
+import EditionFooter from '../../components/edition/EditionFooter.astro';
+import Signup from '../../components/Signup.astro';
+import { readingMinutes, getPosts, longDate, isoDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+// Count words in the text only, not link addresses
+const minutes = readingMinutes(entry.body?.replace(/\]\([^)]*\)/g, ']'));
+const more = (await getPosts()).filter(p => p.type === data.type && p.slug !== entry.id).slice(0, 5);
+---
+{data.type === 'newsletter' ? (
+  <Base title={`5 Bullet Friday No. ${data.issue}`} description={data.excerpt} current="fridays">
+    <main>
+      <EditionHeader issue={data.issue!} title={data.title} highlight={data.highlight} date={data.date} minutes={minutes} />
+      <!-- component: EditionBody (rendered from Markdown) -->
+      <article class="band prose" data-progress><Content /></article>
+      <EditionFooter slug={entry.id} />
+    </main>
+    <SiteFooter />
+  </Base>
+) : (
+  <Base title={`${data.title} - Jacob Warn`} description={data.excerpt} current={data.type === 'music' ? 'music' : 'writing'}>
+    <main>
+      <header class="page-head post-head">
+        <div class="wrap">
+          <div class="folio">
+            <span><a href={data.type === 'music' ? '/music/' : '/writing/'}>{data.type === 'music' ? 'Music' : 'Writing'}</a></span>
+            <span><time datetime={isoDate(data.date)}>{longDate(data.date)}</time></span>
+            {data.credit && <span>{data.credit}</span>}
+            {data.type !== 'music' && <span>{minutes} min read</span>}
+          </div>
+          <h1>{data.title}</h1>
+        </div>
+      </header>
+      <article class="band prose" data-progress style="padding-top:clamp(24px,3vw,40px)"><Content /></article>
+      <section class="band edition-foot" aria-label="Subscribe and more to read">
+        <div class="wrap">
+          <Signup id="email-post" label="Email address" heading="Five ideas, every other Friday" />
+          <div>
+            <h2 style="font-size:var(--step-1);margin-bottom:12px">{data.type === 'music' ? 'More songs' : 'More writing'}</h2>
+            <ul class="archive">
+              {more.map(p => (
+                <li><a href={p.url}>
+                  <span class="no">{p.year ?? p.date.getUTCFullYear()}</span>
+                  <span><h3><span class="hl">{p.title}</span></h3><time datetime={isoDate(p.date)}>{longDate(p.date)}</time></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+    <SiteFooter />
+  </Base>
+)}

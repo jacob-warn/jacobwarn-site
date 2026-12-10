@@ -27,7 +27,7 @@ Read this whole file before starting work. Ask Jacob before anything you can't u
 
 The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat it as the source of truth for look and behaviour.
 
-- Concept: 'Everything comes in fives' - the site behaves like a numbered edition. The homepage hero is the live issue number of the latest 5 Bullet Friday (currently 57) with a green highlighter stroke swiped through it. It must update automatically from the newest newsletter post.
+- Concept: 'Everything comes in fives' - the site behaves like a numbered edition. The homepage hero is the live issue number of the latest 5 Bullet Friday (58 in December 2026), rolling up like a counter with a green highlighter stroke swiped through it, framed by the edition's masthead and title. It must update automatically from the newest newsletter post.
 - Only two things are numbered: 'Me, in five' and 'This Friday's five'. Everything else gets its own marker (years, issue numbers).
 - Colours: paper #f5f3ec, ink #131513, green #75c577 (highlighter, never body text), deep green #1e5a37 (links), vermilion #ff4f2e (new-edition dot only). Panel fields: green, sky #dcebf2, deep sea #0b2230, velvet red #6e1f2b, ink. Dark mode via `light-dark()`.
 - Type: Schibsted Grotesk (headings, UI) + Newsreader (reading). No monospace.
@@ -41,11 +41,20 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 
 - Astro, static output only. Posts as Markdown in content collections with Zod schemas (title, slug, date, type: essay | newsletter | music, issue for newsletters, excerpt, lang, tags, cover, draft). Fields already match `prototype/data/posts.json`.
 - Plain CSS with tokens as custom properties and `@layer` (see `prototype/styles/`). No Tailwind, no UI framework, no heavy animation libraries. Ship little or no client JS beyond the prototype's scripts.
-- Hosting: Cloudflare Workers with static assets, connected to this repo with Workers Builds. `wrangler.jsonc` currently serves `./prototype`; switch `assets.directory` to `./dist` once Astro builds.
-- Self-host the fonts (woff2) in the real build.
+- Hosting: Cloudflare Workers with static assets, connected to this repo with Workers Builds. `wrangler.jsonc` serves `./dist` and runs `npm run build` itself before each deploy.
+- Fonts are self-hosted in `public/fonts/` (woff2, latin and latin-ext), declared in `src/styles/fonts.css`.
 - Newsletter sign-up: a small Worker route (e.g. `/api/subscribe`) calling the MailerLite API. The API key goes in a Cloudflare secret, never in the repo or chat. Add Turnstile for spam.
 - Music videos: lightweight YouTube facade, not full embeds.
 - Analytics: Cloudflare Web Analytics (no cookie banner).
+
+## Where things live
+
+- `src/content/posts/` - one Markdown file per post. Schema in `src/content.config.ts`.
+- `src/data/legacy-posts.json` - temporary: posts not yet migrated, linking to the old site. Delete once the WordPress migration lands.
+- `src/lib/posts.ts` - the single list of posts every page uses; `src/lib/rehype-bullets.mjs` turns an edition's `##` headings into numbered bullets.
+- `src/components/` - one file per `<!-- component: -->` marker from the prototype (`home/` holds the six panels).
+- `src/styles/` and `src/scripts/` - the prototype's CSS and JS, moved across.
+- `tools/check-links.mjs` - the link check (`npm test` runs build and link check).
 
 ## How changes are made
 
@@ -60,7 +69,7 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - Old URLs look like `/YYYY/MM/DD/slug/`, and categories `/category/blog/`, `/category/music/`, `/category/5-bullet-friday/`. Keep slugs. Add 301s in `_redirects` (e.g. `/:y/:m/:d/:slug/ /writing/:slug/ 301`), keep RSS at `/feed/`, add a sitemap and canonical URLs.
 - Pull content from the WordPress REST API (`/wp-json/wp/v2/posts`), use rendered content, convert to Markdown, download images and rewrite paths. Clean up Divi leftovers by hand where needed. If this environment can't reach jacobwarn.com, ask Jacob to export the content instead.
 - Spanish: the old site uses TranslatePress (`/es/`). Not decided yet whether Spanish launches with the new site - ask.
-- 5 Bullet Friday edition numbers: '57' was counted from the old archive. Confirm the real numbering with Jacob before relying on it.
+- 5 Bullet Friday edition numbers: counted in date order, including 'Sanchez, shame and saying no to pizza' (filed as Uncategorized). Jacob confirmed the December 2026 edition is No. 58.
 
 ## DNS and email - do not break
 
@@ -79,4 +88,4 @@ DNS for jacobwarn.com is on Cloudflare (moved from 20i on 9 Dec 2026). Email is 
 5. Redirects, sitemap, RSS, 404 page.
 6. MailerLite sign-up Worker.
 7. Spanish (if Jacob wants it at launch).
-8. Point `wrangler.jsonc` at `dist/`, test the preview thoroughly, then switch the domain with Jacob.
+8. Test the preview thoroughly, then switch the domain with Jacob.
