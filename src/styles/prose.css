@@ -59,3 +59,4 @@
   @media (min-width: 900px) { .booking { height: 1150px; } }
   @media (max-width: 899px) { .booking { height: 1600px; } }
 }
+@layer components { .about-head .portrait { aspect-ratio: 3 / 4; } .about-head .portrait img { object-position: 50% 30%; } }
