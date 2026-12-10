@@ -2,9 +2,10 @@
 import { getPosts, numberWord } from '../../lib/posts';
 
 const music = (await getPosts()).filter(p => p.type === 'music');
-const christmases = numberWord(music.filter(p => p.tags.includes('warn-family')).length);
+const family = music.filter(p => p.tags.includes('warn-family'));
+const christmases = numberWord(family.length);
 const tones = ['t0', 't3', 't1', 't2', 't0', 't1'];
-const fan = music.slice(0, 6);
+const fan = family.slice(0, 6); // only the Warn family Christmas songs - other projects live on /music/
 const yearOf = (p: (typeof music)[number]) => p.year ?? String(p.date.getUTCFullYear());
 ---
 <!-- panel 5: Songs -->

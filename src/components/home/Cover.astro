@@ -10,7 +10,7 @@ const next = nextEditionDate(latest);
   <div class="dots" data-depth=".75" aria-hidden="true"></div>
   <div class="wrap">
     <figure class="issue" data-depth=".85">
-      <div class="issue-num" id="odo" data-photo="https://jacobwarn.com/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-08-at-16.10.57-2.jpeg" aria-label={`Edition ${latest.issue}`}>{latest.issue}</div>
+      <div class="issue-num" id="odo" aria-label={`Edition ${latest.issue}`}>{latest.issue}</div>
       <figcaption>
         <p class="sans"><span class="new-dot" aria-hidden="true"></span>Edition {latest.issue} of 5 Bullet Friday.{next && ` The next one lands on ${longDate(next, { weekday: true, year: false })}.`}</p>
       </figcaption>

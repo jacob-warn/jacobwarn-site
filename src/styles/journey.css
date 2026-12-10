@@ -116,8 +116,9 @@ html.h .track { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 html.h .rail { display: flex; height: 100%; width: calc(var(--n) * 100vw); will-change: transform; }
 html.h .panel { flex: 0 0 100vw; height: 100vh; background: transparent; display: flex; align-items: center; padding: 88px var(--gutter) 76px; }
 html.h .panel > .wrap { max-height: 100%; }
-html.h .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
-html.h { scroll-snap-type: y proximity; scroll-padding-top: 0; }
+html.h .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
+/* Mandatory + snap-stop: one gesture moves one panel, however hard the flick. Native scrolling, no wheel hijacking. */
+html.h { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
 html.h .issue-num { font-size: min(32vw, 60vh); }
 html.h .p-sea, html.h .p-songs { background: transparent; }
 html.h .p-sea::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(120% 90% at 70% 0%, #16394d, transparent 70%); }
