@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PageHead from '../../components/PageHead.astro';
+import Signup from '../../components/Signup.astro';
+import { getLatestEdition } from '../../lib/posts';
+const latest = await getLatestEdition();
+---
+<Base title="Subscribe to 5 Bullet Friday" description="Five ideas, every other Friday. Free, friendly and finished before your coffee goes cold." current="fridays">
+<main>
+  <PageHead folio={['5 Bullet Friday', 'Subscribe']} title="Five ideas, every other Friday" highlight="every other Friday"
+    lede="Free, friendly and finished before your coffee goes cold.">
+    <Signup id="email-subscribe" label="Email address" />
+    <p class="page-head-more">Not sure yet? Read <a href={latest.url}>the latest edition</a> or <a href="/fridays/">every edition so far</a>.</p>
+  </PageHead>
+</main>
+<SiteFooter />
+</Base>

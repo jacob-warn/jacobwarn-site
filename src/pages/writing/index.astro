@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getPosts } from '../../lib/posts';
+
+const essays = (await getPosts()).filter(p => p.type === 'essay');
+---
+<Base title="Writing - Jacob Warn" description="Essays by Jacob Warn on animals, charities, borders and whatever else wouldn't leave him alone." current="writing">
+<main>
+  <PageHead folio={['Writing', `${essays.length} essays`]} title="The longer thoughts" highlight="longer"
+    lede="Pieces written when something wouldn't leave me alone. Newest first - and if you'd rather have them in fives, there's always Friday." />
+  <section class="band" aria-label="Every essay">
+    <div class="wrap">
+      <ul class="reads">
+        {essays.map(p => (
+          <li><a href={p.url}>
+            <span class="y">{p.date.getUTCFullYear()}</span>
+            <h3><span class="hl">{p.title}</span></h3>
+            <p>{p.excerpt}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</main>
+<SiteFooter />
+</Base>

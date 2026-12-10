@@ -21,3 +21,24 @@
   .prose .yt-link:hover .yt-play, .prose .yt-link:focus-visible .yt-play { transform: scale(1.08); }
   .prose iframe.spotify { width: 100%; border: 0; border-radius: 12px; }
 }
+
+/* Archive and simple page headers */
+@layer components {
+  .page-head { padding: clamp(40px, 6vw, 88px) var(--gutter) clamp(8px, 2vw, 24px); }
+  .page-head .wrap { display: grid; gap: 18px; max-width: min(var(--max), 52rem); margin-inline: 0 auto; }
+  .page-head h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 5rem); line-height: 1; }
+  .page-head .signup { max-width: 34rem; margin-top: 8px; }
+  .page-head-more { color: var(--muted); }
+  .archive-years { display: grid; gap: clamp(32px, 5vw, 56px); }
+  .archive-years .year { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 8px clamp(16px, 4vw, 48px); width: 100%; }
+  .archive-years h2, .list-title { font-size: var(--step-1); }
+  .list-title { margin-bottom: 16px; }
+  @media (max-width: 640px) { .archive-years .year { grid-template-columns: minmax(0, 1fr); } }
+  .booking { width: 100%; height: min(780px, 85svh); border: 0; border-radius: 12px; background: #fff; }
+}
+@layer components {
+  .post-head h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.75rem); line-height: 1.05; max-width: 22ch; }
+  .post-head .folio a { color: inherit; }
+  .archive .no { min-width: 0; }
+}
+@layer components { .post-head .wrap { max-width: 40rem; margin-inline: auto; } }

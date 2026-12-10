@@ -36,7 +36,7 @@ const more = posts.filter(p => p.type === 'essay' && !p.featured).slice(0, 2);
     <div class="more">
       <span>More long reads</span>
       {more.map(p => <a href={p.url}>{p.shortTitle ?? p.title}</a>)}
-      <a href="https://jacobwarn.com/category/blog/">Every essay <span aria-hidden="true">→</span></a>
+      <a href="/writing/">Every essay <span aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>

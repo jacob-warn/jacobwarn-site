@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PageHead from '../../components/PageHead.astro';
+import Signup from '../../components/Signup.astro';
+import { getPosts, longDate, isoDate } from '../../lib/posts';
+
+const editions = (await getPosts()).filter(p => p.type === 'newsletter');
+const years = [...new Set(editions.map(p => p.date.getUTCFullYear()))];
+---
+<Base title="5 Bullet Friday - every edition" description="Every edition of 5 Bullet Friday, Jacob Warn's fortnightly newsletter: five ideas, every other Friday." current="fridays">
+<main>
+  <PageHead folio={['5 Bullet Friday', `${editions.length} editions`]} title="Every Friday's five" highlight="five"
+    lede="Five ideas, every other Friday. Free, friendly and finished before your coffee goes cold.">
+    <Signup id="email-fridays" label="Email address" />
+  </PageHead>
+  <section class="band archive-years" aria-label="Editions by year">
+    {years.map(y => (
+      <div class="wrap year">
+        <h2>{y}</h2>
+        <ul class="archive">
+          {editions.filter(p => p.date.getUTCFullYear() === y).map(p => (
+            <li><a href={p.url}>
+              <span class="no">{p.issue}</span>
+              <span><h3><span class="hl">{p.title}</span></h3><time datetime={isoDate(p.date)}>{longDate(p.date)}</time></span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+</main>
+<SiteFooter />
+</Base>

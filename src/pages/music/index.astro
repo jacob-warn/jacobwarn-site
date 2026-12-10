@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PageHead from '../../components/PageHead.astro';
+import { getPosts, numberWord } from '../../lib/posts';
+
+const music = (await getPosts()).filter(p => p.type === 'music');
+const family = music.filter(p => p.tags.includes('warn-family'));
+const other = music.filter(p => !p.tags.includes('warn-family'));
+---
+<Base title="Music - Jacob Warn" description="The Warn family Christmas songs, and Jacob's other musical projects." current="music">
+<main>
+  <PageHead folio={['Music', `${numberWord(family.length)} Christmases`]} title="Songs, mostly festive" highlight="festive"
+    lede="Every Christmas the Warn family records a song. Here they all are, plus a few other projects that escaped." />
+  <section class="band" aria-labelledby="family-title">
+    <div class="wrap">
+      <h2 id="family-title" class="list-title">The Warn family Christmas songs</h2>
+      <ul class="reads">
+        {family.map(p => (
+          <li><a href={p.url}>
+            <span class="y">{p.year ?? p.date.getUTCFullYear()}</span>
+            <h3><span class="hl">{p.title}</span></h3>
+            <p>{p.excerpt}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="band" aria-labelledby="other-title" style="padding-top:0">
+    <div class="wrap">
+      <h2 id="other-title" class="list-title">Other projects</h2>
+      <ul class="reads">
+        {other.map(p => (
+          <li><a href={p.url}>
+            <span class="y">{p.year ?? p.date.getUTCFullYear()}</span>
+            <h3><span class="hl">{p.title}</span></h3>
+            <p>{p.credit && <b>{p.credit}. </b>}{p.excerpt}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</main>
+<SiteFooter />
+</Base>
