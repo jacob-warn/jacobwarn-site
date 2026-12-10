@@ -45,7 +45,7 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - Fonts are self-hosted in `public/fonts/` (woff2, latin and latin-ext), declared in `src/styles/fonts.css`.
 - Newsletter sign-up: a small Worker route (e.g. `/api/subscribe`) calling the MailerLite API. The API key goes in a Cloudflare secret, never in the repo or chat. Add Turnstile for spam.
 - Music videos: lightweight YouTube facade, not full embeds.
-- Analytics: Cloudflare Web Analytics (no cookie banner).
+- Analytics: Cloudflare Web Analytics (switched on in the dashboard, no code) plus Matomo on Jacob's own server (`src/components/Analytics.astro`, site ID 14). Both cookieless, so no cookie banner.
 
 ## Where things live
 
@@ -91,6 +91,5 @@ Done: Astro build, content migration (WordPress and Substack), archives and temp
 
 Still open:
 - Spanish (later - Jacob is fluent; not at launch).
-- Analytics: Jacob is choosing between Cloudflare Web Analytics (no cookies, no banner) and Google Analytics (needs a consent banner).
 - Turnstile on the sign-up forms (needs the site key from Jacob).
 - Nine newsletter images are still hotlinked from storage.mlcdn.com and static.wixstatic.com - copy them into `public/media/` when the environment allows.
