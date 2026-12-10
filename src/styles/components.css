@@ -4,8 +4,8 @@
 .site-header { position: sticky; top: 0; z-index: 30; color: var(--hdr, var(--ink)); background: color-mix(in oklab, var(--paper) 88%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: 0 var(--gutter); }
 .site-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 76px; }
 .brand { justify-self: start; font: 800 1.25rem/1 var(--sans); letter-spacing: -.02em; color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .45em; }
-.w-mark { width: auto; height: 1em; flex: none; transition: transform 400ms var(--spring); }
-.brand:hover .w-mark { transform: rotate(-6deg) scale(1.1); }
+.brand::before { content: ""; width: .62em; height: .62em; border-radius: 50%; background: var(--green); transition: transform 400ms var(--spring); }
+.brand:hover::before { transform: scale(1.35); }
 
 /* the capsule, and the highlighter 'puck' that glides between its links */
 .capsule { position: relative; display: flex; padding: 5px; border-radius: 999px; background: color-mix(in oklab, currentColor 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, currentColor 13%, transparent); }
@@ -16,6 +16,7 @@
   border-radius: 5px 14px 6px 16px / 12px 6px 14px 8px; transform: translateX(var(--x, 0)) rotate(-1.4deg); }
 .capsule.ready .puck { transition: transform 560ms var(--spring), width 560ms var(--spring), opacity 250ms; }
 .site-header[data-panel=me] { --hl: rgb(245 243 236 / .5); }
+.site-header[data-panel=me] .brand::before { background: var(--paper); }
 .site-header[data-panel=songs] { --hl: rgb(255 236 228 / .25); }
 .site-header[data-panel=writing], .site-header[data-panel=hello] { --hl: rgb(117 197 119 / .5); }
 
@@ -28,14 +29,14 @@
 /* phones and small tablets: a 'Menu' button and a sheet of colour cards */
 .menu-toggle { display: none; justify-self: end; align-items: center; gap: 10px; height: 44px; padding: 0 4px 0 14px; border: 0; background: none; color: inherit; font: 700 1rem/1 var(--sans); cursor: pointer; text-decoration: none; }
 html:not(.no-js) .menu-nojs, .no-js button.menu-toggle { display: none !important; }
-.fives { display: grid; gap: 2px; width: 22px; }
-.fives i { height: 3px; border-radius: 2px; transform-origin: center; transition: transform 460ms var(--spring), opacity 200ms; }
-.fives i:nth-child(1) { background: #9cc9de; } .fives i:nth-child(2) { background: #0b2230; transform: scaleX(.75); } .fives i:nth-child(3) { background: #6e1f2b; }
-.fives i:nth-child(4) { background: var(--green); transform: scaleX(.6); } .fives i:nth-child(5) { background: var(--ink); }
-.menu-toggle:hover .fives i { transform: none; }
-.menu-toggle[aria-expanded=true] .fives i { transform: scaleX(0); opacity: 0; }
-.menu-toggle[aria-expanded=true] .fives i:nth-child(2) { transform: translateY(5px) rotate(45deg); opacity: 1; background: var(--ink); }
-.menu-toggle[aria-expanded=true] .fives i:nth-child(4) { transform: translateY(-5px) rotate(-45deg); opacity: 1; background: var(--ink); }
+.menu-icon { display: grid; gap: 2px; width: 22px; }
+.menu-icon i { height: 3px; border-radius: 2px; transform-origin: center; transition: transform 460ms var(--spring), opacity 200ms; }
+.menu-icon i:nth-child(1) { background: #9cc9de; } .menu-icon i:nth-child(2) { background: #0b2230; transform: scaleX(.75); } .menu-icon i:nth-child(3) { background: #6e1f2b; }
+.menu-icon i:nth-child(4) { background: var(--green); transform: scaleX(.6); } .menu-icon i:nth-child(5) { background: var(--ink); }
+.menu-toggle:hover .menu-icon i { transform: none; }
+.menu-toggle[aria-expanded=true] .menu-icon i { transform: scaleX(0); opacity: 0; }
+.menu-toggle[aria-expanded=true] .menu-icon i:nth-child(2) { transform: translateY(5px) rotate(45deg); opacity: 1; background: var(--ink); }
+.menu-toggle[aria-expanded=true] .menu-icon i:nth-child(4) { transform: translateY(-5px) rotate(-45deg); opacity: 1; background: var(--ink); }
 .menu-toggle .lbl { display: grid; text-align: right; } .menu-toggle .lbl > * { grid-area: 1/1; transition: opacity 200ms, transform 300ms var(--spring); }
 .menu-toggle .shut { opacity: 0; transform: translateY(6px); }
 .menu-toggle[aria-expanded=true] .open { opacity: 0; transform: translateY(-6px); }

@@ -27,7 +27,7 @@ Read this whole file before starting work. Ask Jacob before anything you can't u
 
 The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat it as the source of truth for look and behaviour.
 
-- Concept: 'Everything comes in fives' - the site behaves like a numbered edition. The homepage hero is the live issue number of the latest 5 Bullet Friday (currently 57) with a green highlighter stroke swiped through it. It must update automatically from the newest newsletter post.
+- Concept: 'Everything comes in fives' - the site behaves like a numbered edition. The homepage hero is the live issue number of the latest 5 Bullet Friday (58 in December 2026), rolling up like a counter with a green highlighter stroke swiped through it, framed by the edition's masthead and title. It must update automatically from the newest newsletter post.
 - Only two things are numbered: 'Me, in five' and 'This Friday's five'. Everything else gets its own marker (years, issue numbers).
 - Colours: paper #f5f3ec, ink #131513, green #75c577 (highlighter, never body text), deep green #1e5a37 (links), vermilion #ff4f2e (new-edition dot only). Panel fields: green, sky #dcebf2, deep sea #0b2230, velvet red #6e1f2b, ink. Dark mode via `light-dark()`.
 - Type: Schibsted Grotesk (headings, UI) + Newsreader (reading). No monospace.
@@ -69,7 +69,7 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - Old URLs look like `/YYYY/MM/DD/slug/`, and categories `/category/blog/`, `/category/music/`, `/category/5-bullet-friday/`. Keep slugs. Add 301s in `_redirects` (e.g. `/:y/:m/:d/:slug/ /writing/:slug/ 301`), keep RSS at `/feed/`, add a sitemap and canonical URLs.
 - Pull content from the WordPress REST API (`/wp-json/wp/v2/posts`), use rendered content, convert to Markdown, download images and rewrite paths. Clean up Divi leftovers by hand where needed. If this environment can't reach jacobwarn.com, ask Jacob to export the content instead.
 - Spanish: the old site uses TranslatePress (`/es/`). Not decided yet whether Spanish launches with the new site - ask.
-- 5 Bullet Friday edition numbers: '57' was counted from the old archive. Confirm the real numbering with Jacob before relying on it.
+- 5 Bullet Friday edition numbers: counted in date order, including 'Sanchez, shame and saying no to pizza' (filed as Uncategorized). Jacob confirmed the December 2026 edition is No. 58.
 
 ## DNS and email - do not break
 

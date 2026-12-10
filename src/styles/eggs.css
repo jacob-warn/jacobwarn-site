@@ -4,6 +4,6 @@
 .toast:empty { display: none; }
 .snow { position: fixed; inset: 0; z-index: 50; width: 100vw; height: 100vh; pointer-events: none; }
 html.xmas .issue::before { background: #d62f2f; }
-html.xmas .w-mark { color: #d62f2f; }
+html.xmas .brand::before { background: #d62f2f; box-shadow: 0 0 0 3px #75c577; }
 html.xmas .porch { background: #d62f2f; box-shadow: 0 0 60px 20px rgb(214 47 47 / .35), 0 0 180px 80px rgb(214 47 47 / .14); }
 }
