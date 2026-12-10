@@ -1,6 +1,6 @@
 # jacobwarn.com - instructions for Claude
 
-This is the rebuild of Jacob Warn's personal site, jacobwarn.com, moving it off WordPress/Divi (hosted on 20i) to a hand-built site hosted on Cloudflare. It is also a test run: if it works well, Circular Design (Jacob's non-profit web agency) may offer the same set-up to charity clients.
+This is Jacob Warn's personal site, jacobwarn.com: a hand-built Astro site on Cloudflare Workers, which replaced the old WordPress/Divi site (hosted on 20i) on 10 December 2026. It is also a test run: if it works well, Circular Design (Jacob's non-profit web agency) may offer the same set-up to charity clients.
 
 Read this whole file before starting work. Ask Jacob before anything you can't undo.
 
@@ -45,16 +45,19 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - Fonts are self-hosted in `public/fonts/` (woff2, latin and latin-ext), declared in `src/styles/fonts.css`.
 - Newsletter sign-up: a small Worker route (e.g. `/api/subscribe`) calling the MailerLite API. The API key goes in a Cloudflare secret, never in the repo or chat. Add Turnstile for spam.
 - Music videos: lightweight YouTube facade, not full embeds.
-- Analytics: Cloudflare Web Analytics (no cookie banner).
+- Analytics: Cloudflare Web Analytics (switched on in the dashboard, no code) plus Matomo on Jacob's own server (`src/components/Analytics.astro`, site ID 14). Both cookieless, so no cookie banner.
 
 ## Where things live
 
 - `src/content/posts/` - one Markdown file per post. Schema in `src/content.config.ts`.
-- `src/data/legacy-posts.json` - temporary: posts not yet migrated, linking to the old site. Delete once the WordPress migration lands.
+- `src/data/site.ts` - site-wide details (social links, Turnstile site key).
 - `src/lib/posts.ts` - the single list of posts every page uses; `src/lib/rehype-bullets.mjs` turns an edition's `##` headings into numbered bullets.
 - `src/components/` - one file per `<!-- component: -->` marker from the prototype (`home/` holds the six panels).
 - `src/styles/` and `src/scripts/` - the prototype's CSS and JS, moved across.
 - `worker/index.js` - the only server code: `/api/subscribe` adds people to the '5 Bullet Friday' group in MailerLite (found by name). Secrets `MAILERLITE_API_KEY` and `TURNSTILE_SECRET_KEY` live in Cloudflare; the public Turnstile site key goes in `src/data/site.ts`.
+- `src/lib/seo.ts` - structured data (schema.org) and description clipping; `src/pages/llms.txt.ts` - the guide for AI tools; `public/og.png` - the default link-preview card.
+- `src/lib/rehype-images.mjs` - adds sizes and lazy loading to images in posts.
+- `tools/import-substack.mjs` and `.github/workflows/substack.yml` - check Substack hourly and open a pull request for new posts.
 - `tools/check-links.mjs` - the link check (`npm test` runs build and link check).
 
 ## How changes are made
@@ -77,16 +80,16 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 DNS for jacobwarn.com is on Cloudflare (moved from 20i on 9 Dec 2026). Email is Google Workspace; newsletters go through MailerLite.
 
 - Never change or proxy: MX (`smtp.google.com`), the SPF TXT (`v=spf1 include:_spf.google.com include:_spf.mlsend.com include:spf.stackmail.com -all`), `litesrv._domainkey` (MailerLite DKIM), the Google `ghs.googlehosted.com` CNAMEs, `ftp`, `autodiscover`.
-- All records are 'DNS only' for now. The website A/AAAA records still point to the WordPress site on 20i (185.151.30.139). Only switch jacobwarn.com to the new Worker when Jacob says go.
+- The site is live: jacobwarn.com and www.jacobwarn.com are custom domains on the `jacobwarn-site` Worker (production only), since 10 Dec 2026. Cloudflare manages those records - don't edit them by hand.
+- The `*.jacobwarn.com` wildcard A/AAAA records still point to 20i (185.151.30.139). Remove them once Jacob cancels 20i. Other records stay 'DNS only'.
+- The old WordPress site is no longer reachable at jacobwarn.com, so its REST API and the WordPress connector no longer work. Everything has been migrated.
 - To do later: add Google DKIM (`google._domainkey`) and a DMARC record; tidy old `_xmpp-server` SRV and StackMail leftovers.
 
-## Build to-do list
+## Build status
 
-1. Set up Astro in the repo, port the prototype into components (the HTML has `<!-- component: Name -->` markers).
-2. Content collections and schema; migrate all posts and images.
-3. Generate the homepage lists and the issue number from content at build time.
-4. Edition page template (from `prototype/friday.html`), essay and music templates, archive pages.
-5. Redirects, sitemap, RSS, 404 page.
-6. MailerLite sign-up Worker.
-7. Spanish (if Jacob wants it at launch).
-8. Test the preview thoroughly, then switch the domain with Jacob.
+Done: Astro build, content migration (WordPress and Substack), archives and templates, redirects, sitemap, RSS, 404, MailerLite sign-up Worker, SEO and link previews, domain switch.
+
+Still open:
+- Spanish (later - Jacob is fluent; not at launch).
+- Turnstile on the sign-up forms (needs the site key from Jacob).
+- Nine newsletter images are still hotlinked from storage.mlcdn.com and static.wixstatic.com - copy them into `public/media/` when the environment allows.

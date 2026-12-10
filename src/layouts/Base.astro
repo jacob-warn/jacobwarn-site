@@ -6,6 +6,7 @@ import '../styles/components.css';
 import '../styles/prose.css';
 import '../styles/eggs.css';
 import SiteHeader from '../components/SiteHeader.astro';
+import Analytics from '../components/Analytics.astro';
 import { DEFAULT_IMAGE, clip, graph, person, website } from '../lib/seo';
 
 interface Props {
@@ -52,6 +53,7 @@ const ld = JSON.stringify(graph(website, person, ...schema)).replace(/</g, '\\u0
 <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <slot name="head" />
+<Analytics />
 </head>
 <body class={bodyClass}>
 

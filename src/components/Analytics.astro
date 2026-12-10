@@ -1,0 +1,21 @@
+---
+/* Matomo (Jacob's own server, site ID 14), cookieless, so no consent banner is needed.
+   Only runs on the live domain, so previews and local builds don't muddy the numbers.
+   Cloudflare Web Analytics is switched on in the Cloudflare dashboard and needs no code here. */
+---
+<script is:inline>
+  if (/^(www\.)?jacobwarn\.com$/.test(location.hostname)) {
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['disableCookies']);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function () {
+      var u = 'https://matomo.globalsolidarity.foundation/';
+      _paq.push(['setTrackerUrl', u + 'matomo.php']);
+      _paq.push(['setSiteId', '14']);
+      var g = document.createElement('script');
+      g.async = true; g.src = u + 'matomo.js';
+      document.head.append(g);
+    })();
+  }
+</script>
