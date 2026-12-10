@@ -10,8 +10,17 @@
   },
   // Needed by Worker Previews (`wrangler preview`), which builds a preview link for each branch
   "previews": {},
+  // The newsletter sign-up (/api/subscribe). Every other path is served as a static file
+  // without running the Worker. Secrets: MAILERLITE_API_KEY, TURNSTILE_SECRET_KEY.
+  "main": "./worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "MAILERLITE_GROUP_NAME": "5 Bullet Friday"
+  },
+  "observability": { "enabled": true }
 }

@@ -1,15 +1,19 @@
 ---
-/* Newsletter sign-up. Not connected yet: build step 6 adds the MailerLite Worker. */
+/* Newsletter sign-up. Posts to /api/subscribe (worker/index.js), which adds people to the
+   '5 Bullet Friday' group in MailerLite. The script lives in src/scripts/site.js. */
+import { TURNSTILE_SITE_KEY } from '../data/site';
 interface Props { id: string; label?: string; heading?: string }
 const { id, label = 'Your email address', heading } = Astro.props;
 ---
 <!-- component: Signup -->
-<form class="signup" novalidate>
+<form class="signup" action="/api/subscribe" method="post" novalidate data-sitekey={TURNSTILE_SITE_KEY || undefined}>
   {heading && <h2 style="font-size:var(--step-1)">{heading}</h2>}
   <label for={id} class="visually-hidden">{label}</label>
   <div class="row">
     <input id={id} type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
     <button type="submit">Subscribe</button>
   </div>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="ts"></div>
   <p class="note" aria-live="polite"><slot>Free, fortnightly and fairly short.</slot></p>
 </form>

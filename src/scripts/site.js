@@ -17,15 +17,71 @@
 
   /* 2. Lists and the issue number are now rendered at build time from src/content (see src/lib/posts.ts). */
 
-  /* 3. Newsletter signup. Not connected yet: build step 6 adds a small Worker (/api/subscribe) that calls MailerLite. */
-  $$('form.signup').forEach(form => form.addEventListener('submit', e => {
-    e.preventDefault();
-    const input = $('input[type=email]', form), note = $('.note', form);
-    if (!input.checkValidity()) { note.textContent = 'That email looks a little wonky - mind checking it?'; input.focus(); return; }
-    note.dataset.state = 'done';
-    note.textContent = `Lovely - that's ${input.value} noted. (This is a preview, so nothing was actually sent. On the live site you'd get a welcome email.)`;
-    form.reset();
-  }));
+  /* 3. Newsletter signup. Posts to /api/subscribe (worker/index.js), which talks to MailerLite.
+     Turnstile (spam check) only loads once someone starts on a form, and only if a site key is set. */
+  let tsLoad;
+  const loadTurnstile = () => tsLoad ||= new Promise((resolve, reject) => {
+    window.__tsReady = resolve;
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__tsReady';
+    s.async = true; s.onerror = reject;
+    document.head.append(s);
+  });
+  $$('form.signup').forEach(form => {
+    const input = $('input[type=email]', form), note = $('.note', form), box = $('.ts', form);
+    const key = form.dataset.sitekey;
+    let widget, token = '', waiting;
+    const say = (text, state) => { note.textContent = text; note.dataset.state = state || ''; };
+
+    const startTurnstile = () => {
+      if (!key || widget !== undefined) return;
+      widget = null;
+      loadTurnstile().then(() => {
+        widget = turnstile.render(box, {
+          sitekey: key, appearance: 'interaction-only', size: 'flexible',
+          callback: t => { token = t; waiting?.(); },
+          'expired-callback': () => { token = ''; },
+          'error-callback': () => { token = ''; },
+        });
+      }).catch(() => {});
+    };
+    form.addEventListener('focusin', startTurnstile);
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (form.getAttribute('aria-busy') === 'true') return;
+      if (!input.checkValidity()) { say('That email looks a little wonky - mind checking it?', 'error'); input.focus(); return; }
+      form.setAttribute('aria-busy', 'true');
+      try {
+        if (key && !token) {
+          startTurnstile();
+          say("One moment - just checking you're not a robot.");
+          await new Promise((resolve, reject) => { waiting = resolve; setTimeout(reject, 15000); });
+        }
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: input.value, token, website: form.elements.website?.value || '' }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (res.ok && out.ok) {
+          say(`Lovely - you're in. Keep an eye out for an email at ${input.value}, and do check the spam folder if it's shy.`, 'done');
+          form.reset();
+        } else if (out.error === 'email') {
+          say('That email looks a little wonky - mind checking it?', 'error'); input.focus();
+        } else if (out.error === 'robot') {
+          say("The robot check didn't go through. Mind trying again?", 'error');
+        } else {
+          throw new Error(out.error || res.status);
+        }
+      } catch {
+        say("Something went wrong on my end, sorry. Try again in a minute, or email hello@jacobwarn.com and I'll add you by hand.", 'error');
+      } finally {
+        form.removeAttribute('aria-busy');
+        if (widget) { turnstile.reset(widget); token = ''; }
+      }
+    });
+  });
 
   /* 4. Copy email */
   $$('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {

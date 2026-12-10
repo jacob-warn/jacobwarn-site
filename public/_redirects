@@ -14,6 +14,7 @@
 /category/5-bullet-friday/ /fridays/ 301
 /category/5-bullet-friday/* /fridays/ 301
 /category/* /writing/ 301
+/index.php / 301
 /tag/* /writing/ 301
 /author/* /about/ 301
 /es/ / 302
