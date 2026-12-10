@@ -3,6 +3,7 @@ title: "Find Me - Aciman's music plays on, a review"
 slug: find-me-acimans-music-plays-on-a-review
 date: 2020-02-02
 type: essay
+topic: life
 excerpt: "Since October 2017, the fictional queer worlds of Elio and Oliver from Call Me By Your Name have held pride of place as my own most personal and cultural touchstones."
 lang: "en"
 cover: "/media/2022/07/header_blog_4.jpg"

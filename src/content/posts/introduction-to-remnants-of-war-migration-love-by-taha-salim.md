@@ -3,6 +3,7 @@ title: "Introduction to 'Remnants of War, Migration, Love' by Taha Salim"
 slug: introduction-to-remnants-of-war-migration-love-by-taha-salim
 date: 2024-11-29
 type: essay
+topic: borders
 excerpt: "Remnants of War, Migration, Love is available to purchase from €13Author: Taha Salim | Introduction by Jacob Warn | Published November 2024 Introduction Poetry, I have always felt, is a process of..."
 lang: "en"
 cover: "/media/2024/11/remants-of-war-migration-love.jpg"

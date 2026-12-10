@@ -3,6 +3,7 @@ title: "5 Top Tips for Refugee Story-telling"
 slug: 5-top-tips-for-refugee-story-telling
 date: 2023-07-25
 type: essay
+topic: borders
 excerpt: "Originally posted on Comic Relief How to tell compelling, ethical and inclusive stories, featuring the RE-ROOTED exhibition story-tellers Hassan Akkad, Emma Price and Janahan."
 lang: "en"
 cover: "/media/2024/03/cover.jpeg"

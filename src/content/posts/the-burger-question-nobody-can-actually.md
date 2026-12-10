@@ -3,6 +3,7 @@ title: "The burger question nobody can actually answer"
 slug: the-burger-question-nobody-can-actually
 date: 2026-06-03
 type: essay
+topic: animals
 excerpt: "The beef vs chicken debate isn't a moral question. It's a trap."
 lang: en
 cover: "/media/substack/the-burger-question-nobody-can-actually/e5f76623-2e44-4bf3-968a-5026930b624f_1200x630.jpg"

@@ -3,6 +3,7 @@ title: "Welcome to Can Collet - Life in Barcelona"
 slug: welcome-to-can-collet-life-in-barcelona
 date: 2026-01-29
 type: essay
+topic: life
 excerpt: "When I tell people I live with 13 people, it never fails to raise a few eyebrows. But to me, it's not strange at all. In fact, it is a delight."
 lang: "en"
 cover: "/media/2026/01/WhatsApp-Image-2026-01-29-at-16.07.21.jpeg"

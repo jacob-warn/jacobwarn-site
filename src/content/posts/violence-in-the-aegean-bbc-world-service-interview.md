@@ -3,6 +3,7 @@ title: "Violence in the Aegean - BBC World Service Interview"
 slug: violence-in-the-aegean-bbc-world-service-interview
 date: 2022-04-16
 type: essay
+topic: borders
 excerpt: "Recording of my interview with the BBC from 2nd March 2020."
 lang: "en"
 cover: "/media/2022/07/header_blog_5.jpg"

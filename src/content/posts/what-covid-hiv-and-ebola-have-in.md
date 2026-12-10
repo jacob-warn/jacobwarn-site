@@ -3,6 +3,7 @@ title: "What Covid, HIV and Ebola Have in Common"
 slug: what-covid-hiv-and-ebola-have-in
 date: 2026-06-17
 type: essay
+topic: animals
 excerpt: "They all jumped to us from animals - and our food system is making the next one more likely."
 lang: en
 cover: "/media/substack/what-covid-hiv-and-ebola-have-in/48ccf094-2b37-4de7-b53f-2d4f898e87ef_1200x630.jpg"

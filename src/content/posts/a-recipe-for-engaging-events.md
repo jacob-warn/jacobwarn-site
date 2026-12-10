@@ -3,6 +3,7 @@ title: "A recipe for engaging events"
 slug: a-recipe-for-engaging-events
 date: 2024-12-19
 type: essay
+topic: charities
 excerpt: "Originally posted on Comic ReliefBy Jacob Warn with Tanya Murphy - Comic Relief Across Borders Learning Coordinators The Across Borders Learning Programme shares its recipe for co-creating warm,..."
 lang: "en"
 cover: "/media/2025/01/cr_image_2.jpeg"

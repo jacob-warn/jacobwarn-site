@@ -3,6 +3,7 @@ title: "Why quitting meat feels like a sacrifice - and why that's the whole prob
 slug: why-quitting-meat-feels-like-a-sacrifice
 date: 2026-06-07
 type: essay
+topic: animals
 excerpt: "84% of vegans quit. It's not about willpower, taste or convenience - it's about belief. The psychology behind why most people fail at plant-based eating."
 lang: en
 cover: "/media/substack/why-quitting-meat-feels-like-a-sacrifice/e7761b9e-67c0-4c2f-a9fa-93fa809a4b90_1200x630.jpg"

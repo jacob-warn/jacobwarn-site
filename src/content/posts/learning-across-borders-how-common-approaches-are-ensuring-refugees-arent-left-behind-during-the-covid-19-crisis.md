@@ -3,6 +3,7 @@ title: "Learning Across Borders: how common approaches are ensuring refugees are
 slug: learning-across-borders-how-common-approaches-are-ensuring-refugees-arent-left-behind-during-the-covid-19-crisis
 date: 2020-07-17
 type: essay
+topic: borders
 excerpt: "Originally posted on Comic Relief By Tanya Murphy and Jacob Warn, external Learning Coordinators, Across Borders For civil society organisations (CSOs), the challenges of working with people seeking..."
 lang: "en"
 cover: "/media/2024/03/acrossborders.jpg"

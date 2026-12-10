@@ -1,5 +1,6 @@
 ---
 import { getLatestEdition } from '../lib/posts';
+import WMark from './WMark.astro';
 
 type Section = 'fridays' | 'writing' | 'music' | 'about' | 'meet';
 interface Props { current?: Section; home?: boolean }
@@ -19,7 +20,7 @@ const links: { id: Section; label: string; href: string; note: string; field: st
 <!-- component: SiteHeader (desktop: capsule with a gliding highlighter; phones: colour-card sheet) -->
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href={home ? '#cover' : '/'}>Jacob Warn</a>
+    <a class="brand" href={home ? '#cover' : '/'}><WMark />Jacob Warn</a>
     <nav class="nav capsule" aria-label="Main">
       <span class="puck" aria-hidden="true"></span>
       {links.map(l => <a href={l.href} aria-current={at(l.id)}>{l.label}</a>)}

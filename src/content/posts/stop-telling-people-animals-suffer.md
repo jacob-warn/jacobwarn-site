@@ -3,6 +3,7 @@ title: "Stop Telling People Animals Suffer"
 slug: stop-telling-people-animals-suffer
 date: 2026-07-01
 type: essay
+topic: animals
 excerpt: "The vegan movement keeps losing the argument. Not because the facts are wrong. Because guilt is not a strategy. New essay on why we need to stop attacking the negatives and start dismantling the positives."
 lang: en
 cover: "/media/substack/stop-telling-people-animals-suffer/3740390b-262b-467a-9cd3-cec9b094c79d_1200x630.jpg"

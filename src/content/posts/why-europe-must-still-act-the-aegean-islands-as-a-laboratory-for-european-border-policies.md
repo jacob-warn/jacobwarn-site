@@ -3,6 +3,7 @@ title: "Why Europe Must Still Act: The Aegean Islands as a Laboratory for Europe
 slug: why-europe-must-still-act-the-aegean-islands-as-a-laboratory-for-european-border-policies
 date: 2022-03-10
 type: essay
+topic: borders
 excerpt: "Originally posted on University of Oxford's Border Criminologies Blog Guest post by Robin Vandevoordt and Jacob Warn."
 lang: "en"
 cover: "/media/2024/03/borders.jpeg"

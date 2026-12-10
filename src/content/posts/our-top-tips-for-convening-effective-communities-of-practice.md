@@ -3,6 +3,7 @@ title: "Our Top Tips for convening effective Communities of Practice"
 slug: our-top-tips-for-convening-effective-communities-of-practice
 date: 2024-12-19
 type: essay
+topic: charities
 excerpt: "Originally posted on Comic Relief The Across Borders Learning Programme shares its top tips for convening effective communities of practice to foster learning between organisations."
 lang: "en"
 cover: "/media/2025/01/cr_image.jpeg"

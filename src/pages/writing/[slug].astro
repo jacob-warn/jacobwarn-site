@@ -24,7 +24,7 @@ const more = (await getPosts()).filter(p => p.type === data.type && p.slug !== e
     <main>
       <EditionHeader issue={data.issue!} title={data.title} highlight={data.highlight} date={data.date} minutes={minutes} />
       <!-- component: EditionBody (rendered from Markdown) -->
-      <article class="band prose"><Content /></article>
+      <article class="band prose" data-progress><Content /></article>
       <EditionFooter slug={entry.id} />
     </main>
     <SiteFooter />
@@ -43,7 +43,7 @@ const more = (await getPosts()).filter(p => p.type === data.type && p.slug !== e
           <h1>{data.title}</h1>
         </div>
       </header>
-      <article class="band prose" style="padding-top:clamp(24px,3vw,40px)"><Content /></article>
+      <article class="band prose" data-progress style="padding-top:clamp(24px,3vw,40px)"><Content /></article>
       <section class="band edition-foot" aria-label="Subscribe and more to read">
         <div class="wrap">
           <Signup id="email-post" label="Email address" heading="Five ideas, every other Friday" />

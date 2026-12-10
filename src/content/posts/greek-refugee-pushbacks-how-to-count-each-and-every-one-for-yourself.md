@@ -3,6 +3,7 @@ title: "Greek Refugee Pushbacks: how to count each and every one for yourself"
 slug: greek-refugee-pushbacks-how-to-count-each-and-every-one-for-yourself
 date: 2022-04-15
 type: essay
+topic: borders
 excerpt: "2020 was a year of many things. Beset amongst these manifold tragic, scary and outrageous happenings was the rise and quiet systematisation of pushbacks - or refoulement - of refugees from the Greek..."
 lang: "en"
 cover: "/media/2022/07/header_blog_2.jpg"

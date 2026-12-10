@@ -3,6 +3,7 @@ title: "Better websites for a better world - GSF Creations"
 slug: better-websites-for-a-better-world-gsf-creations
 date: 2024-02-08
 type: essay
+topic: charities
 excerpt: "Reposted from GSF Creations It may not be obvious why a web design agency would want to have a social impact."
 lang: "en"
 cover: "/media/2024/03/GSF-Creations-Portfolio-Images.jpg"

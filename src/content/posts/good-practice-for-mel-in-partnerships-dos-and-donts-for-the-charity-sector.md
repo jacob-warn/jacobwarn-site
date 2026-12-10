@@ -3,6 +3,7 @@ title: "Good practice for MEL in partnerships: DOs and DON'Ts for the charity se
 slug: good-practice-for-mel-in-partnerships-dos-and-donts-for-the-charity-sector
 date: 2023-10-13
 type: essay
+topic: charities
 excerpt: "Originally posted by Refugee Action's Explore Adapt Renew Love it or hate it, monitoring, evaluation and learning (MEL) is becoming an ever more intrinsic part of charities' work. And rightly so."
 lang: "en"
 cover: "/media/2024/03/mel-scaled.jpeg"

@@ -16,6 +16,7 @@ const posts = defineCollection({
       excerpt: z.string(),
       lang: z.enum(['en', 'es']).default('en'),
       tags: z.array(z.string()).default([]),
+      topic: z.enum(['animals', 'borders', 'charities', 'life']).optional(), // essays only: drives the filters on /writing/
       cover: z.string().optional(),
       draft: z.boolean().default(false),
 

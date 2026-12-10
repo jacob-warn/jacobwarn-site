@@ -3,6 +3,7 @@ title: "Impact Management Learning Resources"
 slug: impact-management-learning-resources
 date: 2024-10-25
 type: essay
+topic: charities
 excerpt: "A crib sheet of useful courses, presentations and toolkits for monitoring, evaluation and learning."
 lang: "en"
 cover: "/media/2024/10/MEL-Resources.jpg"

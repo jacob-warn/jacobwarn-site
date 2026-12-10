@@ -16,7 +16,6 @@ interface Props {
 }
 const { title, description, current, home = false, bodyClass } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%2375c577'/%3E%3C/svg%3E";
 ---
 <!DOCTYPE html>
 <html lang="en-GB" class="no-js">
@@ -26,7 +25,9 @@ const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 <title>{title}</title>
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
-<link rel="icon" href={favicon}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <slot name="head" />
@@ -34,6 +35,7 @@ const favicon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 <body class={bodyClass}>
 
 <SiteHeader current={current} home={home} />
+<div class="read-progress" aria-hidden="true"></div>
 
 <slot />
 

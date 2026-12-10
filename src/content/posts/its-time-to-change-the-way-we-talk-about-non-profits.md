@@ -3,6 +3,7 @@ title: "It's time to change the way we talk about non-profits"
 slug: its-time-to-change-the-way-we-talk-about-non-profits
 date: 2022-04-15
 type: essay
+topic: charities
 excerpt: "I hate the word non-profit. It doesn't do justice to reality. As a charity, I prefer to think of us as in the profit-making business. For good reason, too."
 lang: "en"
 tags: ["nonprofit"]

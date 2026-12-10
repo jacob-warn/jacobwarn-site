@@ -3,6 +3,7 @@ title: "Celebrating the release of The Asylum Speakers Podcast"
 slug: celebrating-the-release-of-the-asylum-speakers-podcast
 date: 2022-06-15
 type: essay
+topic: borders
 excerpt: "Originally posted on Comic Relief By Jacob Warn with Tanya Murphy, Comic Relief Across Borders Learning Coordinators Two years ago, Comic Relief launched Across Borders, a £7 million funding..."
 lang: "en"
 cover: "/media/2024/03/Black-Logo-V1.png"

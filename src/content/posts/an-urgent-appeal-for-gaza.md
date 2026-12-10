@@ -3,6 +3,7 @@ title: "An urgent appeal for Gaza"
 slug: an-urgent-appeal-for-gaza
 date: 2023-11-12
 type: essay
+topic: borders
 excerpt: "Dear friends, Today I want to draw your attention to our urgent appeal to raise funds for communities in the Gaza strip."
 lang: "en"
 cover: "/media/2024/04/gaza.avif"

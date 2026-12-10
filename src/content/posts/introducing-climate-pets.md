@@ -3,6 +3,7 @@ title: "Introducing Climate Pets"
 slug: introducing-climate-pets
 date: 2022-07-29
 type: essay
+topic: charities
 excerpt: "Well, it's been months in the making, but together with Cyril Romann I'm proud to present Climate Pets - the world's first community of climate positive cats and dogs."
 lang: "en"
 tags: ["climate-pets", "environment", "pets", "start-up"]

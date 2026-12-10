@@ -3,6 +3,7 @@ title: "Cheese Biscuits (Vegan Friendly) - A Family Recipe"
 slug: cheese-biscuits-vegan-friendly-a-family-recipe
 date: 2025-06-20
 type: essay
+topic: life
 excerpt: "These delicious, flaky cheese biscuits are perfect for afternoon tea or as a savoury snack. We've been making them for years, as gifts to each other in the family."
 lang: "en"
 cover: "/media/2025/06/cheese-biscuits.png"

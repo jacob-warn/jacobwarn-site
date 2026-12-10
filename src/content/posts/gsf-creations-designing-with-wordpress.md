@@ -3,6 +3,7 @@ title: "GSF Creations: designing with WordPress"
 slug: gsf-creations-designing-with-wordpress
 date: 2024-02-22
 type: essay
+topic: charities
 excerpt: "Reposted from GSF Creations Back in early 2023, we decided to set up GSF Creations, a non-profit web design agency that would specialise in supporting other nonprofits and local businesses to improve..."
 lang: "en"
 cover: "/media/2024/03/GSF-Creations-Portfolio-Images-1.jpg"

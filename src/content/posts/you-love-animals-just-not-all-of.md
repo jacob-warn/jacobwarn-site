@@ -3,6 +3,7 @@ title: "You love animals. Just not all of them."
 slug: you-love-animals-just-not-all-of
 date: 2026-06-19
 type: essay
+topic: animals
 excerpt: "Why we're really not bad people. We're just brainwashed ones."
 lang: en
 cover: "/media/substack/you-love-animals-just-not-all-of/8873954d-a5bd-4bdc-a767-82beb721c446_2242x1310.jpg"

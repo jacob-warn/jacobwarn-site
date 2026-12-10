@@ -3,6 +3,7 @@ title: "3 years later, stronger than ever"
 slug: 3-years-later-stronger-than-ever
 date: 2022-11-30
 type: essay
+topic: borders
 excerpt: "Originally posted on Comic Relief Despite facing its hardest year yet, the Across Borders cohort continues to demonstrate that our best hope for the future lies in a strong community."
 lang: "en"
 cover: "/media/2024/03/backing_slide-scaled.jpeg"

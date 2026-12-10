@@ -63,6 +63,22 @@
     box.replaceChildren(f); f.focus();
   }));
 
+  /* 7b. Reading progress: a thin green line along the top that fills as you read the article (not the footer) */
+  const article = $('[data-progress]'), bar = $('.read-progress');
+  if (article && bar) {
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const r = article.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight * .6)));
+      bar.style.transform = `scaleX(${t})`;
+      bar.classList.toggle('on', t > 0);
+    };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener('resize', draw);
+    draw();
+  }
+
   /* 8. Footer year */
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 }

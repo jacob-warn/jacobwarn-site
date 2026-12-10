@@ -3,6 +3,7 @@ title: "The Best Discounted Software for Non-Profits, Charities and CICs"
 slug: discounted-software-for-charities
 date: 2025-03-19
 type: essay
+topic: charities
 excerpt: "Running a non-profit or charity isn't easy. Often, the limiting factor is simply money."
 lang: "en"
 cover: "/media/2025/03/Discounted-Charity-Software.jpg"

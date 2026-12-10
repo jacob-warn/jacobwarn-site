@@ -11,6 +11,7 @@ export type Post = {
   issue?: number;
   excerpt: string;
   tags: string[];
+  topic?: 'animals' | 'borders' | 'charities' | 'life';
   featured: boolean;
   year?: string;
   credit?: string;

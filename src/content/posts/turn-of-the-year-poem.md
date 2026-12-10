@@ -3,6 +3,7 @@ title: "Turn of the Year - poem"
 slug: turn-of-the-year-poem
 date: 2025-11-14
 type: essay
+topic: life
 excerpt: "When did the mornings grow ever so coldAnd the nights so awfully old? When did the street lights that splash in the rainStart their shimmering over soaked drains?"
 lang: "en"
 tags: ["poetry"]

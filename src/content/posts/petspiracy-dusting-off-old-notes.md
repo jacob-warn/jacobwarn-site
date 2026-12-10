@@ -3,6 +3,7 @@ title: "Petspiracy - dusting off old notes"
 slug: petspiracy-dusting-off-old-notes
 date: 2025-11-14
 type: essay
+topic: charities
 excerpt: "Last week, I dived into some dusty old drives to look at my notes on 'Petspiracy', the name I gave to an issue I personally feel needs far more airtime."
 lang: "en"
 cover: "/media/2025/11/Petspiracy-3000-×-3000px-min.png"

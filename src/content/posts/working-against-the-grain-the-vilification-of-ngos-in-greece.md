@@ -3,6 +3,7 @@ title: "Working against the grain: the vilification of NGOs in Greece"
 slug: working-against-the-grain-the-vilification-of-ngos-in-greece
 date: 2020-02-10
 type: essay
+topic: borders
 excerpt: "At school, representatives from charities often came to speak on Friday morning assemblies."
 lang: "en"
 cover: "/media/2022/07/header_blog_8.jpg"

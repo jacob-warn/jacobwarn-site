@@ -3,6 +3,7 @@ title: "A night of poetry in Athens"
 slug: a-night-of-poetry-in-athens
 date: 2025-10-17
 type: essay
+topic: borders
 excerpt: "It was a night to remember. Almost 1 year after the launch of Remnants of War, Migration, Love by Taha Salim in Barcelona, we took the book all the way to Athens."
 lang: "en"
 cover: "/media/2025/10/Booklauch_DSF4247_2025_43.jpg"

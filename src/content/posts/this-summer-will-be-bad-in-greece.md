@@ -3,6 +3,7 @@ title: "This summer will be bad in Greece"
 slug: this-summer-will-be-bad-in-greece
 date: 2026-06-10
 type: essay
+topic: borders
 excerpt: "Ten years after the refugee crisis, conditions have worsened - and our attention has moved on. That's not an accident."
 lang: en
 cover: "/media/substack/this-summer-will-be-bad-in-greece/f8c6bb5f-8720-4c31-93b7-3a4d2d66d28b_1560x970.jpg"

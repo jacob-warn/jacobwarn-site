@@ -3,6 +3,7 @@ title: "Welcome to the Land of Oz: an anti-speciesist review of Wicked: For Good
 slug: welcome-to-the-land-of-oz-an-anti-speciesist-review-of-wicked-for-good
 date: 2026-01-09
 type: essay
+topic: animals
 excerpt: "In the opening scene of Wicked: For Good, the second instalment of Jon M. Chu's film adaptation, Elphaba, the green-faced Wicked Witch of the West played by Cynthia Erivo swoops down on her flying..."
 lang: "en"
 cover: "/media/2026/01/wicked-movie-poster-cynthia-erivo-ariana-grande-2024-movies.jpg"

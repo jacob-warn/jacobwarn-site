@@ -3,6 +3,7 @@ title: "The Poor Print: celebrating 6 years and 50+ issues!"
 slug: the-poor-print-celebrating-6-years-and-50-issues
 date: 2020-02-09
 type: essay
+topic: life
 excerpt: "When we resolved to launch The Poor Print as a digital and printed paper for Oriel College in 2014, little did we know that it would become such a rich, regular and robust bi-weekly publication."
 lang: "en"
 cover: "/media/2022/07/header_blog_1.jpg"

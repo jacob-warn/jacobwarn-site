@@ -3,6 +3,7 @@ title: "A trillion ways to die: an interactive story-telling experiment"
 slug: a-trillion-ways-to-die-an-interactive-story-telling-experiment
 date: 2025-12-19
 type: essay
+topic: animals
 excerpt: "This week, I'm sharing a small side project I've been working on: an interactive experience that I hope will change how you think about the animals we eat from the sea."
 lang: "en"
 cover: "/media/2025/12/anchoveta-2.jpg"
