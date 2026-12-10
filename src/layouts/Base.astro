@@ -6,6 +6,7 @@ import '../styles/components.css';
 import '../styles/prose.css';
 import '../styles/eggs.css';
 import SiteHeader from '../components/SiteHeader.astro';
+import { DEFAULT_IMAGE, clip, graph, person, website } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -13,9 +14,19 @@ interface Props {
   current?: 'fridays' | 'writing' | 'music' | 'about' | 'meet';
   home?: boolean;
   bodyClass?: string;
+  /** Picture shown when the page is shared (a path under public/). */
+  image?: string;
+  /** For posts: published date, so link previews and search know it is an article. */
+  published?: Date;
+  /** Extra schema.org nodes for this page; the site and Jacob are always included. */
+  schema?: object[];
+  noindex?: boolean;
 }
-const { title, description, current, home = false, bodyClass } = Astro.props;
+const { title, description, current, home = false, bodyClass, image = DEFAULT_IMAGE, published, schema = [], noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const desc = clip(description);
+const imageUrl = new URL(image, Astro.site).href;
+const ld = JSON.stringify(graph(website, person, ...schema)).replace(/</g, '\\u003c');
 ---
 <!DOCTYPE html>
 <html lang="en-GB" class="no-js">
@@ -23,8 +34,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content={description}>
+<meta name="description" content={desc}>
 <link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:site_name" content="Jacob Warn">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content={published ? 'article' : 'website'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={desc}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={imageUrl}>
+{published && <meta property="article:published_time" content={published.toISOString()}>}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Jacob Warn" href="/feed.xml">
+<script type="application/ld+json" set:html={ld} />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
