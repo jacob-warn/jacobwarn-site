@@ -32,7 +32,8 @@ for (const file of files) {
     if (/^(mailto:|tel:|data:|javascript:)/.test(url)) continue;
     if (/^https?:\/\//.test(url)) { external.add(url); continue; }
     checked++;
-    const [pathPart, hash] = url.split('#');
+    const [withQuery, hash] = url.split('#');
+    const pathPart = withQuery.split('?')[0];
     const abs = pathPart === '' ? page : pathPart.startsWith('/') ? pathPart : posix.join(dirname(page + 'x'), pathPart);
     const target = await resolve(abs);
     if (!target) { broken++; console.log(`✗ ${page} → ${url} (no such page or file)`); continue; }
