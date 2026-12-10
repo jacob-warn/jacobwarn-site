@@ -7,6 +7,7 @@ issue: 58
 highlight: a sea of plates
 excerpt: 5 Bullet Friday is back - AI 2040, a winter fundraiser for Gaza, switching to Signal, lessons from marriage equality and a finished first draft.
 lang: en
+substack: "https://jacobwarn.substack.com/p/5-bullet-friday-super-intelligence"
 tags: [ai, gaza-food-project, signal, animals, book]
 leads:
   - AI 2040, a choose-your-own future

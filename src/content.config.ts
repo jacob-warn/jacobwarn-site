@@ -26,6 +26,7 @@ const posts = defineCollection({
       featured: z.boolean().default(false), // essays: the deep-sea feature on the homepage
       year: z.string().optional(), // music: which Christmas it was for
       credit: z.string().optional(), // music: who's singing, if not the Warn family
+      substack: z.string().url().optional(), // where it was first published, if on Substack
     })
     .refine(p => p.type !== 'newsletter' || p.issue, { message: 'Newsletters need an issue number', path: ['issue'] })
     .refine(p => !p.highlight || p.title.includes(p.highlight), { message: 'highlight must appear in the title', path: ['highlight'] }),
