@@ -53,6 +53,16 @@
     img.src = el.dataset.photo;
   });
 
-  /* 7. Footer year */
+  /* 7. YouTube facades: swap in the real player only when someone presses play */
+  $$('.yt').forEach(box => $('.yt-link', box).addEventListener('click', e => {
+    e.preventDefault();
+    const f = Object.assign(document.createElement('iframe'), {
+      src: `https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1`,
+      title: 'YouTube video', allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true,
+    });
+    box.replaceChildren(f); f.focus();
+  }));
+
+  /* 8. Footer year */
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 }

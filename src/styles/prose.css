@@ -1,0 +1,23 @@
+/* Long-form reading: everything that comes out of a post's Markdown. */
+@layer components {
+  .prose h2 { font-size: 1.5rem; line-height: 1.2; margin-top: 1.8em; }
+  .prose h3 { font-size: 1.25rem; margin-top: 1.5em; }
+  .prose ul { list-style: disc; padding-left: 1.3em; }
+  .prose ol { list-style: decimal; padding-left: 1.3em; }
+  .prose ul.opps { list-style: none; padding: 22px 24px; }
+  .prose li + li { margin-top: .35em; }
+  .prose img { border-radius: 6px; height: auto; }
+  .prose audio, .prose video { width: 100%; }
+  .prose table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+  .prose th, .prose td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .prose blockquote { border-left: 3px solid var(--green); padding-left: 1em; font-style: italic; }
+
+  /* component: Embeds (YouTube facade, Spotify) */
+  .prose .yt { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #131513; }
+  .prose .yt img, .prose .yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+  .prose .yt-link { display: block; position: absolute; inset: 0; }
+  .prose .yt-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: var(--green); box-shadow: 0 10px 30px -8px rgb(0 0 0 / .5); transition: transform 250ms var(--ease); }
+  .prose .yt-play::after { content: ""; position: absolute; left: 29px; top: 23px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent #131513; }
+  .prose .yt-link:hover .yt-play, .prose .yt-link:focus-visible .yt-play { transform: scale(1.08); }
+  .prose iframe.spotify { width: 100%; border: 0; border-radius: 12px; }
+}

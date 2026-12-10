@@ -1,9 +1,6 @@
 import { getCollection } from 'astro:content';
-import legacy from '../data/legacy-posts.json';
 
-/* One list of posts for every page, newest first.
-   Posts in src/content/posts link to their own page here. Until the WordPress migration lands,
-   src/data/legacy-posts.json fills the gaps and links to the old site. Delete it once everything has moved. */
+/* One list of posts for every page, newest first. */
 
 export type Post = {
   slug: string;
@@ -19,7 +16,6 @@ export type Post = {
   credit?: string;
   leads?: string[];
   url: string;
-  local: boolean; // true when the post has a page on this site
 };
 
 export const postUrl = (slug: string) => `/writing/${slug}/`;
@@ -32,13 +28,8 @@ export async function getPosts(): Promise<Post[]> {
     ...data,
     slug: id,
     url: postUrl(id),
-    local: true,
   }));
-  const have = new Set(local.map(p => p.slug));
-  const old: Post[] = (legacy as any[])
-    .filter(p => !have.has(p.slug))
-    .map(p => ({ tags: [], featured: false, ...p, date: new Date(p.date), url: p.legacyUrl, local: false }));
-  cache = [...local, ...old].sort((a, b) => b.date.getTime() - a.date.getTime());
+  cache = local.sort((a, b) => b.date.getTime() - a.date.getTime());
   return cache;
 }
 

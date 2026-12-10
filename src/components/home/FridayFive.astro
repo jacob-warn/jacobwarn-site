@@ -18,7 +18,7 @@ const leads = latest.leads ?? [];
     </div>
     <ol class="leads" data-depth="1.12">
       {leads.map((lead, i) => (
-        <li><span class="i">{i + 1}.</span><a href={latest.local ? `${latest.url}#bullet-${i + 1}` : latest.url}>{lead}</a></li>
+        <li><span class="i">{i + 1}.</span><a href={`${latest.url}#bullet-${i + 1}`}>{lead}</a></li>
       ))}
     </ol>
   </div>

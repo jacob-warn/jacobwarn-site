@@ -3,7 +3,7 @@ title: Super-intelligence, Signal and a sea of plates
 slug: 5-bullet-friday-super-intelligence-signal-and-a-sea-of-plates
 date: 2026-12-04
 type: newsletter
-issue: 57
+issue: 58
 highlight: a sea of plates
 excerpt: 5 Bullet Friday is back - AI 2040, a winter fundraiser for Gaza, switching to Signal, lessons from marriage equality and a finished first draft.
 lang: en
