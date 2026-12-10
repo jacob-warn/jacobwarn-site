@@ -8,6 +8,8 @@
   "build": {
     "command": "npm run build"
   },
+  // Needed by Worker Previews (`wrangler preview`), which builds a preview link for each branch
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
