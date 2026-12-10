@@ -33,10 +33,12 @@
     track.style.backgroundColor = mix(cols[i], cols[j], f);
     const fg = mix(fgs[i], fgs[j], f);
     header.style.setProperty('--hdr', fg);
+    header.style.setProperty('--hbg', mix(cols[i], cols[j], f));
     pager.style.setProperty('--hdr', fg);
     bar.style.transform = `scaleX(${t})`;
     const cur = Math.round(p);
     pg.textContent = cur + 1;
+    header.dataset.panel = panels[cur].id.replace('cover', '');
     pageBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === cur)));
     depthEls.forEach((list, k) => {
       const local = k - p;
@@ -56,7 +58,7 @@
       measure(); placeSnaps(); update();
     } else {
       rail.style.transform = ''; track.style.backgroundColor = '';
-      header.style.removeProperty('--hdr'); pager.style.removeProperty('--hdr');
+      header.style.removeProperty('--hdr'); header.style.removeProperty('--hbg'); delete header.dataset.panel; pager.style.removeProperty('--hdr');
       depthEls.flat().forEach(([el]) => { el.style.transform = ''; });
     }
   };
@@ -99,22 +101,20 @@
   const start = panels.findIndex(pn => `#${pn.id}` === location.hash);
   if (start > 0) requestAnimationFrame(() => goTo(start, true));
 
-  /* Odometer: the issue number rolls up, then the highlighter swipes through it */
+  /* The counter: each digit is a wheel that rolls up to the live issue number, then the highlighter swipes through.
+     Without JS the plain number shows; reduced motion shows it settled. */
   const odo = $('#odo'), issue = odo && odo.closest('.issue');
   if (odo) {
-    const target = parseInt(odo.textContent, 10) || 57;
-    if (reduce.matches) issue.classList.add('on');
-    else {
-      const t0 = performance.now(), dur = 1100;
-      odo.classList.add('count');
-      const step = now => {
-        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        odo.textContent = String(Math.max(1, Math.round(e * target))).padStart(2, '0');
-        if (k < 1) requestAnimationFrame(step); else issue.classList.add('on');
-      };
-      odo.textContent = '01';
-      requestAnimationFrame(step);
-    }
+    const n = odo.dataset.issue || odo.textContent.trim();
+    odo.innerHTML = [...n].map(() => `<span class="wheel">${[...'0123456789'].map(d => `<span>${d}</span>`).join('')}</span>`).join('');
+    odo.classList.add('wheels');
+    const wheels = [...odo.children];
+    const go = () => {
+      [...n].forEach((d, k) => { wheels[k].style.setProperty('--d', d); wheels[k].children[d].classList.add('on'); });
+      if (reduce.matches) { issue.classList.add('on'); odo.classList.add('settled'); }
+      else { setTimeout(() => issue.classList.add('on'), 1100); setTimeout(() => odo.classList.add('settled'), 1700); }
+    };
+    reduce.matches ? go() : requestAnimationFrame(() => requestAnimationFrame(go));
   }
 
   /* The shoal: a few dozen fish swim past and scatter from the pointer */

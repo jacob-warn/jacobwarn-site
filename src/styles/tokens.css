@@ -24,6 +24,7 @@
     --hl: light-dark(#75c577, rgb(117 197 119 / .42));
     --link: light-dark(#1e5a37, #93db95);
     --signal: #ff4f2e;
+    --spring: cubic-bezier(.32, .72, 0, 1);
 
     /* type */
     --sans: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;

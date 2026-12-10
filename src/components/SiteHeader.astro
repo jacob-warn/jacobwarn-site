@@ -1,20 +1,85 @@
 ---
+import { getLatestEdition } from '../lib/posts';
+
 type Section = 'fridays' | 'writing' | 'music' | 'about' | 'meet';
 interface Props { current?: Section; home?: boolean }
 const { current, home = false } = Astro.props;
+const latest = await getLatestEdition();
 const at = (s: Section) => (current === s ? 'page' : undefined);
+
 // On the homepage, Writing and Music jump to their panels; everywhere else they go to the archives.
+const links: { id: Section; label: string; href: string; note: string; field: string }[] = [
+  { id: 'fridays', label: 'Fridays', href: '/fridays/', note: latest.title, field: 'sky' },
+  { id: 'writing', label: 'Writing', href: home ? '#writing' : '/writing/', note: 'The longer thoughts, with the kettle on', field: 'sea' },
+  { id: 'music', label: 'Music', href: home ? '#songs' : '/music/', note: 'Including the family Christmas song', field: 'red' },
+  { id: 'about', label: 'About', href: '/about/', note: 'Me, in rather more than five', field: 'green' },
+  { id: 'meet', label: 'Meet', href: '/meet/', note: 'Book a chat in my calendar', field: 'ink' },
+];
 ---
-<!-- component: SiteHeader -->
+<!-- component: SiteHeader (desktop: capsule with a gliding highlighter; phones: colour-card sheet) -->
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href={home ? '#cover' : '/'}>Jacob Warn</a>
-    <nav class="nav" aria-label="Main">
-      <a href="/fridays/" aria-current={at('fridays')}>Fridays</a>
-      <a href={home ? '#writing' : '/writing/'} aria-current={at('writing')}>Writing</a>
-      <a href={home ? '#songs' : '/music/'} aria-current={at('music')}>Music</a>
-      <a href="/about/" aria-current={at('about')}>About</a>
-      <a href="/meet/" aria-current={at('meet')}>Meet</a>
+    <nav class="nav capsule" aria-label="Main">
+      <span class="puck" aria-hidden="true"></span>
+      {links.map(l => <a href={l.href} aria-current={at(l.id)}>{l.label}</a>)}
     </nav>
+    <div class="hdr-actions">
+      <a class="hdr-issue" href={latest.url}><i aria-hidden="true"></i>No. {latest.issue}</a>
+      <a class="hdr-sub" href="/subscribe/">Subscribe</a>
+    </div>
+    <a class="menu-toggle menu-nojs" href="#menu">Menu</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="lbl"><span class="open">Menu</span><span class="shut" aria-hidden="true">Close</span></span>
+      <span class="fives" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
   </div>
 </header>
+
+<nav class="sheet" id="menu" aria-label="Menu">
+  <div class="sheet-cta"><p><b>Never miss a Friday.</b>Free, friendly and fortnightly.</p><a class="sheet-btn" href="/subscribe/">Subscribe</a></div>
+  <ul class="cards">
+    {links.map(l => (
+      <li><a class={`f-${l.field}`} href={l.href} aria-current={at(l.id)}>
+        <span class="w"><span class="hl">{l.label}</span></span>
+        {l.id === 'fridays'
+          ? <span class="card-issue"><small><i></i>Latest</small>{latest.issue}</span>
+          : <span class="go" aria-hidden="true">→</span>}
+        <span class="d">{l.note}</span>
+      </a></li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  /* Desktop: the highlighter glides to whichever link you point at, then settles back on the current page. */
+  const cap = document.querySelector<HTMLElement>('.capsule')!;
+  const to = (a: HTMLElement | null) => {
+    if (!a) { cap.style.setProperty('--o', '0'); return; }
+    cap.style.setProperty('--x', `${a.offsetLeft - 4}px`);
+    cap.style.setProperty('--w', `${a.offsetWidth + 8}px`);
+    cap.style.setProperty('--o', '1');
+  };
+  const rest = () => to(cap.querySelector<HTMLElement>('[aria-current="page"]'));
+  cap.querySelectorAll<HTMLElement>('a').forEach(a => { a.addEventListener('pointerenter', () => to(a)); a.addEventListener('focus', () => to(a)); });
+  cap.addEventListener('pointerleave', rest);
+  cap.addEventListener('focusout', rest);
+  document.fonts.ready.then(() => { cap.classList.add('ready'); rest(); });
+
+  /* Phones: the colour cards rise from the bottom. Everything behind goes inert; Escape closes. */
+  const btn = document.querySelector<HTMLButtonElement>('button.menu-toggle')!;
+  const sheet = document.getElementById('menu')!;
+  const behind = () => [...document.body.children].filter(el => !el.matches('.site-header, .sheet, script')) as HTMLElement[];
+  const set = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    sheet.classList.toggle('is-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    behind().forEach(el => { el.inert = open; });
+    document.querySelector<HTMLElement>('.site-header .brand')!.inert = open;
+    if (!open) btn.focus();
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') set(false); });
+  sheet.addEventListener('click', e => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) set(false); });
+</script>

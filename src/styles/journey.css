@@ -30,8 +30,26 @@
 .hello { font: 700 1.0625rem/1.3 var(--sans); margin-bottom: 14px; }
 .p-cover h1 { font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem); line-height: 1.02; }
 .p-cover .lede { margin: 18px 0 26px; }
-.issue-num.count { font-variant-numeric: tabular-nums; }
-.issue figcaption p { opacity: .8; }
+/* Cover: the latest edition, with the counter in the middle */
+.cover-ed { display: grid; gap: 4px; }
+.cover-ed .mast { font: 800 1.0625rem/1.3 var(--sans); }
+.cover-ed .mast a { color: inherit; text-decoration: none; }
+.cover-ed .mast em { font: italic 400 1.125rem/1 var(--serif); margin-left: .3em; opacity: .75; }
+.cover-ed .issue { display: block; width: fit-content; color: inherit; text-decoration: none; }
+.issue-num.wheels { display: flex; height: 1.04em; padding-right: .1em; overflow: hidden; line-height: .8; letter-spacing: 0; font-variant-numeric: tabular-nums lining-nums;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.wheel { display: flex; flex-direction: column; margin-right: -.075em; transform: translateY(calc(.12em - var(--d, 0) * .8em)); transition: transform 1700ms cubic-bezier(.32, .72, 0, 1); }
+.wheel span { display: block; height: .8em; color: color-mix(in oklab, currentColor 20%, transparent); transition: color 600ms 1200ms; }
+.wheel span.on { color: inherit; }
+.wheels.settled .wheel span:not(.on) { color: transparent; transition-delay: 0s; }
+.cover-ed .issue:has(.wheels)::before { top: 40%; height: 21%; }
+.cover-ed .ed-title { font: italic 500 clamp(1.375rem, 1rem + 1.1vw, 1.875rem)/1.15 var(--serif); max-width: 24ch; margin-top: 6px; }
+.cover-ed .ed-title a { color: inherit; text-decoration: none; }
+.cover-ed .ed-title .hl { background-size: 100% 58% !important; }
+.cover-ed .by { font: 500 1rem/1.45 var(--sans); margin-top: 6px; }
+.cover-ed .by .next { opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .wheel, .wheel span { transition: none; } }
+.cover-ed figcaption { margin-top: 0; gap: 0; }
 
 /* 2. Me, in five */
 .p-me::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: .07; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -108,9 +126,8 @@
 @keyframes cruise { 0% { transform: translateX(110vw) translateY(0); } 50% { transform: translateX(50vw) translateY(-16px); } 100% { transform: translateX(-10vw) translateY(0); } }
 
 /* ---------- Horizontal mode ---------- */
-html.h .site-header { position: fixed; inset: 0 0 auto; background: transparent; backdrop-filter: none; border: 0; color: var(--hdr, var(--ink)); }
-html.h .site-header .brand, html.h .nav a { color: inherit; }
-html.h .nav a:hover { background: color-mix(in oklab, currentColor 12%, transparent); }
+html.h .site-header { position: fixed; inset: 0 0 auto; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.h .site-header .wrap { min-height: 88px; }
 html.h .journey { position: relative; height: calc(var(--n) * 100vh); }
 html.h .track { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 html.h .rail { display: flex; height: 100%; width: calc(var(--n) * 100vw); will-change: transform; }
@@ -119,7 +136,7 @@ html.h .panel > .wrap { max-height: 100%; }
 html.h .snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; scroll-snap-stop: always; }
 /* Mandatory + snap-stop: one gesture moves one panel, however hard the flick. Native scrolling, no wheel hijacking. */
 html.h { scroll-snap-type: y mandatory; scroll-padding-top: 0; }
-html.h .issue-num { font-size: min(32vw, 60vh); }
+html.h .issue-num { font-size: min(28vw, 46vh); }
 html.h .p-sea, html.h .p-songs { background: transparent; }
 html.h .p-sea::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(120% 90% at 70% 0%, #16394d, transparent 70%); }
 html.h .p-songs::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(60% 75% at 50% -5%, rgb(255 214 196 / .22), transparent 70%); }
