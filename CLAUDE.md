@@ -91,5 +91,4 @@ Done: Astro build, content migration (WordPress and Substack), archives and temp
 
 Still open:
 - Spanish (later - Jacob is fluent; not at launch).
-- Turnstile on the sign-up forms (needs the site key from Jacob).
 - Nine newsletter images are still hotlinked from storage.mlcdn.com and static.wixstatic.com - copy them into `public/media/` when the environment allows.

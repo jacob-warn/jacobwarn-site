@@ -7,4 +7,4 @@ export const SOCIAL = {
 /* Cloudflare Turnstile site key for the newsletter forms. This one is public by design
    (it sits in every page). The matching secret key lives only in Cloudflare, as
    TURNSTILE_SECRET_KEY. Leave empty to run without Turnstile. */
-export const TURNSTILE_SITE_KEY = '';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGpK7BQGxnwjg_yL';
