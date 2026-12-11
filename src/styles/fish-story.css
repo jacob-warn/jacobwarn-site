@@ -32,48 +32,31 @@
   html.st-lock { overflow: hidden; }
   .stage {
     position: fixed; inset: 0; z-index: 100; overflow: hidden auto; overscroll-behavior: contain;
-    background: var(--sea); color: var(--foam); --hl: rgb(117 197 119 / .55);
-    display: grid; grid-template-rows: auto 1fr; -webkit-tap-highlight-color: transparent;
+    background: radial-gradient(130% 90% at 70% 10%, #16394d, var(--sea) 65%, #06141c); color: var(--foam); --hl: rgb(117 197 119 / .55);
+    -webkit-tap-highlight-color: transparent;
   }
+  .st-view { position: relative; z-index: 1; min-height: 100%; display: grid; grid-template-rows: auto 1fr; }
+  .st-sea { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  .stage[data-view=pick] .st-sea { visibility: hidden; }
   .stage[hidden] { display: none; }
   .stage :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
   .stage h2:focus, .stage [data-focus]:focus { outline: none; }
   .stage a { color: #a6e3a8; }
 
-  /* full-bleed picture, losing its colour chapter by chapter */
-  .st-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
-  .st-scene img { width: 100%; height: 100%; object-fit: cover; display: block; transition: filter 1.2s var(--ease); }
-  .st-scene.ch-2 img { filter: saturate(.8); }
-  .st-scene.ch-3 img { filter: saturate(.5) brightness(.85); }
-  .st-scene.ch-4 img { filter: saturate(.2) brightness(.7) contrast(1.1); }
-  .st-scene.end img { filter: grayscale(1) brightness(.45); }
-  .st-shade { position: fixed; inset: 0; z-index: 0; pointer-events: none;
-    background: linear-gradient(to top, rgb(8 24 34 / .96) 0%, rgb(8 24 34 / .82) 38%, rgb(8 24 34 / .25) 70%, rgb(8 24 34 / .55) 100%); }
-  @media (min-width: 900px) {
-    .st-shade { background: linear-gradient(to right, rgb(8 24 34 / .95) 0%, rgb(8 24 34 / .8) 40%, rgb(8 24 34 / .1) 75%), linear-gradient(to top, rgb(8 24 34 / .6), transparent 40%); }
-  }
+  /* the shade keeps the words readable over the drawn sea, and the water darkens chapter by chapter */
+  .st-shade { position: fixed; inset: 0; z-index: 0; pointer-events: none; transition: background-color 1.5s var(--ease);
+    background-image: linear-gradient(to top, rgb(6 20 28 / .96) 0%, rgb(6 20 28 / .9) 55%, rgb(6 20 28 / .4) 66%, transparent 74%); }
+  @media (min-width: 900px) { .st-shade { background-image: linear-gradient(to right, rgb(6 20 28 / .85) 0%, rgb(6 20 28 / .45) 42%, transparent 62%); } }
+  .st-shade.ch-2 { background-color: rgb(0 0 0 / .12); }
+  .st-shade.ch-3 { background-color: rgb(0 0 0 / .26); }
+  .st-shade.ch-4 { background-color: rgb(40 8 14 / .38); }
+  .st-shade.end { background-color: rgb(0 0 0 / .4); }
   @media (prefers-reduced-motion: no-preference) {
-    .st-scene img { animation: st-drift 24s linear both; }
-    @keyframes st-drift { from { transform: scale(1.12) translate3d(1%, 1%, 0); } to { transform: scale(1) translate3d(0, 0, 0); } }
     .st-panel > * { animation: st-rise 700ms var(--ease) both; }
     .st-panel > :nth-child(2) { animation-delay: 80ms; }
     .st-panel > :nth-child(3) { animation-delay: 160ms; }
     @keyframes st-rise { from { opacity: 0; transform: translateY(14px); } }
   }
-
-  /* rising bubbles */
-  .st-bubbles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .st-bubbles i { position: absolute; bottom: -20px; width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgb(236 235 228 / .45); animation: st-bubble 14s linear infinite; }
-  .st-bubbles i:nth-child(1) { left: 8%; animation-delay: -2s; }
-  .st-bubbles i:nth-child(2) { left: 22%; width: 4px; height: 4px; animation-delay: -9s; animation-duration: 18s; }
-  .st-bubbles i:nth-child(3) { left: 37%; animation-delay: -5s; }
-  .st-bubbles i:nth-child(4) { left: 51%; width: 9px; height: 9px; animation-delay: -12s; animation-duration: 20s; }
-  .st-bubbles i:nth-child(5) { left: 64%; animation-delay: -1s; animation-duration: 16s; }
-  .st-bubbles i:nth-child(6) { left: 73%; width: 4px; height: 4px; animation-delay: -7s; }
-  .st-bubbles i:nth-child(7) { left: 82%; animation-delay: -14s; animation-duration: 22s; }
-  .st-bubbles i:nth-child(8) { left: 90%; width: 8px; height: 8px; animation-delay: -4s; animation-duration: 19s; }
-  .st-bubbles i:nth-child(9) { left: 96%; width: 5px; height: 5px; animation-delay: -10s; }
-  @keyframes st-bubble { to { transform: translate3d(12px, -110vh, 0); opacity: 0; } }
 
   /* top: story segments, where you are, the way out */
   .st-top { position: sticky; top: 0; z-index: 3; padding: max(12px, env(safe-area-inset-top)) var(--gutter) 8px;
@@ -106,7 +89,7 @@
 
   .st-next { all: unset; cursor: pointer; justify-self: start; display: inline-flex; align-items: center; gap: 10px;
     font: 700 1rem/1 var(--sans); padding: 14px 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--foam); margin-top: 4px; }
-  .st-next:hover { background: var(--foam); color: #131513; }
+  @media (hover: hover) { .st-next:hover { background: var(--foam); color: #131513; } }
   .st-next[hidden], .st-actions[hidden] { display: none; }
 
   .st-actions { display: grid; gap: 14px; margin-top: 6px; }
@@ -122,10 +105,12 @@
     font: 700 1.0625rem/1.3 var(--sans); transition: background 200ms var(--ease);
   }
   .st-choice span { transition: transform 200ms var(--ease); }
-  .st-choice:hover { background: var(--green); }
-  .st-choice:hover span { transform: translateX(4px); }
+  @media (hover: hover) {
+    .st-choice:hover { background: var(--green); }
+    .st-choice:hover span { transform: translateX(4px); }
+  }
   .st-ghost { all: unset; cursor: pointer; font: 700 .9375rem/1 var(--sans); padding: 14px 20px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; }
-  .st-ghost:hover { background: var(--foam); color: #131513; }
+  @media (hover: hover) { .st-ghost:hover { background: var(--foam); color: #131513; } }
   .st-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
   /* welcome */
@@ -147,9 +132,13 @@
     .st-pick li:hover, .st-pick li:focus-within { flex: 1.6; }
   }
   .st-life { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: grid; align-content: end; width: 100%; height: 100%; border-radius: var(--radius); overflow: hidden; isolation: isolate; padding: 20px; }
-  .st-life img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(.75); transition: transform 900ms var(--ease), filter 600ms var(--ease); }
-  .st-life::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(8 24 34 / .95), rgb(8 24 34 / .35) 60%, rgb(8 24 34 / .15)); }
-  .st-life:hover img, .st-life:focus-visible img { transform: scale(1.05); filter: saturate(1); }
+  .st-life { background: #16394d; }
+  .st-life img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; filter: grayscale(1) contrast(1.2) brightness(.9); mix-blend-mode: luminosity; opacity: .75; transition: transform 900ms var(--ease), opacity 600ms var(--ease); }
+  .st-life::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(8 24 34 / .95), rgb(8 24 34 / .3) 60%, rgb(8 24 34 / .1)); }
+  .st-life::after { content: ""; position: absolute; inset: 0; z-index: -2; opacity: .35; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .st-life:hover img, .st-life:focus-visible img { transform: scale(1.04); opacity: .95; }
+  .st-life:hover, .st-life:focus-visible { background: #1e5a37; }
   .st-life-text { display: grid; gap: 4px; }
   .st-kind { font: 600 .8125rem/1.4 var(--sans); opacity: .75; }
   .st-name { font: 800 clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem)/1.05 var(--sans); letter-spacing: -.015em; }
@@ -171,7 +160,7 @@
   .st-sheet a { color: #1e5a37; }
   .st-sheet .st-sources { font: 500 .8125rem/1.5 var(--sans); color: #585d56; }
   .st-sheet .st-choice { background: #131513; color: var(--foam); }
-  .st-sheet .st-choice:hover { background: #1e5a37; }
+  @media (hover: hover) { .st-sheet .st-choice:hover { background: #1e5a37; } }
   @media (prefers-reduced-motion: no-preference) {
     .st-sheet[open] { animation: st-sheet 450ms var(--spring) both; }
     @keyframes st-sheet { from { transform: translateY(40px); opacity: 0; } }

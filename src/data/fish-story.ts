@@ -1,7 +1,8 @@
 /* 'A trillion ways to die' - the words of the interactive story.
    Edit the story here; src/scripts/fish-story.js plays it and the page is src/pages/a-trillion-ways-to-die.astro.
 
-   Each species has a welcome screen, chapters and a summary.
+   Each species has a welcome screen, chapters and a summary. Its `image` is only used on the 'choose a life' panels;
+   the scenes themselves are drawn (each chapter's `scene`).
    - A chapter's `text` is what everyone reads. `variants` swap it for a different text when the reader
      made a particular choice in the chapter before (keyed by that choice's `path`).
    - A choice with `timer: true` shows the countdown before moving on.
@@ -10,14 +11,16 @@
 export type Source = { label: string; url: string };
 export type Chapter = {
   title: string;
-  image: string;
   text: string;
   variants?: Record<string, string>;
   fact: { question: string; answer: string; sources: Source[] };
   choices: { label: string; path?: string; timer?: boolean }[];
+  // What the drawn sea behind the words acts out (see src/scripts/fish-sea.js):
+  // school, net, deck, end, tank, pond, ice, cage, crowded, pump, rope, haul, pot
+  scene: string;
 };
 export type Species = {
-  id: string; name: string; kind: string; teaser: string; image: string; latin: string;
+  id: string; name: string; kind: string; shape: 'fish' | 'salmon' | 'shrimp' | 'mussel'; teaser: string; image: string; latin: string;
   about: [string, string][]; facts: string; chapters: Chapter[];
   summary: { rows: [string, string][]; count: string; countLabel: string; question?: string };
 };
@@ -72,7 +75,6 @@ const species: Species[] = [
     "chapters": [
       {
         "title": "The school",
-        "image": "/media/2025/12/anchoveta-1.jpg",
         "text": "Off the coast of Peru, you swim in a massive school. Millions of silver bodies move as one through the cool Pacific waters. You've been doing this for 8 months since hatching. The water is rich with plankton. You feel safe in the multitude. Suddenly, the water grows darker above you. Shadows ripple across the school. Something is wrong.",
         "fact": {
           "question": "How large are anchoveta schools?",
@@ -93,11 +95,11 @@ const species: Species[] = [
             "label": "Stay with the main school",
             "path": "stay"
           }
-        ]
+        ],
+        "scene": "school"
       },
       {
         "title": "The purse seine",
-        "image": "/media/2025/12/sea-1.jpg",
         "text": "Before you can react, walls of net surround you on all sides. The boat has encircled the entire school - a purse seine net, closing from below. The school erupts in panic - millions thrashing at once. The net tightens. Bodies press against you from every direction. You try to swim but there's nowhere to go. The compression is unbearable. You cannot breathe properly. You cannot move.",
         "variants": {
           "escape-attempt": "You dive deeper, away from the shadow. Fifty metres down, you think you've found safety in the darker waters. But the net is already beneath you - it's a purse seine, shaped like a giant bowl. The bottom closes like a drawstring purse, trapping everything inside. Walls of mesh surround you on all sides. The school compresses as the net winches upward. Panic spreads like electricity. You're crushed against thousands of bodies. You cannot breathe properly. You cannot move."
@@ -121,11 +123,11 @@ const species: Species[] = [
             "label": "Conserve energy",
             "path": "conserve"
           }
-        ]
+        ],
+        "scene": "net"
       },
       {
         "title": "The deck",
-        "image": "/media/2025/12/anchoveta-2.jpg",
         "text": "You go still, conserving oxygen as the net rises. It makes no difference. You break the surface. AIR. Your gills burn. You gasp, but there is nothing to breathe. You're dumped onto the metal deck with millions of others. The sunlight is blinding. The metal is cold. You try to move, but your body is failing. Around you, millions flap in slow motion. You remain conscious. This will take time.",
         "variants": {
           "struggle": "Your tail finds a gap - a small opening where net panels meet. You push through with all your strength, scraping against the rough twine. For a moment, you're through! Open water! But the net is still rising. Ten seconds later, you're swept up in another section. The net is enormous - escape was always an illusion. Suddenly, you break the surface. AIR. Your gills burn. You gasp, but there is nothing to breathe. You're dumped onto the metal deck with millions of others. Bodies rain down around you - a writhing, suffocating mass. You flap helplessly. Each movement is agony. Time stretches. Minutes feel like hours. You remain conscious as your organs begin to fail."
@@ -152,11 +154,11 @@ const species: Species[] = [
           {
             "label": "Skip ahead"
           }
-        ]
+        ],
+        "scene": "deck"
       },
       {
         "title": "The end",
-        "image": "/media/2025/12/sea-1.jpg",
         "text": "Consciousness fades. Your body, along with millions of others, is scooped into a mechanical chute. You're ground into paste - bones, organs, everything. You become part of 500 tonnes of fishmeal. You never made it to a human plate. You will become feed for a salmon farm in Norway. Or perhaps chicken feed in Thailand. Or pig feed in China.",
         "fact": {
           "question": "What is the fishmeal industry?",
@@ -176,7 +178,8 @@ const species: Species[] = [
           {
             "label": "See your final summary"
           }
-        ]
+        ],
+        "scene": "end"
       }
     ],
     "summary": {
@@ -204,14 +207,15 @@ const species: Species[] = [
       ],
       "count": "450 billion",
       "countLabel": "Anchoveta caught every year (average, 2000-2019)"
-    }
+    },
+    "shape": "fish"
   },
   {
     "id": "shrimp",
     "name": "Whiteleg Shrimp",
     "kind": "Farmed Crustacean",
     "teaser": "You were born in concrete. The ocean is a memory you never had. This tank is the only world you know.",
-    "image": "/media/2025/12/whitelegshrimp-2.jpg",
+    "image": "/media/2025/12/whitelegshrimp-3.webp",
     "latin": "Litopenaeus vannamei",
     "about": [
       [
@@ -231,7 +235,6 @@ const species: Species[] = [
     "chapters": [
       {
         "title": "The hatchery",
-        "image": "/media/2025/12/whitelegshrimp-2.jpg",
         "text": "You hatch in a concrete tank with millions of siblings. The water is warm but crowded. You've never seen the ocean. Machinery hums constantly. Lights are always on. This is the only world you know. You compete for the feed pellets that rain down twice daily. Some of your siblings don't survive the first week.",
         "fact": {
           "question": "How many shrimp are farmed each year?",
@@ -247,11 +250,11 @@ const species: Species[] = [
           {
             "label": "Continue your story"
           }
-        ]
+        ],
+        "scene": "tank"
       },
       {
         "title": "Your mother",
-        "image": "/media/2025/12/whitelegshrimp-3.webp",
         "text": "Before you were born, your mother lived in a breeding facility, like most whiteleg shrimp mothers now. There, workers cut off one of her eyestalks - a practice called ablation. This hormonal manipulation made her produce more eggs, faster. She was disoriented, stressed, immunocompromised. She died after three breeding cycles, her body exhausted. You are one of thousands of her offspring, born from her suffering.",
         "fact": {
           "question": "What is eyestalk ablation and why is it done?",
@@ -276,11 +279,11 @@ const species: Species[] = [
             "label": "Stay deeper in the pond",
             "path": "stay-deep"
           }
-        ]
+        ],
+        "scene": "tank"
       },
       {
         "title": "The grow-out pond",
-        "image": "/media/2025/12/whitelegshrimp-2.jpg",
         "text": "You're in a massive outdoor pond with hundreds of shrimp per square metre. The water is murky with waste. Disease spreads quickly. White spots appear on your shell - viral infection. Your immune system, weakened by stress, cannot fight it. But you've reached market size. Harvest day comes.",
         "variants": {
           "stay-near-surface": "You stay near the surface where oxygen is better. For weeks, this seems wise - you're healthier than those below. But when harvest comes, surface shrimp are caught first. The net sweeps through, and you're among the first scooped up. You were trying to survive, but you only made yourself more accessible. Harvest day comes. There is no escape."
@@ -304,11 +307,11 @@ const species: Species[] = [
             "label": "Accept what comes",
             "path": "accept"
           }
-        ]
+        ],
+        "scene": "pond"
       },
       {
         "title": "The harvest",
-        "image": "/media/2025/12/whitelegshrimp-1.webp",
         "text": "Nets sweep through the pond. You're scooped up with thousands of others, dumped into baskets. Suddenly - air. Your gills collapse. Then you're plunged into ice water. Hypothermic shock. Your metabolism slows but you're still alive, still conscious. The cold is everywhere. Minutes pass. Some shrimp around you have stopped moving. You haven't. Then the processing line. You're still alive when the knife comes.",
         "variants": {
           "try-to-swim-away": "When the nets come, you swim frantically toward the far edge of the pond. For a moment, you think you've found a gap - a space where the net hasn't reached. You push through murky water, antennae searching. But the pond has walls. Concrete. There is no 'away.' The net reaches you ten seconds later. Suddenly - air. Your gills collapse. Then ice water. Hypothermic shock. The cold is everywhere. Minutes pass. You're still conscious. Then the processing line. You're still alive when the knife comes."
@@ -339,7 +342,8 @@ const species: Species[] = [
           {
             "label": "See your final summary"
           }
-        ]
+        ],
+        "scene": "ice"
       }
     ],
     "summary": {
@@ -367,14 +371,15 @@ const species: Species[] = [
       ],
       "count": "630 billion",
       "countLabel": "Farmed crustaceans killed in 2022"
-    }
+    },
+    "shape": "shrimp"
   },
   {
     "id": "salmon",
     "name": "Atlantic Salmon",
     "kind": "Farmed Fish",
     "teaser": "You swim in circles. Always circles. Through the mesh you see the open water. You cannot reach it.",
-    "image": "/media/2025/12/atlantic-salmon-3.jpg",
+    "image": "/media/2025/12/atlantic-salmon-1.jpg",
     "latin": "Salmo salar",
     "about": [
       [
@@ -394,7 +399,6 @@ const species: Species[] = [
     "chapters": [
       {
         "title": "The cage",
-        "image": "/media/2025/12/atlantic-salmon-1.jpg",
         "text": "Born in a hatchery, raised in a sea cage. You swim in circles - always circles. The cage is 50 metres across. You share it with 200,000 other salmon. You bump into the net constantly. Sometimes you see the open ocean through the mesh. Wild fish swim past, free. You cannot follow. Sea lice attach to your skin, feeding on your mucus and blood.",
         "fact": {
           "question": "What are conditions like in salmon sea cages?",
@@ -414,11 +418,11 @@ const species: Species[] = [
           {
             "label": "Continue your story"
           }
-        ]
+        ],
+        "scene": "cage"
       },
       {
         "title": "Feeding time",
-        "image": "/media/2025/12/atlantic-salmon-2.webp",
         "text": "Pellets rain down from above. You fight for them. These pellets contain other fish. Anchoveta, herring, mackerel. Ground into meal. Over your 18-month life, you will eat feed made from many wild fish. Small fish, caught by purse seine, suffocated on deck, ground into paste, processed into feed, eaten by you, so you can be eaten by humans. Each meal is a multiplication of death.",
         "fact": {
           "question": "How much wild fish does it take to farm salmon?",
@@ -443,11 +447,11 @@ const species: Species[] = [
             "label": "Accept the confinement",
             "path": "accept-cage"
           }
-        ]
+        ],
+        "scene": "cage"
       },
       {
         "title": "The realisation",
-        "image": "/media/2025/12/atlantic-salmon-3.jpg",
         "text": "You recognise the futility. The net is everywhere. Wild salmon migrate thousands of miles - you swim in a 50-metre circle. There's nothing to fight. You've reached market size.",
         "variants": {
           "swim-against-net": "You swim hard against the net, again and again. Your instinct tells you there should be open water - somewhere. Your wild ancestors would have migrated thousands of miles. But you hit mesh. Always mesh. Your snout becomes raw from repeated impact. Other salmon watch, then try the same thing. It never works. The net has no gaps. You've reached market size."
@@ -475,11 +479,11 @@ const species: Species[] = [
             "label": "Let it take you",
             "path": "accept-fate"
           }
-        ]
+        ],
+        "scene": "crowded"
       },
       {
         "title": "The slaughter",
-        "image": "/media/2025/12/atlantic-salmon-4.jpg",
         "text": "You've reached market size. One morning, a pump activates. A powerful suction pulls you through a tube with hundreds of others. You're slammed against plastic walls. You emerge in a chamber. A blow to the head, or an electric shock. Usually it works, and consciousness fades. Sometimes it doesn't. Then a blade goes across your gills while you're still aware. Blood pours out. It takes minutes.",
         "variants": {
           "resist-the-pump": "The pump activates. You feel the suction pulling you toward the tube. You swim in the opposite direction with all your strength. For ten seconds, you hold your position. Your muscles scream. Then fatigue wins. You're pulled into the tube with hundreds of others, slammed against plastic walls. You emerge in a chamber. A blow to the head, or an electric shock. Usually it works, and consciousness fades. Sometimes it doesn't. Then a blade goes across your gills while you're still aware. Blood pours out. It takes minutes."
@@ -502,7 +506,8 @@ const species: Species[] = [
           {
             "label": "See your final summary"
           }
-        ]
+        ],
+        "scene": "pump"
       }
     ],
     "summary": {
@@ -530,7 +535,8 @@ const species: Species[] = [
       ],
       "count": "530 million",
       "countLabel": "Atlantic salmon farmed and killed in 2022"
-    }
+    },
+    "shape": "salmon"
   },
   {
     "id": "mussel",
@@ -557,7 +563,6 @@ const species: Species[] = [
     "chapters": [
       {
         "title": "The rope",
-        "image": "/media/2025/12/bluemussel-1.jpg",
         "text": "You attach yourself to a rope suspended in clean ocean water. You filter feed - tiny organisms pass through you. This is peaceful. You don't move much. You don't think much. Do you think at all? You have a simple nervous system. You have a heart - it beats faster when predators approach. Researchers measured this. You respond to threats. Does that mean you feel fear?",
         "fact": {
           "question": "Can mussels feel pain or experience suffering?",
@@ -573,11 +578,11 @@ const species: Species[] = [
           {
             "label": "Continue"
           }
-        ]
+        ],
+        "scene": "rope"
       },
       {
         "title": "The predator",
-        "image": "/media/2025/12/bluemussel-3.webp",
         "text": "A starfish approaches. Your sensors detect it. Your heart rate increases. You produce extra byssal threads, anchoring yourself more firmly. This is a defensive behaviour. The starfish moves on. Your heart rate returns to normal. Did you just experience fear? Or was that merely an automated response? No one knows. But the behaviour happened.",
         "fact": {
           "question": "What evidence exists for awareness in bivalves?",
@@ -593,11 +598,11 @@ const species: Species[] = [
             "label": "Remain as you are",
             "path": "remain"
           }
-        ]
+        ],
+        "scene": "rope"
       },
       {
         "title": "The harvest",
-        "image": "/media/2025/12/bluemussel-4.jpg",
         "text": "Hands pull the rope from the water. You're torn from your anchor - the byssal threads you spent months producing, ripped away. You're dumped into a bucket with thousands of others. Then: transport. Hours in a truck. Then: cleaning. Brushing, sorting, rinsing. Are you stressed? You have no way to express it. No face to show pain. No voice to scream. Finally: the pot.",
         "variants": {
           "produce-more-threads": "You sense disturbance in the water. You produce more byssal threads - stronger, thicker. You anchor yourself as firmly as possible. But hands pull the rope from the water anyway. The threads snap. All that extra anchoring made no difference. You're torn away, dumped into a bucket with thousands of others. Then: transport. Hours in a truck. Then: cleaning. Brushing, sorting, rinsing. Are you stressed? You have no way to express it. No face to show pain. No voice to scream. Finally: the pot."
@@ -616,11 +621,11 @@ const species: Species[] = [
             "label": "Experience what happens",
             "path": "experience"
           }
-        ]
+        ],
+        "scene": "haul"
       },
       {
         "title": "The pot",
-        "image": "/media/2025/12/bluemussel-1.jpg",
         "text": "Boiling water. If you're sentient, this is agony beyond description. Every nerve, if you have nerves that can feel pain, firing at once. Your shell opens from the heat - an involuntary muscular response. Or is it you, trying to escape? If you're not sentient, you feel nothing. Just chemistry - proteins denaturing, cellular structures breaking down. No experience. No suffering. But we don't know which it is. And we've done this to you anyway. To hundreds of billions of molluscs, in 2022 alone.",
         "variants": {
           "close-shell-tight": "As the water heats, you sense danger. You close your shell as tight as your muscles allow. For a moment, this keeps the heat out. But the water is boiling. The heat penetrates. Your muscles spasm involuntarily - the shell opens despite your effort. If you're sentient, this is agony beyond description. If you're not, you feel nothing. But we don't know which it is. We've done this to you anyway. To hundreds of billions of molluscs, in 2022 alone."
@@ -639,7 +644,8 @@ const species: Species[] = [
           {
             "label": "See your final summary"
           }
-        ]
+        ],
+        "scene": "pot"
       }
     ],
     "summary": {
@@ -668,7 +674,8 @@ const species: Species[] = [
       "count": "700 billion",
       "countLabel": "Farmed molluscs killed in 2022",
       "question": "We don't know if you suffered. Should we have taken that risk?"
-    }
+    },
+    "shape": "mussel"
   }
 ];
 

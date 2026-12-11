@@ -2,7 +2,8 @@
    The words are in src/data/fish-story.ts; the page passes them here as JSON in #fish-data.
    The story opens over the page like a set of stories on a phone: full-bleed scenes, the text arriving
    a line or two at a time, facts behind 'Is this true?'. Tap, click, Space or the arrow keys move on.
-   Your place is kept for the session. */
+   Your place is kept for the session. The drawn sea behind the words is src/scripts/fish-sea.js. */
+import { createSea } from './fish-sea.js';
 {
   const stage = document.getElementById('fish-story');
   const dataEl = document.getElementById('fish-data');
@@ -12,6 +13,9 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
     const fmt = n => n.toLocaleString('en-GB');
+    stage.innerHTML = '<canvas class="st-sea" aria-hidden="true"></canvas><div class="st-view"></div>';
+    const viewEl = stage.querySelector('.st-view');
+    const sea = createSea(stage.querySelector('.st-sea'));
 
     /* ---- the live counter on the cover: the lowest estimate of wild fish caught (Mood & Brooke 2024) ---- */
     const counter = document.querySelector('[data-counter]');
@@ -43,7 +47,6 @@
     const chapterText = c => { const p = st.path.find(x => c.variants && c.variants[x]); return p ? c.variants[p] : c.text; };
 
     /* ---- pieces ---- */
-    const bubbles = reduced ? '' : `<div class="st-bubbles" aria-hidden="true">${'<i></i>'.repeat(9)}</div>`;
     const top = (s, label) => {
       const n = s ? s.chapters.length : 0;
       const segs = s ? s.chapters.map((c, i) => {
@@ -59,7 +62,7 @@
         </div>
       </div>`;
     };
-    const scene = (img, cls = '') => `<div class="st-scene ${cls}" aria-hidden="true"><img src="${esc(img)}" alt="" decoding="async"></div><div class="st-shade" aria-hidden="true"></div>${bubbles}`;
+    const scene = (cls = '') => `<div class="st-shade ${cls}" aria-hidden="true"></div>`;
     const sources = f => f.sources && f.sources.length ? `<p class="st-sources">Sources: ${f.sources.map(x => `<a href="${esc(x.url)}">${esc(x.label)}</a>`).join('; ')}</p>` : '';
 
     /* ---- views ---- */
@@ -81,7 +84,7 @@
       </div>`;
 
     const welcome = s => `
-      ${scene(s.image)}
+      ${scene()}
       ${top(s, `${esc(s.name)} · Before you begin`)}
       <div class="st-panel">
         <p class="st-eyebrow">You are</p>
@@ -95,7 +98,7 @@
     const chapter = s => {
       const c = s.chapters[st.ch - 1], b = beats(chapterText(c)), done = st.beat >= b.length - 1;
       return `
-        ${scene(c.image, `ch-${st.ch}`)}
+        ${scene(`ch-${st.ch}`)}
         ${top(s, `${esc(s.name)} · Chapter ${st.ch} of ${s.chapters.length}`)}
         <div class="st-panel">
           <h2 tabindex="-1" data-focus><span class="st-eyebrow">Chapter ${st.ch}</span> ${esc(c.title)}</h2>
@@ -117,7 +120,7 @@
     };
 
     const timer = s => `
-      ${scene(s.chapters[st.ch - 1].image, `ch-${st.ch}`)}
+      ${scene(`ch-${st.ch}`)}
       <div class="st-dark" aria-hidden="true"></div>
       ${top(s, `${esc(s.name)} · Chapter ${st.ch} of ${s.chapters.length}`)}
       <div class="st-timer">
@@ -130,7 +133,7 @@
     const summary = s => {
       const m = s.summary;
       return `
-        ${scene(s.image, 'end')}
+        ${scene('end')}
         ${top(s, `${esc(s.name)} · The end`)}
         <div class="st-panel st-end">
           <h2 tabindex="-1" data-focus>${esc(data.ui.summaryTitle)}</h2>
@@ -158,12 +161,11 @@
       const s = species();
       const view = !s ? 'pick' : st.ch === 0 ? 'welcome' : st.ch > s.chapters.length ? 'summary' : 'chapter';
       stage.dataset.view = view;
-      stage.innerHTML = view === 'pick' ? pick() : view === 'welcome' ? welcome(s) : view === 'summary' ? summary(s) : chapter(s);
+      viewEl.innerHTML = view === 'pick' ? pick() : view === 'welcome' ? welcome(s) : view === 'summary' ? summary(s) : chapter(s);
       stage.scrollTop = 0;
       stage.querySelector('[data-focus]')?.focus({ preventScroll: true });
-      // fetch the next scene's picture while this one is read
-      const nextImg = s && s.chapters[st.ch] && s.chapters[st.ch].image;
-      if (nextImg) new Image().src = nextImg;
+      // tell the sea what to act out
+      if (s) sea.set({ kind: s.shape, mode: view === 'summary' ? 'field' : s.chapters[Math.max(0, st.ch - 1)].scene });
       save();
     };
 
@@ -195,7 +197,7 @@
       const s = species();
       clearInterval(ticker);
       stage.dataset.view = 'timer';
-      stage.innerHTML = timer(s);
+      viewEl.innerHTML = timer(s);
       stage.querySelector('[data-focus]')?.focus({ preventScroll: true });
       const dark = stage.querySelector('.st-dark');
       requestAnimationFrame(() => requestAnimationFrame(() => { dark.style.transitionDuration = data.timer.seconds + 's'; dark.classList.add('on'); }));
@@ -210,6 +212,7 @@
     const open = (push = true) => {
       st.open = true;
       stage.hidden = false;
+      sea.start();
       document.documentElement.classList.add('st-lock');
       if (push && location.hash !== '#story') { history.pushState({ story: 1 }, '', '#story'); pushed = true; }
       render();
@@ -218,6 +221,7 @@
       clearInterval(ticker);
       st.open = false; save();
       stage.hidden = true;
+      sea.stop();
       document.documentElement.classList.remove('st-lock');
       openers.forEach(b => { b.textContent = st.sp ? 'Carry on' : 'Choose a life'; });
       document.querySelector('.trillion-hero [data-open]')?.focus({ preventScroll: true });
@@ -239,7 +243,7 @@
       if (t.matches('dialog')) { if (e.target === t) t.close(); return; } // a tap outside the sheet closes it
       const d = t.dataset;
       if ('close' in d) return close();
-      if (d.pick) { st = { ...fresh(), open: true, sp: d.pick }; st.no = 1 + Math.floor(Math.random() * countOf(species())); return render(); }
+      if (d.pick) { st = { ...fresh(), open: true, sp: d.pick }; st.no = 1 + Math.floor(Math.random() * countOf(species())); sea.set({ reset: true }); return render(); }
       if ('begin' in d) return nextChapter();
       if ('next' in d) return step(1);
       if ('fact' in d) return stage.querySelector('.st-sheet').showModal();
