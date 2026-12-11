@@ -16,27 +16,33 @@ const storyData = JSON.stringify({ species, intro: STORY_INTRO, timer: TIMER, cr
 <!-- component: TrillionHero -->
 <section class="trillion-hero" aria-labelledby="trillion-title">
   <video class="trillion-sea" src="/media/2025/12/sea.webm" autoplay muted loop playsinline aria-hidden="true"></video>
-  <div class="wrap">
+  <div class="trillion-hero-in">
     <div class="folio"><span>An experiment</span><span>2025</span></div>
     <h1 id="trillion-title">A trillion ways to <span class="hl" data-swipe>die</span></h1>
-    <p class="lede">An interactive story-telling experiment</p>
+    <p class="trillion-counter" data-counter hidden>Since you opened this page, at least <strong data-count>0</strong> wild fish have been caught.</p>
+    <div class="trillion-acts">
+      <button type="button" class="btn" data-open hidden>Choose a life</button>
+      <a class="trillion-why" href="#why">Why I made this</a>
+    </div>
+    <noscript><p>The story needs JavaScript to run, I'm afraid - but the why is just below.</p></noscript>
   </div>
 </section>
 
-<article class="prose trillion-intro">
+<article class="prose trillion-intro" id="why">
+  <h2>Why I made this</h2>
   <p>The following number is so big that you will read it without flinching. Without hesitating. And without understanding. Here it is: every year, between 1.1 and 2.2 trillion wild fish are caught and killed. And that's before we count the farmed fish, the shrimp and the mussels.</p>
   <p>These numbers are so vast they become abstract - practically impossible to grasp. Combined with a prevalent though <em>scientifically disproven</em> belief that fish and other aquatic animals <em>don't suffer,</em> it is no wonder that we continue to cause suffering and slaughter on a scale that constitutes by several orders of magnitude the most grievous crime our species (and probably any other) has ever committed. The very fact that such a statement may seem exaggerated or dramatic speaks to the incredible normalisation of animal exploitation and to the incredible power of our minds to silence the cognitive dissonance such a realisation would cause, before we even notice it.</p>
   <p>But the truth is, any one of us is able to feel emotional attachment and amazement at the beauty of fish and other aquatic animals. The popularity of aquariums is evidence of this. As is the wide appeal of films such as Finding Nemo and My Octopus Teacher, or the fact many of us 'looked after' goldfish in tiny glass bowls as kids.</p>
   <p>Yet each one of these trillion lives has a story. Each one experiences their own suffering and their own inevitable death.</p>
   <p>I have created this prototype interactive experience based on the website <a href="https://fishcount.org.uk/">Fishcount</a>. I wanted to explore a way of presenting these numbers in a more individualised and hopefully more impactful way. Its purpose is unabashedly to make you reflect. It does so by inviting you to follow four of these individual stories from the inside. You'll live as an anchoveta caught in a purse seine net off the coast of Peru; a whiteleg shrimp raised in intensive aquaculture; an Atlantic salmon in a sea cage; or a blue mussel whose capacity for suffering we still don't understand, though we take a <em>huge</em> moral risk by assuming mussels can't suffer while the jury is still out.</p>
   <p>Each journey is based on peer-reviewed research into aquatic animal welfare, and the sources are under every fact. The deaths you'll experience are not exaggerated for effect - they reflect standard industry practices affecting hundreds of billions of animals annually. Some stories offer choices. Others don't. Just like the animals themselves, your agency is limited. But your awareness - and the decisions you will take today to put your pleasure over and above the incredible suffering and death of another life - doesn't have to be.</p>
+  <p class="trillion-again"><button type="button" class="btn" data-open>Choose a life</button></p>
 </article>
-
-<section class="trillion-story" aria-label="The interactive story">
-  <div id="fish-story" aria-live="polite"><noscript><p>The story needs JavaScript to run, I'm afraid.</p></noscript></div>
-  <script type="application/json" id="fish-data" set:html={storyData}></script>
-</section>
 </main>
+
+<!-- component: TrillionStage - the full-screen story, opened by the buttons above -->
+<div id="fish-story" class="stage" role="dialog" aria-modal="true" aria-label="A trillion ways to die" hidden></div>
+<script type="application/json" id="fish-data" set:html={storyData}></script>
 <SiteFooter />
 
 <script src="../scripts/fish-story.js"></script>

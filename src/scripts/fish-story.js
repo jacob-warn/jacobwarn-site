@@ -1,153 +1,253 @@
-/* 'A trillion ways to die' - plays the story in src/data/fish-story.ts.
-   Plain JavaScript, no framework. The page puts the story's data in #fish-data as JSON.
-   Your place is kept for the session, so a refresh doesn't send you back to the start. */
+/* 'A trillion ways to die' - the full-screen story.
+   The words are in src/data/fish-story.ts; the page passes them here as JSON in #fish-data.
+   The story opens over the page like a set of stories on a phone: full-bleed scenes, the text arriving
+   a line or two at a time, facts behind 'Is this true?'. Tap, click, Space or the arrow keys move on.
+   Your place is kept for the session. */
 {
-  const root = document.getElementById('fish-story');
+  const stage = document.getElementById('fish-story');
   const dataEl = document.getElementById('fish-data');
-  if (root && dataEl) {
+  if (stage && dataEl) {
     const data = JSON.parse(dataEl.textContent);
-    const KEY = 'fish-story';
+    const KEY = 'fish-story-v2';
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-    const fresh = () => ({ sp: null, ch: 0, path: [], no: 1 + Math.floor(Math.random() * 999999999999) });
+    const fmt = n => n.toLocaleString('en-GB');
 
-    let state = fresh();
-    try { const saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved && (saved.sp === null || data.species.some(s => s.id === saved.sp))) state = { ...state, ...saved }; } catch {}
-    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+    /* ---- the live counter on the cover: the lowest estimate of wild fish caught (Mood & Brooke 2024) ---- */
+    const counter = document.querySelector('[data-counter]');
+    if (counter) {
+      const perMs = 1.1e12 / (365.25 * 24 * 3600 * 1000), t0 = performance.now(), out = counter.querySelector('[data-count]');
+      counter.hidden = false;
+      const tick = () => { out.textContent = fmt(Math.floor((performance.now() - t0) * perMs)); setTimeout(tick, reduced ? 1000 : 60); };
+      tick();
+    }
 
-    let tick; // the countdown, when running
-    const species = () => data.species.find(s => s.id === state.sp);
+    /* ---- state ---- */
+    const fresh = () => ({ open: false, sp: null, ch: 0, beat: 0, path: [], no: 0 });
+    let st = fresh();
+    try { const saved = JSON.parse(sessionStorage.getItem(KEY)); if (saved && (!saved.sp || data.species.some(s => s.id === saved.sp))) st = { ...st, ...saved }; } catch {}
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+    const species = () => data.species.find(s => s.id === st.sp);
+
+    // '450 billion' -> 450000000000, so 'You were number ...' never goes past the count shown
+    const countOf = s => { const m = /([\d.,]+)\s*(million|billion|trillion)?/i.exec(s.summary.count); if (!m) return 1e9; return parseFloat(m[1].replace(/,/g, '')) * ({ million: 1e6, billion: 1e9, trillion: 1e12 }[(m[2] || '').toLowerCase()] || 1); };
+
+    // Split a chapter into beats: a sentence or two, roughly a breath each
+    const beats = text => {
+      const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z'"])/);
+      const out = []; let cur = '';
+      for (const s of sentences) { cur = cur ? cur + ' ' + s : s; if (cur.length > 110) { out.push(cur); cur = ''; } }
+      if (cur) out.length && cur.length < 40 ? out[out.length - 1] += ' ' + cur : out.push(cur);
+      return out;
+    };
+    const chapterText = c => { const p = st.path.find(x => c.variants && c.variants[x]); return p ? c.variants[p] : c.text; };
+
+    /* ---- pieces ---- */
+    const bubbles = reduced ? '' : `<div class="st-bubbles" aria-hidden="true">${'<i></i>'.repeat(9)}</div>`;
+    const top = (s, label) => {
+      const n = s ? s.chapters.length : 0;
+      const segs = s ? s.chapters.map((c, i) => {
+        const ch = i + 1;
+        const fill = ch < st.ch ? 1 : ch > st.ch ? 0 : (st.beat + 1) / beats(chapterText(c)).length;
+        return `<li><span style="--fill:${Math.min(1, fill)}"></span></li>`;
+      }).join('') : '';
+      return `<div class="st-top">
+        ${s ? `<ol class="st-segs" aria-hidden="true" style="--n:${n}">${segs}</ol>` : ''}
+        <div class="st-bar">
+          <p class="st-where">${label}</p>
+          <button type="button" class="st-x" data-close aria-label="Leave the story"><span aria-hidden="true">×</span></button>
+        </div>
+      </div>`;
+    };
+    const scene = (img, cls = '') => `<div class="st-scene ${cls}" aria-hidden="true"><img src="${esc(img)}" alt="" decoding="async"></div><div class="st-shade" aria-hidden="true"></div>${bubbles}`;
+    const sources = f => f.sources && f.sources.length ? `<p class="st-sources">Sources: ${f.sources.map(x => `<a href="${esc(x.url)}">${esc(x.label)}</a>`).join('; ')}</p>` : '';
 
     /* ---- views ---- */
-    const picker = () => `
-      <div class="fs-head">
-        <h2 tabindex="-1" data-focus>${esc(data.ui.pickTitle)}</h2>
-        ${data.ui.pickLede ? `<p>${esc(data.ui.pickLede)}</p>` : ''}
-      </div>
-      <ul class="fs-cards">
-        ${data.species.map(s => `
-          <li><button type="button" class="fs-card" data-pick="${esc(s.id)}">
-            <img src="${esc(s.image)}" alt="" loading="lazy" decoding="async">
-            <span class="fs-card-text">
-              <span class="fs-kind">${esc(s.kind)}</span>
-              <span class="fs-name"><span class="hl">${esc(s.name)}</span></span>
-              <span class="fs-teaser">${esc(s.teaser)}</span>
+    const pick = () => `
+      ${top(null, 'Choose a life')}
+      <div class="st-pick">
+        <h2 class="visually-hidden" tabindex="-1" data-focus>${esc(data.ui.pickTitle)}</h2>
+        <p class="st-pick-title" aria-hidden="true">${esc(data.ui.pickTitle)}</p>
+        <ul>${data.species.map(s => `
+          <li><button type="button" class="st-life" data-pick="${esc(s.id)}">
+            <img src="${esc(s.image)}" alt="" decoding="async">
+            <span class="st-life-text">
+              <span class="st-kind">${esc(s.kind)}</span>
+              <span class="st-name">${esc(s.name)}</span>
+              <span class="st-teaser">${esc(s.teaser)}</span>
             </span>
           </button></li>`).join('')}
-      </ul>
-      <p class="fs-credit">${esc(data.credit)}</p>`;
-
-    const bar = (s, label) => `
-      <div class="fs-bar">
-        <p class="folio"><span>${esc(s.name)}</span><span>${esc(label)}</span></p>
-        <ol class="fs-steps" aria-hidden="true">
-          ${s.chapters.map((_, i) => `<li class="${i < state.ch ? 'on' : ''}"></li>`).join('')}
-        </ol>
-        <button type="button" class="fs-again" data-again>Choose another life</button>
+        </ul>
       </div>`;
 
     const welcome = s => `
-      ${bar(s, 'Before you begin')}
-      <figure class="fs-scene"><img src="${esc(s.image)}" alt="" decoding="async"></figure>
-      <h2 tabindex="-1" data-focus>You are: ${esc(s.name)}</h2>
-      <p class="fs-latin">${esc(s.latin)}</p>
-      <dl class="fs-about">
-        ${s.about.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
-      </dl>
-      <p class="fs-text fs-small">${esc(s.facts)}</p>
-      <p class="fs-note">${esc(data.intro)}</p>
-      ${choices([{ label: data.ui.begin }])}`;
-
-    const sources = f => f.sources && f.sources.length
-      ? `<p class="fs-sources">Sources: ${f.sources.map(x => `<a href="${esc(x.url)}">${esc(x.label)}</a>`).join('; ')}</p>` : '';
+      ${scene(s.image)}
+      ${top(s, `${esc(s.name)} · Before you begin`)}
+      <div class="st-panel">
+        <p class="st-eyebrow">You are</p>
+        <h2 tabindex="-1" data-focus>${esc(s.name)}</h2>
+        <p class="st-latin">${esc(s.latin)}</p>
+        <dl class="st-about">${s.about.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+        <p class="st-note">${esc(data.intro)}</p>
+        <div class="st-choices"><button type="button" class="st-choice" data-begin>${esc(data.ui.begin)}<span aria-hidden="true">→</span></button></div>
+      </div>`;
 
     const chapter = s => {
-      const c = s.chapters[state.ch - 1];
-      const chosen = state.path.find(p => c.variants && c.variants[p]);
-      const text = chosen ? c.variants[chosen] : c.text;
+      const c = s.chapters[st.ch - 1], b = beats(chapterText(c)), done = st.beat >= b.length - 1;
       return `
-        ${bar(s, `Chapter ${state.ch} of ${s.chapters.length}`)}
-        <figure class="fs-scene"><img src="${esc(c.image)}" alt="" decoding="async"></figure>
-        <h2 tabindex="-1" data-focus>${esc(c.title)}</h2>
-        ${text.split(/\n\n+/).map(p => `<p class="fs-text">${esc(p)}</p>`).join('')}
-        <details class="fs-fact">
-          <summary>${esc(c.fact.question)}</summary>
-          ${c.fact.answer.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('')}
-          ${sources(c.fact)}
-        </details>
-        ${choices(c.choices)}`;
+        ${scene(c.image, `ch-${st.ch}`)}
+        ${top(s, `${esc(s.name)} · Chapter ${st.ch} of ${s.chapters.length}`)}
+        <div class="st-panel">
+          <h2 tabindex="-1" data-focus><span class="st-eyebrow">Chapter ${st.ch}</span> ${esc(c.title)}</h2>
+          <div class="st-text" aria-live="polite">${b.map((t, i) => `<p class="${i < st.beat ? 'was' : i === st.beat ? 'now' : ''}" ${i > st.beat ? 'hidden' : ''}>${esc(t)}</p>`).join('')}</div>
+          <div class="st-actions" ${done ? '' : 'hidden'}>
+            <button type="button" class="st-fact" data-fact>Is this true? <span>${esc(c.fact.question)}</span></button>
+            <div class="st-choices">${c.choices.map((x, i) => `<button type="button" class="st-choice" data-choice="${i}">${esc(x.label)}<span aria-hidden="true">→</span></button>`).join('')}</div>
+          </div>
+          <button type="button" class="st-next" data-next ${done ? 'hidden' : ''}>Next<span aria-hidden="true">→</span></button>
+        </div>
+        <dialog class="st-sheet" aria-labelledby="st-fact-q">
+          <div class="st-sheet-in">
+            <h3 id="st-fact-q">${esc(c.fact.question)}</h3>
+            ${c.fact.answer.split(/\n\n+/).map(p => `<p>${esc(p)}</p>`).join('')}
+            ${sources(c.fact)}
+            <button type="button" class="st-choice" data-sheet-close>Back to the story<span aria-hidden="true">→</span></button>
+          </div>
+        </dialog>`;
     };
 
-    const choices = list => `
-      <div class="fs-choices">
-        ${list.length > 1 && data.ui.ask ? `<p class="fs-ask">${esc(data.ui.ask)}</p>` : ''}
-        ${list.map((c, i) => `<button type="button" class="fs-choice" data-choice="${i}">${esc(c.label)}<span aria-hidden="true">→</span></button>`).join('')}
+    const timer = s => `
+      ${scene(s.chapters[st.ch - 1].image, `ch-${st.ch}`)}
+      <div class="st-dark" aria-hidden="true"></div>
+      ${top(s, `${esc(s.name)} · Chapter ${st.ch} of ${s.chapters.length}`)}
+      <div class="st-timer">
+        <p class="st-clock" role="timer"><span>${clock(data.timer.seconds)}</span></p>
+        <p tabindex="-1" data-focus>${esc(data.timer.caption)}</p>
+        <button type="button" class="st-ghost" data-skip>${esc(data.timer.skip)}</button>
       </div>`;
-
-    const timer = (s, left) => `
-      ${bar(s, `Chapter ${state.ch} of ${s.chapters.length}`)}
-      <div class="fs-timer">
-        <p class="fs-clock" role="timer" aria-live="off"><span>${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}</span></p>
-        <p class="fs-text" tabindex="-1" data-focus>${esc(data.timer.caption)}</p>
-        <button type="button" class="btn ghost fs-skip" data-skip>${esc(data.timer.skip)}</button>
-      </div>`;
+    const clock = n => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 
     const summary = s => {
       const m = s.summary;
       return `
-        ${bar(s, 'The end')}
-        <div class="fs-summary">
+        ${scene(s.image, 'end')}
+        ${top(s, `${esc(s.name)} · The end`)}
+        <div class="st-panel st-end">
           <h2 tabindex="-1" data-focus>${esc(data.ui.summaryTitle)}</h2>
-          <dl>${m.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          ${m.question ? `<p class="fs-question">${esc(m.question)}</p>` : ''}
-          <p class="fs-count"><span class="hl is-in">${esc(m.count)}</span></p>
-          <p class="fs-count-label">${esc(m.countLabel)}</p>
-          <p class="fs-number">You were number ${state.no.toLocaleString('en-GB')}.</p>
-        </div>
-        ${data.ui.after ? `<div class="fs-after">${data.ui.after}</div>` : ''}
-        <div class="fs-end-actions">
-          <button type="button" class="fs-choice" data-again>${esc(data.ui.again)}<span aria-hidden="true">→</span></button>
-          <button type="button" class="btn ghost fs-share" data-share>Share this story</button>
-        </div>
-        <p class="fs-credit">${esc(data.credit)}</p>`;
+          <dl class="st-rows">${m.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+          ${m.question ? `<p class="st-question">${esc(m.question)}</p>` : ''}
+          <p class="st-count"><span class="hl is-in">${esc(m.count)}</span></p>
+          <p class="st-count-label">${esc(m.countLabel)}</p>
+          <p class="st-number">You were number ${fmt(st.no)}.</p>
+          ${data.ui.after ? `<div class="st-after">${data.ui.after}</div>` : ''}
+          <div class="st-choices">
+            <button type="button" class="st-choice" data-again>${esc(data.ui.again)}<span aria-hidden="true">→</span></button>
+            <div class="st-row">
+              <button type="button" class="st-ghost" data-share>Share this story</button>
+              <button type="button" class="st-ghost" data-why>Why I made this</button>
+            </div>
+          </div>
+          <p class="st-credit">${esc(data.credit)}</p>
+        </div>`;
     };
 
-    /* ---- render and move ---- */
-    const render = (move = true) => {
-      clearInterval(tick);
+    /* ---- render ---- */
+    let ticker;
+    const render = () => {
+      clearInterval(ticker);
       const s = species();
-      root.dataset.view = !s ? 'pick' : state.ch === 0 ? 'welcome' : state.ch > s.chapters.length ? 'summary' : 'chapter';
-      root.innerHTML = !s ? picker() : state.ch === 0 ? welcome(s) : state.ch > s.chapters.length ? summary(s) : chapter(s);
-      if (move) {
-        root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-        root.querySelector('[data-focus]')?.focus({ preventScroll: true });
-      }
+      const view = !s ? 'pick' : st.ch === 0 ? 'welcome' : st.ch > s.chapters.length ? 'summary' : 'chapter';
+      stage.dataset.view = view;
+      stage.innerHTML = view === 'pick' ? pick() : view === 'welcome' ? welcome(s) : view === 'summary' ? summary(s) : chapter(s);
+      stage.scrollTop = 0;
+      stage.querySelector('[data-focus]')?.focus({ preventScroll: true });
+      // fetch the next scene's picture while this one is read
+      const nextImg = s && s.chapters[st.ch] && s.chapters[st.ch].image;
+      if (nextImg) new Image().src = nextImg;
       save();
     };
 
-    const next = () => { state.ch += 1; render(); };
+    // Show the next beat without redrawing the scene
+    const step = dir => {
+      const s = species();
+      if (!s || st.ch < 1 || st.ch > s.chapters.length || stage.dataset.view !== 'chapter') return false;
+      const b = beats(chapterText(s.chapters[st.ch - 1]));
+      const to = st.beat + dir;
+      if (to < 0 || to > b.length - 1) return false;
+      st.beat = to;
+      const ps = stage.querySelectorAll('.st-text p');
+      ps.forEach((p, i) => { p.hidden = i > to; p.className = i < to ? 'was' : i === to ? 'now' : ''; });
+      const done = to === b.length - 1;
+      stage.querySelector('.st-actions').hidden = !done;
+      stage.querySelector('[data-next]').hidden = done;
+      const seg = stage.querySelectorAll('.st-segs span')[st.ch - 1];
+      if (seg) seg.style.setProperty('--fill', (to + 1) / b.length);
+      ps[to].scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      if (done) stage.querySelector('.st-actions').scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+      if (done && document.activeElement?.matches('[data-next]')) stage.querySelector('.st-choice')?.focus({ preventScroll: true });
+      save();
+      return true;
+    };
+
+    const nextChapter = () => { st.ch += 1; st.beat = 0; render(); };
 
     const runTimer = () => {
       const s = species();
+      clearInterval(ticker);
+      stage.dataset.view = 'timer';
+      stage.innerHTML = timer(s);
+      stage.querySelector('[data-focus]')?.focus({ preventScroll: true });
+      const dark = stage.querySelector('.st-dark');
+      requestAnimationFrame(() => requestAnimationFrame(() => { dark.style.transitionDuration = data.timer.seconds + 's'; dark.classList.add('on'); }));
       let left = data.timer.seconds;
-      root.innerHTML = timer(s, left);
-      root.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
-      root.querySelector('[data-focus]')?.focus({ preventScroll: true });
-      const clock = root.querySelector('.fs-clock span');
-      tick = setInterval(() => {
-        left -= 1;
-        clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
-        if (left <= 0) next();
-      }, 1000);
+      const out = stage.querySelector('.st-clock span');
+      ticker = setInterval(() => { left -= 1; out.textContent = clock(left); if (left <= 0) nextChapter(); }, 1000);
     };
 
-    root.addEventListener('click', async e => {
-      const t = e.target.closest('button');
-      if (!t) return;
-      if (t.dataset.pick) { state = { ...fresh(), sp: t.dataset.pick }; render(); return; }
-      if ('again' in t.dataset) { state = fresh(); render(); return; }
-      if ('skip' in t.dataset) { next(); return; }
-      if ('share' in t.dataset) {
+    /* ---- open and close ---- */
+    const openers = document.querySelectorAll('[data-open]');
+    let pushed = false;
+    const open = (push = true) => {
+      st.open = true;
+      stage.hidden = false;
+      document.documentElement.classList.add('st-lock');
+      if (push && location.hash !== '#story') { history.pushState({ story: 1 }, '', '#story'); pushed = true; }
+      render();
+    };
+    const hide = () => {
+      clearInterval(ticker);
+      st.open = false; save();
+      stage.hidden = true;
+      document.documentElement.classList.remove('st-lock');
+      openers.forEach(b => { b.textContent = st.sp ? 'Carry on' : 'Choose a life'; });
+      document.querySelector('.trillion-hero [data-open]')?.focus({ preventScroll: true });
+    };
+    const close = () => { if (pushed) { pushed = false; history.back(); } else { if (location.hash === '#story') history.replaceState(null, '', location.pathname); hide(); } };
+    addEventListener('popstate', () => { if (!stage.hidden) { pushed = false; hide(); } else if (location.hash === '#story') open(false); });
+
+    openers.forEach(b => { b.hidden = false; if (st.sp) b.textContent = 'Carry on'; b.addEventListener('click', () => open()); });
+    if (st.open || location.hash === '#story') open(false);
+
+    /* ---- input ---- */
+    stage.addEventListener('click', async e => {
+      const t = e.target.closest('button, a, dialog');
+      if (!t) {
+        // a tap on the scene itself: the left third goes back, the rest moves on
+        if (stage.dataset.view === 'chapter') step(e.clientX < innerWidth * .3 ? -1 : 1);
+        return;
+      }
+      if (t.matches('dialog')) { if (e.target === t) t.close(); return; } // a tap outside the sheet closes it
+      const d = t.dataset;
+      if ('close' in d) return close();
+      if (d.pick) { st = { ...fresh(), open: true, sp: d.pick }; st.no = 1 + Math.floor(Math.random() * countOf(species())); return render(); }
+      if ('begin' in d) return nextChapter();
+      if ('next' in d) return step(1);
+      if ('fact' in d) return stage.querySelector('.st-sheet').showModal();
+      if ('sheetClose' in d) return t.closest('dialog').close();
+      if ('skip' in d) return nextChapter();
+      if ('again' in d) { st = { ...fresh(), open: true }; return render(); }
+      if ('why' in d) { close(); setTimeout(() => document.getElementById('why')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }), 60); return; }
+      if ('share' in d) {
         const url = location.origin + location.pathname;
         try {
           if (navigator.share) await navigator.share({ title: document.title, url });
@@ -155,17 +255,21 @@
         } catch { /* cancelled */ }
         return;
       }
-      if ('choice' in t.dataset) {
-        const s = species();
-        const list = state.ch === 0 ? [{}] : (s.chapters[state.ch - 1] || {}).choices || [];
-        const c = list[+t.dataset.choice] || {};
-        if (c.path) state.path = [...state.path, c.path];
-        if (c.timer) { save(); runTimer(); return; }
-        next();
+      if ('choice' in d) {
+        const c = species().chapters[st.ch - 1].choices[+d.choice] || {};
+        if (c.path) st.path = [...st.path, c.path];
+        if (c.timer) { save(); return runTimer(); }
+        return nextChapter();
       }
     });
 
-    root.classList.add('ready');
-    render(false);
+    addEventListener('keydown', e => {
+      if (stage.hidden || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (stage.querySelector('dialog[open]')) return; // the fact sheet handles its own keys
+      if (e.key === 'Escape') { e.preventDefault(); return close(); }
+      const onButton = e.target.closest?.('button, a');
+      if (e.key === 'ArrowRight' || (e.key === ' ' && !onButton)) { if (step(1)) e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { if (step(-1)) e.preventDefault(); }
+    });
   }
 }
