@@ -57,6 +57,7 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - `worker/index.js` - the only server code: `/api/subscribe` adds people to the '5 Bullet Friday' group in MailerLite (found by name). Secrets `MAILERLITE_API_KEY` and `TURNSTILE_SECRET_KEY` live in Cloudflare; the public Turnstile site key goes in `src/data/site.ts`.
 - `src/lib/seo.ts` - structured data (schema.org) and description clipping; `src/pages/llms.txt.ts` - the guide for AI tools; `public/og.png` - the default link-preview card.
 - `src/lib/rehype-images.mjs` - adds sizes and lazy loading to images in posts.
+- 'A trillion ways to die': the words (and every fact's sources) are in `src/data/fish-story.ts`; `src/scripts/fish-story.js` plays them full-screen over `src/pages/a-trillion-ways-to-die.astro`; styles in `src/styles/fish-story.css`. Pictures in `public/media/2025/12/`.
 - `tools/import-substack.mjs` and `.github/workflows/substack.yml` - check Substack hourly and open a pull request for new posts.
 - `tools/check-links.mjs` - the link check (`npm test` runs build and link check).
 
