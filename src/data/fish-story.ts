@@ -24,9 +24,10 @@ export type Species = {
 
 export const STORY_INTRO = "This interactive story will take you through the lived experience of this animal - from their perspective. Some choices will be offered. Most will make no difference. This is based on peer-reviewed research into commercial fishing and aquaculture practices.";
 
-export const TIMER = { seconds: 55, caption: 'Time remaining until unconsciousness', skip: 'Skip ahead' };
+// 55 seconds, each standing for a minute: roughly how long the story's anchoveta stays conscious on deck.
+export const TIMER = { seconds: 55, caption: 'Time remaining until unconsciousness. Each second here stands for a minute on deck.', skip: 'Skip ahead' };
 
-export const CREDIT = 'All stories based on peer-reviewed research. Mood, A. & Brooke, P. (2024). Animal Welfare, 33, e6, 1-19.';
+export const CREDIT = 'Based on peer-reviewed research and the counts at Fishcount. Sources are under each fact.';
 
 // The buttons and headings around the story.
 export const UI = {
@@ -36,7 +37,13 @@ export const UI = {
   ask: '',
   summaryTitle: 'Your life summary',
   again: 'Try another life',
-  after: '',
+  after: `<h3>So, what now?</h3>
+<p>I won't pretend a story changes much on its own. But perhaps it changes something.</p>
+<ul>
+<li>Leave fish, shrimp and mussels off your plate. <a href="https://www.vegansociety.com/">The Vegan Society</a> has plenty of help to get started.</li>
+<li>Back the people working on this: <a href="https://fishcount.org.uk/">Fishcount</a> (who did the counting), the <a href="https://www.shrimpwelfareproject.org/">Shrimp Welfare Project</a> and the <a href="https://ali.fish/">Aquatic Life Institute</a>.</li>
+<li>Share this with one person who'll take it seriously.</li>
+</ul>`,
 };
 
 const species: Species[] = [
@@ -69,8 +76,13 @@ const species: Species[] = [
         "text": "Off the coast of Peru, you swim in a massive school. Millions of silver bodies move as one through the cool Pacific waters. You've been doing this for 8 months since hatching. The water is rich with plankton. You feel safe in the multitude. Suddenly, the water grows darker above you. Shadows ripple across the school. Something is wrong.",
         "fact": {
           "question": "How large are anchoveta schools?",
-          "answer": "Anchoveta swim in massive aggregations that can contain millions or even billions of individuals. These schools are so large they can be detected from space. Together, anchoveta comprise 28% of all wild-caught fish globally - approximately 450 billion fish are caught annually between 2000-2019. Their sheer abundance makes them the backbone of the global fishmeal industry.",
-          "sources": []
+          "answer": "Anchoveta swim in vast schools of millions of fish. Together, they make up about 28% of all wild-caught fish - roughly 450 billion animals a year, on average, between 2000 and 2019. No other species comes close. Their sheer abundance makes them the backbone of the global fishmeal industry.",
+          "sources": [
+            {
+              "label": "Mood & Brooke 2024, Animal Welfare",
+              "url": "https://www.cambridge.org/core/journals/animal-welfare/article/estimating-global-numbers-of-fishes-caught-from-the-wild-annually-from-2000-to-2019/83F1B933E8691F3A552636620E8C7A01"
+            }
+          ]
         },
         "choices": [
           {
@@ -92,8 +104,13 @@ const species: Species[] = [
         },
         "fact": {
           "question": "What is purse seine fishing and how does it work?",
-          "answer": "A purse seine is a massive wall of netting that encircles an entire school of fish. The net can be over a kilometer long and 200 metres deep. Once the school is surrounded, a cable at the bottom is pulled tight like a drawstring purse, trapping everything inside. A single haul can capture 500+ tonnes of fish - approximately 50 million individual anchoveta in one net. There is no escape once the net closes.",
-          "sources": []
+          "answer": "A purse seine is a massive wall of netting that encircles an entire school of fish. The net can be over a kilometre long and 200 metres deep. Once the school is surrounded, a cable at the bottom is pulled tight like a drawstring purse, trapping everything inside. A single haul can capture 500+ tonnes of fish - tens of millions of anchoveta in one net. There is no escape once the net closes.",
+          "sources": [
+            {
+              "label": "Mood & Brooke 2024, Animal Welfare",
+              "url": "https://www.cambridge.org/core/journals/animal-welfare/article/estimating-global-numbers-of-fishes-caught-from-the-wild-annually-from-2000-to-2019/83F1B933E8691F3A552636620E8C7A01"
+            }
+          ]
         },
         "choices": [
           {
@@ -115,8 +132,17 @@ const species: Species[] = [
         },
         "fact": {
           "question": "How long does it take for fish to die from asphyxiation?",
-          "answer": "Fish removed from water die from asphyxiation, but it is not instantaneous. Research shows it can take 25-65 minutes for fish to lose consciousness, depending on the species and conditions. During this entire time, the fish remain aware and responsive to stimuli. There is no stunning, no intervention to reduce suffering. They experience the full duration of oxygen deprivation until their organs fail.",
-          "sources": []
+          "answer": "Fish taken out of water slowly suffocate, and it is not quick. A 2025 study found rainbow trout take between 2 and 22 minutes to lose consciousness in air. For other species, and in cold conditions, it can take hours. Wild-caught fish are almost never stunned: they are left to suffocate, or are gutted or frozen while still alive.",
+          "sources": [
+            {
+              "label": "Schuck-Paim et al. 2025, Scientific Reports",
+              "url": "https://www.eurekalert.org/news-releases/1086561"
+            },
+            {
+              "label": "Humane stunning of wild-caught fish, Animal Welfare 2023",
+              "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4CFE90827091C0C54F7CB5A6C04EF6B2/S0962728623000301a.pdf"
+            }
+          ]
         },
         "choices": [
           {
@@ -134,8 +160,17 @@ const species: Species[] = [
         "text": "Consciousness fades. Your body, along with millions of others, is scooped into a mechanical chute. You're ground into paste - bones, organs, everything. You become part of 500 tonnes of fishmeal. You never made it to a human plate. You will become feed for a salmon farm in Norway. Or perhaps chicken feed in Thailand. Or pig feed in China.",
         "fact": {
           "question": "What is the fishmeal industry?",
-          "answer": "Approximately 450 billion wild fish are ground into fishmeal and fish oil each year. These fish - mostly small species like anchoveta, herring, and sardines - are not eaten by humans. Instead, they become feed for farmed fish, chickens, pigs, and pets. It takes 3-5 kg of wild fish to produce just 1 kg of farmed salmon. This creates a massive amplification of death: wild fish are killed by the hundreds of billions to raise other animals for human consumption.",
-          "sources": []
+          "answer": "Almost every anchoveta caught is ground into fishmeal and fish oil rather than eaten by people. Along with other small fish like herring and sardines, they become feed for farmed fish, chickens, pigs and pets. Salmon farms are big customers. In Norway, the wild fish needed for each kilo of farmed salmon fell from about 4.4 kg in 1990 to 0.7 kg in 2013, as plant crops replaced some of the fishmeal. But salmon farming still relies on it, and the wild fish are still killed by the hundreds of billions to raise other animals.",
+          "sources": [
+            {
+              "label": "FAO GLOBEFISH",
+              "url": "https://www.fao.org/in-action/globefish/species-analysis/fishmeal-and-fish-oil/en"
+            },
+            {
+              "label": "The Fish Site: feed in Norwegian salmon farming",
+              "url": "https://thefishsite.com/articles/utilisation-of-feed-resources-in-norwegian-atlantic-salmon-production"
+            }
+          ]
         },
         "choices": [
           {
@@ -156,19 +191,19 @@ const species: Species[] = [
         ],
         [
           "Cause of death",
-          "Asphyxiation then Industrial Reduction"
+          "Suffocation, then grinding into fishmeal"
         ],
         [
           "Time to death",
-          "55 minutes of conscious suffocation"
+          "Minutes to hours of conscious suffocation"
         ],
         [
           "Your purpose",
-          "0.0002 kg of fishmeal"
+          "A few grams of fishmeal"
         ]
       ],
-      "count": "450 Billion",
-      "countLabel": "Others like you annually (2000-2019)"
+      "count": "450 billion",
+      "countLabel": "Anchoveta caught every year (average, 2000-2019)"
     }
   },
   {
@@ -200,8 +235,13 @@ const species: Species[] = [
         "text": "You hatch in a concrete tank with millions of siblings. The water is warm but crowded. You've never seen the ocean. Machinery hums constantly. Lights are always on. This is the only world you know. You compete for the feed pellets that rain down twice daily. Some of your siblings don't survive the first week.",
         "fact": {
           "question": "How many shrimp are farmed each year?",
-          "answer": "In 2022, approximately 630 billion farmed crustaceans were killed globally, the vast majority being shrimp and prawns. Shrimp farming is one of the largest aquaculture industries in the world, with intensive operations housing millions of individuals in relatively small spaces. The scale is almost incomprehensible - more than 1.7 billion shrimp are killed every single day.",
-          "sources": []
+          "answer": "In 2022, an estimated 630 billion farmed crustaceans were killed worldwide (somewhere between 310 and 950 billion), the vast majority of them shrimp and prawns. That is more than 1.7 billion every single day. Shrimp farming is one of the largest aquaculture industries in the world, with intensive farms keeping huge numbers of animals in small spaces.",
+          "sources": [
+            {
+              "label": "Fishcount: farmed decapod crustaceans",
+              "url": "https://fishcount.org.uk/fish-count-estimates-2/numbers-of-farmed-decapod-crustaceans"
+            }
+          ]
         },
         "choices": [
           {
@@ -212,11 +252,20 @@ const species: Species[] = [
       {
         "title": "Your mother",
         "image": "/media/2025/12/whitelegshrimp-3.webp",
-        "text": "Before you were born, your mother was captured from the wild. She was taken to a breeding facility. There, workers cut off one of her eyestalks - a practice called ablation. This hormonal manipulation made her produce more eggs, faster. She was disoriented, stressed, immunocompromised. She died after three breeding cycles, her body exhausted. You are one of thousands of her offspring, born from her suffering.",
+        "text": "Before you were born, your mother lived in a breeding facility, like most whiteleg shrimp mothers now. There, workers cut off one of her eyestalks - a practice called ablation. This hormonal manipulation made her produce more eggs, faster. She was disoriented, stressed, immunocompromised. She died after three breeding cycles, her body exhausted. You are one of thousands of her offspring, born from her suffering.",
         "fact": {
           "question": "What is eyestalk ablation and why is it done?",
-          "answer": "Eyestalk ablation is the standard practice of cutting or burning off one or both eyestalks of female shrimp to manipulate their hormones and force them to reproduce faster and more frequently. The eyestalk contains a gland that regulates reproduction; removing it causes females to mature rapidly and spawn repeatedly. This practice affects hundreds of billions of breeding females globally and causes chronic stress, disorientation, immune suppression, and often premature death. It is done purely to maximise production efficiency.",
-          "sources": []
+          "answer": "Eyestalk ablation means cutting, crushing or burning off one or both eyestalks of female shrimp. The eyestalk holds a gland that controls breeding; removing it makes females mature faster and spawn again and again. It is still standard practice in much of the industry. It causes stress, disorientation and a weakened immune system, and it is done purely to maximise production. A 2021 review for the UK government found decapods like shrimp are sentient and recommended against it. Campaigners such as the Shrimp Welfare Project are working to end it.",
+          "sources": [
+            {
+              "label": "LSE review of decapod and cephalopod sentience, 2021",
+              "url": "https://www.lse.ac.uk/business/consulting/reports/review-of-the-evidence-of-sentiences-in-cephalopod-molluscs-and-decapod-crustaceans"
+            },
+            {
+              "label": "Shrimp Welfare Project",
+              "url": "https://www.shrimpwelfareproject.org/"
+            }
+          ]
         },
         "choices": [
           {
@@ -232,14 +281,19 @@ const species: Species[] = [
       {
         "title": "The grow-out pond",
         "image": "/media/2025/12/whitelegshrimp-2.jpg",
-        "text": "You're in a massive outdoor pond with thousands of shrimp per square metre. The water is murky with waste. Disease spreads quickly. White spots appear on your shell - viral infection. Your immune system, weakened by stress, cannot fight it. But you've reached market size. Harvest day comes.",
+        "text": "You're in a massive outdoor pond with hundreds of shrimp per square metre. The water is murky with waste. Disease spreads quickly. White spots appear on your shell - viral infection. Your immune system, weakened by stress, cannot fight it. But you've reached market size. Harvest day comes.",
         "variants": {
           "stay-near-surface": "You stay near the surface where oxygen is better. For weeks, this seems wise - you're healthier than those below. But when harvest comes, surface shrimp are caught first. The net sweeps through, and you're among the first scooped up. You were trying to survive, but you only made yourself more accessible. Harvest day comes. There is no escape."
         },
         "fact": {
           "question": "What are conditions like in shrimp farms?",
-          "answer": "Intensive shrimp farming operations can stock 100-300 shrimp per square metre, creating extremely crowded conditions. Water quality deteriorates rapidly due to waste accumulation, and disease outbreaks are common - particularly white spot syndrome virus, which can kill up to 100% of a population within days. Mortality rates during the rearing period routinely exceed 40%. Survivors are weakened by chronic stress and poor water quality.",
-          "sources": []
+          "answer": "Intensive shrimp farms can stock 100-300 shrimp per square metre, and some go higher. Water quality gets worse as waste builds up, and disease spreads fast - white spot syndrome virus can wipe out a whole pond within days. Many shrimp die before they ever reach harvest. Those that survive live with chronic stress and poor water.",
+          "sources": [
+            {
+              "label": "Shrimp Welfare Project",
+              "url": "https://www.shrimpwelfareproject.org/"
+            }
+          ]
         },
         "choices": [
           {
@@ -255,14 +309,31 @@ const species: Species[] = [
       {
         "title": "The harvest",
         "image": "/media/2025/12/whitelegshrimp-1.webp",
-        "text": "Nets sweep through the pond. You're scooped up with thousands of others, dumped into baskets. Suddenly - air. Your gills collapse. Then you're plunged into ice water. Hypothermic shock. Your metabolism slows but you're still alive, still conscious. The cold is everywhere. Minutes pass. Ten. Twenty. Some shrimp around you have stopped moving. You haven't. Then the processing line. You're still alive when the knife comes.",
+        "text": "Nets sweep through the pond. You're scooped up with thousands of others, dumped into baskets. Suddenly - air. Your gills collapse. Then you're plunged into ice water. Hypothermic shock. Your metabolism slows but you're still alive, still conscious. The cold is everywhere. Minutes pass. Some shrimp around you have stopped moving. You haven't. Then the processing line. You're still alive when the knife comes.",
         "variants": {
           "try-to-swim-away": "When the nets come, you swim frantically toward the far edge of the pond. For a moment, you think you've found a gap - a space where the net hasn't reached. You push through murky water, antennae searching. But the pond has walls. Concrete. There is no 'away.' The net reaches you ten seconds later. Suddenly - air. Your gills collapse. Then ice water. Hypothermic shock. The cold is everywhere. Minutes pass. You're still conscious. Then the processing line. You're still alive when the knife comes."
         },
         "fact": {
           "question": "How are farmed shrimp killed?",
-          "answer": "The most common slaughter method for shrimp is immersion in ice slurry (ice water). Research shows this can take 5-50 minutes to induce death, during which shrimp remain conscious and responsive. Many are then processed - heads removed, shells pulled off, bodies split - while still alive. Decapod crustaceans like shrimp have nociceptors (pain receptors) and demonstrate clear pain-avoidance behaviours, yet no country has welfare regulations for their slaughter.",
-          "sources": []
+          "answer": "Most farmed shrimp are killed by being left to suffocate in air or by being plunged into ice slurry. Nobody knows exactly how long they stay aware - the research is thin - but welfare scientists consider both methods likely to be inhumane, and some shrimp are processed while still alive. Decapods like shrimp have pain receptors and show clear pain-avoidance behaviour. A few places now protect them: Switzerland has required crustaceans to be stunned before they are killed since 2018, the UK recognised decapods as sentient in law in 2022, and Norway, Austria, New Zealand and some Australian states also offer protection. Almost everywhere else, there is none.",
+          "sources": [
+            {
+              "label": "Shrimp Welfare Project",
+              "url": "https://www.shrimpwelfareproject.org/"
+            },
+            {
+              "label": "Swissinfo: Switzerland bans crustacean cruelty",
+              "url": "https://www.swissinfo.ch/eng/business/animal-welfare_switzerland-bans-crustacean-cruelty/43814438"
+            },
+            {
+              "label": "RSPCA Australia",
+              "url": "https://www.rspca.org.au/latest-news/blog/why-welfare-crustaceans-matters-too/"
+            },
+            {
+              "label": "LSE review of decapod and cephalopod sentience, 2021",
+              "url": "https://www.lse.ac.uk/business/consulting/reports/review-of-the-evidence-of-sentiences-in-cephalopod-molluscs-and-decapod-crustaceans"
+            }
+          ]
         },
         "choices": [
           {
@@ -287,15 +358,15 @@ const species: Species[] = [
         ],
         [
           "Time to death",
-          "25-50 minutes in ice water, conscious"
+          "Minutes in ice water, quite possibly conscious"
         ],
         [
           "Your purpose",
           "25 grams of shrimp meat"
         ]
       ],
-      "count": "630 Billion",
-      "countLabel": "Others like you in 2022"
+      "count": "630 billion",
+      "countLabel": "Farmed crustaceans killed in 2022"
     }
   },
   {
@@ -327,8 +398,17 @@ const species: Species[] = [
         "text": "Born in a hatchery, raised in a sea cage. You swim in circles - always circles. The cage is 50 metres across. You share it with 200,000 other salmon. You bump into the net constantly. Sometimes you see the open ocean through the mesh. Wild fish swim past, free. You cannot follow. Sea lice attach to your skin, feeding on your mucus and blood.",
         "fact": {
           "question": "What are conditions like in salmon sea cages?",
-          "answer": "Sea cages for salmon farming can hold 150,000-200,000 fish in a single enclosure. Stocking densities can exceed 25 kg of fish per cubic metre - roughly equivalent to a bathtub filled with 25 one-kilogram salmon. Fish constantly bump into nets and each other. Parasites like sea lice are endemic, feeding on fish mucus, skin, and blood. Approximately 2-3 billion farmed salmon were killed in 2022, the vast majority raised in these intensive conditions.",
-          "sources": []
+          "answer": "A single sea cage can hold 150,000-200,000 salmon, and Norway allows up to 25 kg of fish per cubic metre of water. Fish constantly bump into the nets and each other. Sea lice are a constant problem, feeding on the salmon's mucus, skin and blood, and the treatments to remove them - hot water, high-pressure washing - injure and kill many fish too. Around 530 million Atlantic salmon were farmed and killed in 2022.",
+          "sources": [
+            {
+              "label": "Rethink Priorities: mapping salmon welfare",
+              "url": "https://rethinkpriorities.org/research-area/mapping-salmon-welfare-1/"
+            },
+            {
+              "label": "Norwegian Veterinary Institute, Fish Health Report 2023",
+              "url": "https://www.vetinst.no/en/news/fish-health-report-for-2023"
+            }
+          ]
         },
         "choices": [
           {
@@ -339,11 +419,20 @@ const species: Species[] = [
       {
         "title": "Feeding time",
         "image": "/media/2025/12/atlantic-salmon-2.webp",
-        "text": "Pellets rain down from above. You fight for them. These pellets contain other fish. Anchoveta, herring, mackerel. Ground into meal. Over your 18-month life, you will consume feed made from approximately 450 wild fish. Small fish, caught by purse seine, suffocated on deck, ground into paste, processed into feed, eaten by you, so you can be eaten by humans. Each meal is a multiplication of death.",
+        "text": "Pellets rain down from above. You fight for them. These pellets contain other fish. Anchoveta, herring, mackerel. Ground into meal. Over your 18-month life, you will eat feed made from many wild fish. Small fish, caught by purse seine, suffocated on deck, ground into paste, processed into feed, eaten by you, so you can be eaten by humans. Each meal is a multiplication of death.",
         "fact": {
           "question": "How much wild fish does it take to farm salmon?",
-          "answer": "It takes approximately 3-5 kg of wild-caught fish to produce 1 kg of farmed salmon. A typical 4 kg market-size salmon will have consumed feed made from roughly 450 individual wild fish - mostly small species like anchoveta, herring, and sardines. These wild fish are caught in their billions, suffocated, and ground into fishmeal. Salmon farming doesn't reduce fishing pressure; it multiplies it. About 50% of all wild-caught fish globally are rendered into fishmeal and fish oil, much of it to feed farmed fish.",
-          "sources": []
+          "answer": "Salmon are carnivores, so their feed has always included fishmeal and fish oil made from small wild fish like anchoveta, herring and sardines. In Norway, the wild fish needed for each kilo of farmed salmon fell from about 4.4 kg in 1990 to 0.7 kg in 2013, as plant crops replaced much of it. But that still adds up to billions of wild fish, caught, suffocated and ground up to feed farmed ones. Salmon farming doesn't take the pressure off the oceans; it adds to it.",
+          "sources": [
+            {
+              "label": "The Fish Site: feed in Norwegian salmon farming",
+              "url": "https://thefishsite.com/articles/utilisation-of-feed-resources-in-norwegian-atlantic-salmon-production"
+            },
+            {
+              "label": "FAO GLOBEFISH",
+              "url": "https://www.fao.org/in-action/globefish/species-analysis/fishmeal-and-fish-oil/en"
+            }
+          ]
         },
         "choices": [
           {
@@ -365,8 +454,17 @@ const species: Species[] = [
         },
         "fact": {
           "question": "Do farmed salmon try to escape?",
-          "answer": "Farmed salmon frequently bump into nets and exhibit behaviours suggesting they would migrate if able. Wild Atlantic salmon can navigate thousands of miles using Earth's magnetic field, swimming from rivers to the ocean and back. Farmed salmon retain these instincts but can never act on them. Escapes from damaged cages show that farmed salmon will immediately swim away if given the opportunity, though they often cannot survive in the wild due to their dependence on feed pellets.",
-          "sources": []
+          "answer": "Farmed salmon often bump into nets and behave in ways that suggest they would migrate if they could. Wild Atlantic salmon travel thousands of miles between rivers and the ocean, finding their way partly by Earth's magnetic field. Many farmed salmon never reach market size at all. In 2023, 62.8 million salmon in Norwegian sea cages died before slaughter - one in six, a record - from disease, lice, wounds and the lice treatments themselves.",
+          "sources": [
+            {
+              "label": "Norwegian Veterinary Institute, Fish Health Report 2023",
+              "url": "https://www.vetinst.no/en/news/fish-health-report-for-2023"
+            },
+            {
+              "label": "Rethink Priorities: mapping salmon welfare",
+              "url": "https://rethinkpriorities.org/research-area/mapping-salmon-welfare-1/"
+            }
+          ]
         },
         "choices": [
           {
@@ -382,14 +480,23 @@ const species: Species[] = [
       {
         "title": "The slaughter",
         "image": "/media/2025/12/atlantic-salmon-4.jpg",
-        "text": "You've reached market size. One morning, a pump activates. A powerful suction pulls you through a tube with hundreds of others. You're slammed against plastic walls. You emerge in a chamber. In some countries, there's electrical stunning before slaughter. Brief shock. Consciousness fades. In others, there's no stunning - just a blade across your gills while you're conscious. Blood pours out. It takes minutes.",
+        "text": "You've reached market size. One morning, a pump activates. A powerful suction pulls you through a tube with hundreds of others. You're slammed against plastic walls. You emerge in a chamber. A blow to the head, or an electric shock. Usually it works, and consciousness fades. Sometimes it doesn't. Then a blade goes across your gills while you're still aware. Blood pours out. It takes minutes.",
         "variants": {
-          "resist-the-pump": "The pump activates. You feel the suction pulling you toward the tube. You swim in the opposite direction with all your strength. For ten seconds, you hold your position. Your muscles scream. Then fatigue wins. You're pulled into the tube with hundreds of others, slammed against plastic walls. You emerge in a chamber. In some countries, there's electrical stunning. Brief shock. Consciousness fades. In others, there's no stunning - just a blade across your gills while you're conscious. Blood pours out. It takes minutes."
+          "resist-the-pump": "The pump activates. You feel the suction pulling you toward the tube. You swim in the opposite direction with all your strength. For ten seconds, you hold your position. Your muscles scream. Then fatigue wins. You're pulled into the tube with hundreds of others, slammed against plastic walls. You emerge in a chamber. A blow to the head, or an electric shock. Usually it works, and consciousness fades. Sometimes it doesn't. Then a blade goes across your gills while you're still aware. Blood pours out. It takes minutes."
         },
         "fact": {
           "question": "How are farmed salmon killed and do welfare standards exist?",
-          "answer": "Slaughter methods for farmed salmon vary widely. Norway and Iceland require electrical stunning before slaughter, which renders fish unconscious within seconds. However, most other countries have no such requirements. In many facilities, fish are killed without stunning - often by cutting their gills while fully conscious, causing them to bleed out over several minutes. Of 19 top fishing and aquaculture nations analysed by researchers, only a handful have any welfare regulations covering farmed fish slaughter, and enforcement is inconsistent.",
-          "sources": []
+          "answer": "Most farmed salmon are stunned before they are killed, with a blow to the head or an electric current, and Norway requires it by law. Done well, a stun knocks a fish unconscious in under a second. But it doesn't always work: fish that are too big or too small for the machine, or that are mis-hit, can be bled out while still conscious, which takes minutes. In the UK, stunning is industry practice rather than a legal requirement. And the long, crowded journey to slaughter - starved for days, pumped, crowded - happens whatever the method.",
+          "sources": [
+            {
+              "label": "Rethink Priorities: mapping salmon welfare",
+              "url": "https://rethinkpriorities.org/research-area/mapping-salmon-welfare-1/"
+            },
+            {
+              "label": "Scottish Government: welfare at the time of killing",
+              "url": "https://www.gov.scot/publications/scottish-government-guidance-welfare-time-killing-salmon-farming/pages/2/"
+            }
+          ]
         },
         "choices": [
           {
@@ -410,23 +517,19 @@ const species: Species[] = [
         ],
         [
           "Cause of death",
-          "Electrical stunning or live gill cutting"
+          "Stunning, then gill cutting"
         ],
         [
           "Time to death",
-          "Seconds if stunned, minutes if not"
+          "Seconds if the stun works, minutes if not"
         ],
         [
           "Your purpose",
-          "4 kg of salmon fillet"
-        ],
-        [
-          "Wild fish consumed",
-          "450 wild fish consumed to create you"
+          "A couple of kilos of salmon fillet"
         ]
       ],
-      "count": "3 Billion",
-      "countLabel": "Atlantic salmon farmed in 2022"
+      "count": "530 million",
+      "countLabel": "Atlantic salmon farmed and killed in 2022"
     }
   },
   {
@@ -450,7 +553,7 @@ const species: Species[] = [
         "Typically 5-10 cm (2-4 inches) in length"
       ]
     ],
-    "facts": "Blue mussels are filter feeders that can process up to 15 litres of water per day. They have a simple nervous system but show responses to threats and environmental changes. Recent research suggests they may be capable of learning and memory, though their capacity for consciousness remains uncertain.",
+    "facts": "Blue mussels are filter feeders that can each filter several litres of water an hour. They have a simple nervous system but show responses to threats and environmental changes. Recent research suggests they may be capable of learning and memory, though their capacity for consciousness remains uncertain.",
     "chapters": [
       {
         "title": "The rope",
@@ -458,8 +561,13 @@ const species: Species[] = [
         "text": "You attach yourself to a rope suspended in clean ocean water. You filter feed - tiny organisms pass through you. This is peaceful. You don't move much. You don't think much. Do you think at all? You have a simple nervous system. You have a heart - it beats faster when predators approach. Researchers measured this. You respond to threats. Does that mean you feel fear?",
         "fact": {
           "question": "Can mussels feel pain or experience suffering?",
-          "answer": "The question of bivalve sentience - whether creatures like mussels can feel pain or suffer - remains unresolved. They have simple nervous systems without centralized brains, but they do have ganglia (nerve clusters) and demonstrate responses to harmful stimuli. They show escape behaviours, predator responses, and even possible learning. A 2022 study found mussels can learn to recognise and fear specific parasites. However, we lack definitive evidence of subjective experience. Approximately 700 billion molluscs were killed for food in 2022, and we still don't know if they suffered.",
-          "sources": []
+          "answer": "Whether creatures like mussels can feel pain or suffer is still unresolved. They have no centralised brain, but they do have nerve clusters (ganglia) and they respond to harmful things: they close up, anchor themselves harder and react to predators. That isn't proof of experience, and it isn't proof of its absence either. Around 700 billion farmed molluscs were killed for food in 2022 (somewhere between 390 billion and a trillion), and we still don't know whether they suffered.",
+          "sources": [
+            {
+              "label": "Fishcount: farmed molluscs",
+              "url": "https://fishcount.org.uk/fish-count-estimates-2/numbers-of-farmed-molluscs"
+            }
+          ]
         },
         "choices": [
           {
@@ -470,10 +578,10 @@ const species: Species[] = [
       {
         "title": "The predator",
         "image": "/media/2025/12/bluemussel-3.webp",
-        "text": "A starfish approaches. Your sensors detect it. Your heart rate increases - scientists measured this with electrodes. You produce extra byssal threads, anchoring yourself more firmly. This is a defensive behaviour. The starfish moves on. Your heart rate returns to normal. Did you just experience fear? Or was that merely an automated response? No one knows. But the behaviour happened.",
+        "text": "A starfish approaches. Your sensors detect it. Your heart rate increases. You produce extra byssal threads, anchoring yourself more firmly. This is a defensive behaviour. The starfish moves on. Your heart rate returns to normal. Did you just experience fear? Or was that merely an automated response? No one knows. But the behaviour happened.",
         "fact": {
           "question": "What evidence exists for awareness in bivalves?",
-          "answer": "While we cannot definitively prove consciousness in mussels, several lines of evidence suggest some form of awareness. Queen scallops show increased heart rate and activity when exposed to predator cues - a physiological stress response. Mussels produce more byssal threads (anchor fibres) in the presence of predators, suggesting threat detection. Some bivalves can learn to associate certain stimuli with danger. These behaviours indicate more than simple reflexes - they suggest some capacity to perceive, assess, and respond to their environment. But whether this constitutes subjective suffering remains unknown.",
+          "answer": "We can't prove consciousness in mussels, but there are hints of more than simple reflex. Mussels produce more byssal threads (the fibres they anchor with) when predators are near, which means they detect a threat and do something about it. Some bivalves change their heart rate and activity when they sense a predator. Whether any of this comes with feeling, nobody knows.",
           "sources": []
         },
         "choices": [
@@ -496,7 +604,7 @@ const species: Species[] = [
         },
         "fact": {
           "question": "How are mussels and other bivalves killed?",
-          "answer": "Mussels and other bivalves are typically sold alive and killed by the consumer. The standard method is boiling them alive. There are no welfare requirements for their slaughter in any country. No stunning. No consideration for potential suffering. If they are capable of experiencing pain, this is among the cruelest killing methods imaginable - every nerve ending exposed to extreme heat simultaneously. If they are not capable of experiencing pain, then no harm is done. But we proceed with certainty about something we fundamentally do not understand.",
+          "answer": "Mussels and other bivalves are typically sold alive and killed by the consumer. The standard method is boiling them alive. Almost nowhere has any welfare rules for how they are killed. No stunning. No consideration for potential suffering. If they are capable of experiencing pain, this is among the cruelest killing methods imaginable - every nerve ending exposed to extreme heat simultaneously. If they are not capable of experiencing pain, then no harm is done. But we proceed with certainty about something we fundamentally do not understand.",
           "sources": []
         },
         "choices": [
@@ -513,14 +621,19 @@ const species: Species[] = [
       {
         "title": "The pot",
         "image": "/media/2025/12/bluemussel-1.jpg",
-        "text": "Boiling water. If you're sentient, this is agony beyond description. Every nerve, if you have nerves that can feel pain, firing at once. Your shell opens from the heat - an involuntary muscular response. Or is it you, trying to escape? If you're not sentient, you feel nothing. Just chemistry - proteins denaturing, cellular structures breaking down. No experience. No suffering. But we don't know which it is. And we've done this to you anyway. To 700 billion of you, in 2022 alone.",
+        "text": "Boiling water. If you're sentient, this is agony beyond description. Every nerve, if you have nerves that can feel pain, firing at once. Your shell opens from the heat - an involuntary muscular response. Or is it you, trying to escape? If you're not sentient, you feel nothing. Just chemistry - proteins denaturing, cellular structures breaking down. No experience. No suffering. But we don't know which it is. And we've done this to you anyway. To hundreds of billions of molluscs, in 2022 alone.",
         "variants": {
-          "close-shell-tight": "As the water heats, you sense danger. You close your shell as tight as your muscles allow. For a moment, this keeps the heat out. But the water is boiling. The heat penetrates. Your muscles spasm involuntarily - the shell opens despite your effort. If you're sentient, this is agony beyond description. If you're not, you feel nothing. But we don't know which it is. We've done this to you anyway. To 700 billion of you, in 2022 alone."
+          "close-shell-tight": "As the water heats, you sense danger. You close your shell as tight as your muscles allow. For a moment, this keeps the heat out. But the water is boiling. The heat penetrates. Your muscles spasm involuntarily - the shell opens despite your effort. If you're sentient, this is agony beyond description. If you're not, you feel nothing. But we don't know which it is. We've done this to you anyway. To hundreds of billions of molluscs, in 2022 alone."
         },
         "fact": {
           "question": "Should we apply the precautionary principle to bivalves?",
-          "answer": "The precautionary principle suggests that when an action might cause severe harm and we lack scientific consensus, we should err on the side of caution. We kill 700 billion molluscs annually, boiling most of them alive. Evidence of their sentience is ambiguous but not absent. They respond to threats, show physiological stress reactions, and may be capable of learning. Given the astronomical numbers involved and the severity of potential suffering, should we continue killing them in ways that would be unthinkable if applied to creatures whose sentience we are more certain about?",
-          "sources": []
+          "answer": "The precautionary principle suggests that when an action might cause severe harm and we lack scientific consensus, we should err on the side of caution. We kill hundreds of billions of molluscs every year, many of them boiled alive. Evidence of their sentience is ambiguous but not absent. They respond to threats, show physiological stress reactions, and may be capable of learning. Given the astronomical numbers involved and the severity of potential suffering, should we continue killing them in ways that would be unthinkable if applied to creatures whose sentience we are more certain about?",
+          "sources": [
+            {
+              "label": "Fishcount: farmed molluscs",
+              "url": "https://fishcount.org.uk/fish-count-estimates-2/numbers-of-farmed-molluscs"
+            }
+          ]
         },
         "choices": [
           {
@@ -552,8 +665,8 @@ const species: Species[] = [
           "10 grams of mussel meat"
         ]
       ],
-      "count": "700 Billion",
-      "countLabel": "Molluscs killed in 2022",
+      "count": "700 billion",
+      "countLabel": "Farmed molluscs killed in 2022",
       "question": "We don't know if you suffered. Should we have taken that risk?"
     }
   }
