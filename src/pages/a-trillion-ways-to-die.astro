@@ -1,13 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import species, { STORY_INTRO, TIMER, CREDIT, UI } from '../data/fish-story';
+import '../styles/fish-story.css';
+
+// The story's words go to the player as JSON (escaped so nothing can close the script tag).
+const storyData = JSON.stringify({ species, intro: STORY_INTRO, timer: TIMER, credit: CREDIT, ui: UI }).replace(/</g, '\\u003c');
 ---
 <Base
   title="A trillion ways to die - Jacob Warn"
   description="An interactive story-telling experiment: live as one of the trillion fish and other aquatic animals killed for food every year."
   bodyClass="trillion"
 >
-<link slot="head" rel="stylesheet" href="/a-trillion-ways-to-die/story.css">
 <main>
 <!-- component: TrillionHero -->
 <section class="trillion-hero" aria-labelledby="trillion-title">
@@ -29,31 +33,11 @@ import SiteFooter from '../components/SiteFooter.astro';
 </article>
 
 <section class="trillion-story" aria-label="The interactive story">
-  <div id="fish-story-container"><noscript><p class="wrap">The story needs JavaScript to run, I'm afraid.</p></noscript></div>
+  <div id="fish-story" aria-live="polite"><noscript><p>The story needs JavaScript to run, I'm afraid.</p></noscript></div>
+  <script type="application/json" id="fish-data" set:html={storyData}></script>
 </section>
 </main>
 <SiteFooter />
 
-<script is:inline src="/a-trillion-ways-to-die/react.production.min.js"></script>
-<script is:inline src="/a-trillion-ways-to-die/react-dom.production.min.js"></script>
-<script is:inline src="/a-trillion-ways-to-die/story.js"></script>
+<script src="../scripts/fish-story.js"></script>
 </Base>
-
-<style>
-  .trillion-hero {
-    position: relative; overflow: hidden; isolation: isolate;
-    background: var(--deep-sea, #0b2230); color: #f5f3ec;
-    min-height: 70svh; display: grid; align-items: end;
-    padding-block: 120px 56px;
-  }
-  .trillion-sea {
-    position: absolute; inset: 0; width: 100%; height: 100%;
-    object-fit: cover; opacity: .45; z-index: -1;
-  }
-  .trillion-hero h1 { margin-top: 14px; }
-  .trillion-hero .folio { color: inherit; opacity: .75; }
-  .trillion-hero .lede { color: inherit; opacity: .85; }
-  .trillion-intro { padding-block: 56px 24px; }
-  .trillion-story { padding-block: 24px 80px; }
-  @media (prefers-reduced-motion: reduce) { .trillion-sea { display: none; } }
-</style>

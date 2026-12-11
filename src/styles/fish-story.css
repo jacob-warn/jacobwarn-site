@@ -1,0 +1,128 @@
+/* 'A trillion ways to die' - the hero and the story player, in the deep sea of the homepage panel. */
+@layer components {
+  .trillion { --sea: #0b2230; --sea-2: #16394d; --foam: #ecebe4; }
+
+  /* hero */
+  .trillion-hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: radial-gradient(120% 90% at 70% 0%, var(--sea-2), var(--sea) 70%); color: var(--foam);
+    min-height: 70svh; display: grid; align-items: end; padding-block: 120px 56px;
+    --hl: rgb(117 197 119 / .5);
+  }
+  .trillion-sea { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .4; z-index: -1; }
+  .trillion-hero h1 { margin-top: 14px; font-size: clamp(3rem, 1.8rem + 5vw, 6.5rem); line-height: .95; max-width: 11ch; }
+  .trillion-hero .folio, .trillion-hero .folio span + span::before { color: inherit; }
+  .trillion-hero .folio { opacity: .75; }
+  .trillion-hero .lede { opacity: .85; margin-top: 16px; font: 500 var(--step-1)/1.3 var(--sans); }
+  .trillion-intro { padding-block: 56px 32px; }
+  @media (prefers-reduced-motion: reduce) { .trillion-sea { display: none; } }
+
+  /* the story band */
+  .trillion-story {
+    background: radial-gradient(120% 60% at 70% 0%, var(--sea-2), var(--sea) 70%); color: var(--foam);
+    padding-block: clamp(48px, 8vw, 96px); --hl: rgb(117 197 119 / .5);
+  }
+  .trillion-story a { color: #93db95; }
+  #fish-story { max-width: 760px; margin-inline: auto; padding-inline: var(--gutter); scroll-margin-top: 96px; }
+  #fish-story h2 { font: 800 var(--step-2)/1.05 var(--sans); letter-spacing: -.02em; margin-bottom: .4em; }
+  #fish-story h2:focus { outline: none; }
+  .fs-head { margin-bottom: 28px; }
+  .fs-head p { opacity: .85; font-size: var(--step-1); }
+  .fs-text { font: 400 1.1875rem/1.6 var(--serif); margin-bottom: 1em; }
+  .fs-small { font-size: var(--step-0); opacity: .9; }
+  .fs-credit { font: 500 .8125rem/1.5 var(--sans); opacity: .65; margin-top: 32px; }
+
+  /* species cards */
+  .fs-cards { list-style: none; padding: 0; display: grid; gap: 16px; }
+  @media (min-width: 640px) { .fs-cards { grid-template-columns: 1fr 1fr; } }
+  .fs-card {
+    all: unset; box-sizing: border-box; cursor: pointer; display: grid; width: 100%; height: 100%;
+    background: rgb(255 255 255 / .06); border-radius: var(--radius); overflow: hidden;
+    transition: transform 250ms var(--ease), background 250ms var(--ease);
+  }
+  .fs-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .fs-card-text { display: grid; gap: 6px; padding: 18px 20px 22px; }
+  .fs-kind { font: 600 .8125rem/1.4 var(--sans); opacity: .7; }
+  .fs-name { font: 800 1.75rem/1.1 var(--sans); letter-spacing: -.01em; }
+  .fs-teaser { font: italic 400 1.0625rem/1.5 var(--serif); opacity: .88; }
+  .fs-card:hover, .fs-card:focus-visible { background: rgb(255 255 255 / .11); transform: translateY(-3px); }
+  .fs-card:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  .fs-card:hover .hl, .fs-card:focus-visible .hl { background-size: 100% 58% !important; } /* .hl lives in the later utilities layer */
+
+  /* progress bar along the top of the story */
+  .fs-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 24px; }
+  .fs-bar .folio, .fs-bar .folio span + span::before { color: inherit; }
+  .fs-bar .folio { opacity: .75; }
+  .fs-steps { list-style: none; padding: 0; display: flex; gap: 6px; }
+  .fs-steps li { width: 26px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .2); }
+  .fs-steps li.on { background: var(--green); }
+  .fs-again { all: unset; cursor: pointer; margin-left: auto; font: 600 .8125rem/1.4 var(--sans); opacity: .75; text-decoration: underline; text-underline-offset: 3px; }
+  .fs-again:hover, .fs-again:focus-visible { opacity: 1; }
+  .fs-again:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+  .fs-scene { margin: 0 0 28px; border-radius: var(--radius); overflow: hidden; background: rgb(255 255 255 / .06); }
+  .fs-scene img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fs-scene img { animation: fs-drift 18s var(--ease) both; }
+    @keyframes fs-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+  }
+
+  .fs-latin { font: italic 400 var(--step-1)/1.3 var(--serif); opacity: .8; margin-bottom: 24px; }
+  .fs-about { display: grid; gap: 14px; margin-bottom: 24px; }
+  .fs-about div { display: grid; gap: 2px; }
+  .fs-about dt { font: 600 .8125rem/1.4 var(--sans); opacity: .7; }
+  .fs-about dd { margin: 0; font: 400 var(--step-0)/1.5 var(--serif); }
+  .fs-note { font: 500 var(--step-0)/1.5 var(--sans); border-left: 3px solid var(--green); padding: 4px 0 4px 16px; margin-block: 28px; }
+
+  /* fact box */
+  .fs-fact { background: rgb(255 255 255 / .07); border-radius: var(--radius); margin-block: 28px; }
+  .fs-fact summary {
+    cursor: pointer; list-style: none; padding: 16px 20px; font: 700 1rem/1.35 var(--sans);
+    display: flex; gap: 12px; align-items: baseline;
+  }
+  .fs-fact summary::-webkit-details-marker { display: none; }
+  .fs-fact summary::before { content: "+"; font-weight: 800; color: var(--green); width: 1ch; flex: none; }
+  .fs-fact[open] summary::before { content: "−"; }
+  .fs-fact summary:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: var(--radius); }
+  .fs-fact > p { padding: 0 20px 0 calc(20px + 1ch + 12px); margin-bottom: 1em; font: 400 1.0625rem/1.6 var(--serif); }
+  .fs-sources { font: 500 .8125rem/1.5 var(--sans) !important; opacity: .8; padding-bottom: 18px !important; margin: 0 !important; }
+
+  /* choices */
+  .fs-choices { display: grid; gap: 12px; margin-top: 32px; }
+  .fs-ask { font: 600 .8125rem/1.4 var(--sans); opacity: .75; }
+  .fs-choice {
+    all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    background: var(--foam); color: #131513; border-radius: var(--radius); padding: 16px 20px; min-height: 56px;
+    font: 700 1.0625rem/1.3 var(--sans);
+    transition: background 200ms var(--ease), transform 200ms var(--ease);
+  }
+  .fs-choice span { transition: transform 200ms var(--ease); }
+  .fs-choice:hover, .fs-choice:focus-visible { background: var(--green); }
+  .fs-choice:hover span, .fs-choice:focus-visible span { transform: translateX(4px); }
+  .fs-choice:focus-visible { outline: 2px solid var(--foam); outline-offset: 3px; }
+
+  /* countdown */
+  .fs-timer { text-align: center; padding-block: 32px; display: grid; gap: 8px; justify-items: center; }
+  .fs-clock { font: 800 clamp(4.5rem, 3rem + 8vw, 8rem)/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .fs-timer .fs-text:focus { outline: none; }
+  .trillion-story .btn.ghost { color: var(--foam); box-shadow: inset 0 0 0 1.5px var(--foam); background: transparent; }
+  .trillion-story .btn.ghost:hover { background: var(--foam); color: #131513; }
+
+  /* summary */
+  .fs-summary dl { display: grid; margin-block: 20px 28px; }
+  .fs-summary dl div { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: 16px; padding-block: 12px; border-bottom: 1px solid rgb(255 255 255 / .14); }
+  .fs-summary dt { font: 600 .875rem/1.5 var(--sans); opacity: .7; }
+  .fs-summary dd { margin: 0; font: 500 1.0625rem/1.5 var(--sans); }
+  @media (max-width: 479px) { .fs-summary dl div { grid-template-columns: 1fr; gap: 2px; } }
+  .fs-question { font: italic 400 var(--step-1)/1.4 var(--serif); margin-bottom: 28px; }
+  .fs-count { font: 800 clamp(3rem, 2rem + 5vw, 5.5rem)/1 var(--sans); letter-spacing: -.03em; margin-top: 12px; }
+  .fs-count .hl { background-size: 100% 58% !important; }
+  .fs-count-label { font: 600 1rem/1.4 var(--sans); opacity: .8; margin-top: 8px; }
+  .fs-number { font: italic 400 var(--step-1)/1.4 var(--serif); margin-top: 20px; }
+  .fs-after { margin-top: 40px; font: 400 1.125rem/1.6 var(--serif); }
+  .fs-after h3 { font: 800 var(--step-1)/1.2 var(--sans); margin-bottom: .5em; }
+  .fs-after ul { padding-left: 1.2em; list-style: disc; display: grid; gap: .5em; margin-bottom: 1em; }
+  .fs-end-actions { display: grid; gap: 12px; margin-top: 36px; justify-items: start; }
+  .fs-end-actions .fs-choice { justify-self: stretch; }
+}
