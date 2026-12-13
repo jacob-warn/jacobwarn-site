@@ -276,10 +276,11 @@ function conversation(thread, followUp) {
 
 function runClaude(prompt) {
   // GitHub turns a secret that isn't set into an empty variable. An empty ANTHROPIC_API_KEY can
-  // stop Claude Code from using the subscription token, so drop empty ones.
+  // stop Claude Code from using the subscription token, so drop empty ones. Tokens never contain
+  // spaces, but copying one from a narrow Terminal window can paste in a line break, so strip those.
   const claudeEnv = { ...env };
   for (const k of ['ANTHROPIC_API_KEY', 'CLAUDE_CODE_OAUTH_TOKEN']) {
-    if (claudeEnv[k]) claudeEnv[k] = claudeEnv[k].trim();
+    if (claudeEnv[k]) claudeEnv[k] = claudeEnv[k].replace(/\s+/g, '');
     if (!claudeEnv[k]) delete claudeEnv[k];
   }
   if (!claudeEnv.ANTHROPIC_API_KEY && !claudeEnv.CLAUDE_CODE_OAUTH_TOKEN) {
