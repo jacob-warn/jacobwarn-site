@@ -147,6 +147,19 @@ workflow by hand from the Actions tab if you don't want to wait ten minutes.
 - The workflow runs every ten minutes, but GitHub sometimes runs it late, so allow 10-20 minutes
   for a reply, plus a couple of minutes for Cloudflare's preview.
 
+## When it goes wrong
+
+The Asana card says what happened, and the workflow log (Actions > Email change requests) gives
+a short version without any email contents.
+
+- **'Claude didn't run properly: ... Not logged in'** - the Claude token is missing, mistyped or
+  out of date. Run `claude setup-token` again and paste the new token into the
+  `CLAUDE_CODE_OAUTH_TOKEN` secret (pencil icon).
+- **'... usage limit' or 'rate limit'** - your Claude plan's limit was hit. Try again later.
+- **Gmail sign-in failed** - the refresh token has been revoked or expired. Redo step 3.5.
+
+After fixing, just send the request again.
+
 ## For Circular Design clients, later
 
 What would change if this becomes a service:
