@@ -17,6 +17,7 @@ export type Post = {
   credit?: string;
   leads?: string[];
   url: string;
+  link?: string;
 };
 
 export const postUrl = (slug: string) => `/writing/${slug}/`;
@@ -28,7 +29,7 @@ export async function getPosts(): Promise<Post[]> {
   const local: Post[] = entries.map(({ id, data }) => ({
     ...data,
     slug: id,
-    url: postUrl(id),
+    url: data.link ?? postUrl(id),
   }));
   cache = local.sort((a, b) => b.date.getTime() - a.date.getTime());
   return cache;

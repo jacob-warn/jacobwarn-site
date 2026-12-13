@@ -8,6 +8,7 @@ excerpt: "This week, I'm sharing a small side project I've been working on: an i
 lang: "en"
 cover: "/media/2025/12/anchoveta-2.jpg"
 featured: true
+link: "/a-trillion-ways-to-die/"
 ---
 
 This week, I'm sharing a small side project I've been working on: an interactive experience that I hope will change how you think about the animals we eat from the sea.
