@@ -1,0 +1,62 @@
+# The email robot: change requests sent to hello@jacobwarn.com become pull requests with a
+# Cloudflare preview, the preview link goes back by email, and a 'Publish' reply merges it.
+# How it works and how to set it up: tools/change-requests/README.md
+#
+# Off until the repository variable EMAIL_CHANGES is set to 'on'
+# (Settings > Secrets and variables > Actions > Variables).
+name: Email change requests
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'  # every ten minutes (GitHub sometimes runs these a little late)
+  workflow_dispatch:         # or run it by hand from the Actions tab
+
+permissions:
+  contents: write       # push the change branch, merge on 'Publish'
+  pull-requests: write  # open, update and close pull requests
+  issues: write         # labels and comments on those pull requests
+  checks: read          # see when Cloudflare's live build has finished
+
+concurrency:
+  group: email-changes
+  cancel-in-progress: false
+
+env:
+  INBOX_ADDRESS: ${{ vars.INBOX_ADDRESS || 'hello@jacobwarn.com' }}
+  ALLOWED_SENDERS: ${{ secrets.ALLOWED_SENDERS }}
+  GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+  GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+  GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+
+jobs:
+  inbox:
+    if: ${{ vars.EMAIL_CHANGES == 'on' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      # Quick look first, so most runs finish in seconds without installing anything.
+      - name: Anything new in the inbox?
+        id: check
+        run: node tools/change-requests/run.mjs --check
+
+      - name: Install the site and Claude Code
+        if: steps.check.outputs.found == 'true'
+        run: |
+          npm ci
+          npm install -g @anthropic-ai/claude-code
+
+      - name: Deal with the emails
+        if: steps.check.outputs.found == 'true'
+        run: node tools/change-requests/run.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

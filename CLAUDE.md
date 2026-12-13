@@ -60,13 +60,14 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - 'A trillion ways to die': the words (and every fact's sources) are in `src/data/fish-story.ts`; `src/scripts/fish-story.js` plays them full-screen over `src/pages/a-trillion-ways-to-die.astro`; styles in `src/styles/fish-story.css`. Pictures in `public/media/2025/12/`.
 - `tools/import-substack.mjs` and `.github/workflows/substack.yml` - check Substack hourly and open a pull request for new posts.
 - `tools/check-links.mjs` - the link check (`npm test` runs build and link check).
+- `tools/change-requests/` and `.github/workflows/email-changes.yml` - the email robot (trial): emails to hello@jacobwarn.com from allowed senders become pull requests with a preview link emailed back; a 'Publish' reply merges. `brief.md` there is what Claude is told; `README.md` has the set-up. Off unless the repository variable `EMAIL_CHANGES` is `on`.
 
 ## How changes are made
 
 - Never commit straight to `main`. Every change: new branch, pull request, Cloudflare preview URL, Jacob approves, squash-merge.
 - Content changes should only touch content and media folders. Keep design and content changes in separate pull requests.
 - Run the build and a link check before opening a pull request.
-- Long-term goal: Jacob (and later clients) email a change request, an agent makes it as a pull request, a preview link comes back by email, and it goes live only after approval.
+- Long-term goal: Jacob (and later clients) email a change request, an agent makes it as a pull request, a preview link comes back by email, and it goes live only after approval. The trial version of this is the email robot (see above); its 'Publish' reply counts as Jacob's approval.
 
 ## Migration from WordPress
 
