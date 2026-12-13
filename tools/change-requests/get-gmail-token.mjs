@@ -2,7 +2,7 @@
 //
 //   node tools/change-requests/get-gmail-token.mjs YOUR_CLIENT_ID YOUR_CLIENT_SECRET
 //
-// It opens a sign-in link; sign in as the account that receives hello@jacobwarn.com and allow
+// It opens a sign-in link; sign in as the support@circulardesign.io account and allow
 // access. The refresh token is printed here - paste it straight into the GITHUB secret
 // GMAIL_REFRESH_TOKEN and nowhere else. The OAuth client must be a 'Desktop app' client.
 import { createServer } from 'node:http';
@@ -39,5 +39,5 @@ server.listen(0, '127.0.0.1', () => {
     access_type: 'offline',
     prompt: 'consent',
   });
-  console.log(`Open this link in your browser and sign in as the account that gets hello@ mail:\n\n${auth}\n`);
+  console.log(`Open this link in your browser and sign in as the support@circulardesign.io account:\n\n${auth}\n`);
 });

@@ -1,11 +1,12 @@
 # The email robot
 
-Email a change to hello@jacobwarn.com and a robot makes it, sends back a preview link, and puts
-it live when you reply 'Publish'. A trial run for Circular Design's charity clients.
+Email a change to support@circulardesign.io and a robot makes it, sends back a preview link, and
+puts it live when you reply 'Publish'. Every request is logged in Asana. A trial run, on
+jacobwarn.com, for Circular Design's charity clients.
 
 ## What happens
 
-1. You email hello@jacobwarn.com from an allowed address: 'Please add Gaza Food Project to the
+1. You email support@circulardesign.io from an allowed address: 'Please add Gaza Food Project to the
    list on my About page'.
 2. Every ten minutes, the 'Email change requests' workflow checks the inbox. It ignores anyone
    not on the allowed list, and anything that fails Gmail's sender checks (so nobody can pretend
@@ -22,7 +23,21 @@ it live when you reply 'Publish'. A trial run for Circular Design's charity clie
    - **'Cancel'** - the pull request is closed. Nothing goes live.
 
 Emails it handles get the Gmail label 'Website robot/Done'. Anything it won't or can't do gets
-'Website robot/Needs Jacob', with a polite reply saying so.
+'Website robot/Needs a human', with a polite reply saying so.
+
+## The Asana log
+
+Every request becomes a task in the Asana project
+[Website change requests](https://app.asana.com/1/1205994337378048/project/1221442361821069)
+(Circular Design team, board view). The task holds the first email; each later email, each robot
+reply and each step (pull request, preview link, merge) is added as a comment. The task moves
+along the board as it goes:
+
+New > Question asked > Preview sent > Live (or Cancelled, or Needs a human)
+
+Live and Cancelled tasks are marked complete. Asana is only a record: if it's down, the robot
+carries on and notes it in the workflow log. The Asana project is private, so unlike the public
+logs it holds the full emails, names and addresses.
 
 ## Safety rails
 
@@ -38,19 +53,16 @@ Emails it handles get the Gmail label 'Website robot/Done'. Anything it won't or
 
 ## Setting it up (about 30 minutes, once)
 
-### 1. Decide which mailbox gets hello@ mail
+### 1. The mailbox
 
-The robot reads whichever Google Workspace account receives hello@ mail, but only touches
-messages sent to hello@ by allowed senders.
-
-- If hello@ is an alias of your own account, the robot reads your mailbox (filtered as above)
-  and replies as hello@. Check that hello@ is in Gmail's Settings > Accounts > 'Send mail as'.
-- If you'd rather keep it out of your own mailbox, make hello@ its own Workspace user.
-- A Google Group won't work: the Gmail API can't read groups.
+The robot reads support@circulardesign.io, which should be its own user in Circular Design's
+Google Workspace (a Google Group won't work: the Gmail API can't read groups). It only touches
+messages from allowed senders, so the inbox can still be used by people too.
 
 ### 2. Let the robot into Gmail
 
-In [Google Cloud console](https://console.cloud.google.com/), signed in as a Workspace admin:
+In [Google Cloud console](https://console.cloud.google.com/), signed in as a Circular Design
+Workspace admin:
 
 1. Create a project, e.g. 'jacobwarn-site robot'.
 2. APIs & Services > Library > enable the **Gmail API**.
@@ -62,14 +74,20 @@ In [Google Cloud console](https://console.cloud.google.com/), signed in as a Wor
    node tools/change-requests/get-gmail-token.mjs CLIENT_ID CLIENT_SECRET
    ```
 
-   Open the link, sign in as the account from step 1, allow access. It prints a refresh token.
+   Open the link, sign in as support@circulardesign.io, allow access. It prints a refresh token.
 
 ### 3. Get an Anthropic API key
 
 At [console.anthropic.com](https://console.anthropic.com/), create a key just for this, and set a
 monthly spend limit on the workspace (£10 is plenty for a trial).
 
-### 4. Give GitHub the secrets
+### 4. Get an Asana token
+
+In Asana: your profile picture > Settings > Apps > Developer apps (or 'Manage developer apps') >
+Create new token. Call it 'Website robot'. It acts as you, so the robot's comments appear under
+your name. (Later, a separate Asana user for the robot would make that clearer.)
+
+### 5. Give GitHub the secrets
 
 Repository > Settings > Secrets and variables > Actions.
 
@@ -81,6 +99,7 @@ Secrets:
 | `GMAIL_CLIENT_ID` | from step 2 |
 | `GMAIL_CLIENT_SECRET` | from step 2 |
 | `GMAIL_REFRESH_TOKEN` | from step 2 |
+| `ASANA_TOKEN` | from step 4 |
 | `ALLOWED_SENDERS` | addresses allowed to ask for changes, separated by commas |
 
 Variables:
@@ -88,15 +107,16 @@ Variables:
 | Name | What |
 | --- | --- |
 | `EMAIL_CHANGES` | `on` to switch the robot on; anything else switches it off |
-| `INBOX_ADDRESS` | optional, defaults to `hello@jacobwarn.com` |
+| `INBOX_ADDRESS` | optional, defaults to `support@circulardesign.io` |
+| `ASANA_PROJECT_ID` | optional, defaults to the 'Website change requests' project |
 | `CLAUDE_MODEL` | optional, defaults to `claude-sonnet-5-5` |
 
 Also check Settings > Actions > General > 'Allow GitHub Actions to create and approve pull
 requests' is ticked (the Substack workflow already needs it).
 
-### 5. Try it
+### 6. Try it
 
-Email hello@jacobwarn.com from an allowed address with a small, harmless change. Run the
+Email support@circulardesign.io from an allowed address with a small, harmless change. Run the
 workflow by hand from the Actions tab if you don't want to wait ten minutes.
 
 ## Things to know
@@ -111,8 +131,9 @@ workflow by hand from the Actions tab if you don't want to wait ten minutes.
 
 What would change if this becomes a service:
 
-- **One robot, many sites.** A small config per client (repository, inbox, allowed senders)
-  instead of one workflow per repository.
+- **One robot, many sites.** One support inbox and one Asana board for everyone, with a small
+  config per client (repository, site address, allowed senders) instead of one workflow per
+  repository. Task names already start with the site, e.g. '[jacobwarn.com] New photo'.
 - **Instant, not every ten minutes.** Cloudflare Email Routing on a subdomain (e.g.
   `changes@clientname.circulardesign.org.uk`) can hand each email to a Worker the moment it
   arrives, which starts the job. That also saves the Actions minutes all that checking would use on private repositories.

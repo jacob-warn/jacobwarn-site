@@ -1,5 +1,6 @@
-# The email robot: change requests sent to hello@jacobwarn.com become pull requests with a
+# The email robot: change requests sent to support@circulardesign.io become pull requests with a
 # Cloudflare preview, the preview link goes back by email, and a 'Publish' reply merges it.
+# Each request is logged in Asana ('Website change requests', in the Circular Design team).
 # How it works and how to set it up: tools/change-requests/README.md
 #
 # Off until the repository variable EMAIL_CHANGES is set to 'on'
@@ -22,7 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  INBOX_ADDRESS: ${{ vars.INBOX_ADDRESS || 'hello@jacobwarn.com' }}
+  INBOX_ADDRESS: ${{ vars.INBOX_ADDRESS || 'support@circulardesign.io' }}
+  SITE_URL: https://jacobwarn.com/
   ALLOWED_SENDERS: ${{ secrets.ALLOWED_SENDERS }}
   GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
   GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
@@ -59,4 +61,6 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          ASANA_TOKEN: ${{ secrets.ASANA_TOKEN }}
+          ASANA_PROJECT_ID: ${{ vars.ASANA_PROJECT_ID || '1221442361821069' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,4 +1,4 @@
-// The email robot. Checks the change-request inbox (hello@jacobwarn.com) and, for each new email
+// The email robot. Checks the change-request inbox (support@circulardesign.io) and, for each new email
 // from someone on the allowed list:
 //
 //   - a new request          -> Claude makes the change (or asks a question), the site is built and
@@ -9,7 +9,9 @@
 //   - a reply saying Cancel  -> the pull request is closed
 //
 // Nothing goes live without a 'Publish' reply from an allowed sender. Mail from anyone else is
-// left untouched, so hello@ still works as a normal inbox.
+// left untouched, so the inbox still works as a normal one.
+//
+// Every request is also logged in Asana (asana.mjs), if it's set up.
 //
 // The repository is public, and so are its Actions logs: this script never prints email
 // addresses or what an email says. Only thread IDs, counts and outcomes.
@@ -23,11 +25,15 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
 import * as gh from './github.mjs';
 import { connect, authentic } from './gmail.mjs';
+import * as asana from './asana.mjs';
 
 const env = process.env;
-const INBOX = (env.INBOX_ADDRESS || 'hello@jacobwarn.com').toLowerCase();
+const INBOX = (env.INBOX_ADDRESS || 'support@circulardesign.io').toLowerCase();
 const INBOX_DOMAIN = INBOX.split('@')[1];
-const FROM = `Jacob's website robot <${INBOX}>`;
+const SITE_URL = env.SITE_URL || 'https://jacobwarn.com/';
+const SITE = new URL(SITE_URL).host;
+const ROBOT = env.ROBOT_NAME || 'Circular Design website robot';
+const FROM = `${ROBOT} <${INBOX}>`;
 const ALLOWED = (env.ALLOWED_SENDERS || '').split(/[\s,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
 const MODEL = env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 const MAX_THREADS = 5; // per run, to keep a flood of email from running up a bill
@@ -36,9 +42,9 @@ const ROOT = new URL('../..', import.meta.url).pathname;
 const BRIEF = readFileSync(new URL('./brief.md', import.meta.url), 'utf8');
 
 const LABEL_DONE = 'Website robot/Done';
-const LABEL_HELP = 'Website robot/Needs Jacob';
+const LABEL_HELP = 'Website robot/Needs a human';
 
-const SIGNATURE = `\n\n- Jacob's website robot\n(I'm an AI helper, so if I've got the wrong end of the stick, just say.)`;
+const SIGNATURE = `\n\n- ${ROBOT}\n(I'm an AI helper, so if I've got the wrong end of the stick, just say.)`;
 
 const QUERY = `{to:${INBOX} cc:${INBOX} deliveredto:${INBOX}} is:unread -from:${INBOX} newer_than:14d`;
 
@@ -75,7 +81,17 @@ if (process.argv.includes('--check')) {
 const done = await gmail.labelId(LABEL_DONE);
 const help = await gmail.labelId(LABEL_HELP);
 
-git('config', 'user.name', "Jacob's website robot");
+git('config', 'user.name', ROBOT);
+
+const board = asana.connect({ token: env.ASANA_TOKEN, project: env.ASANA_PROJECT_ID });
+if (!board) log('Asana not set up (ASANA_TOKEN, ASANA_PROJECT_ID), so requests are not being logged there.');
+let task = null; // the Asana task for the thread being handled
+
+/** Asana is only a record: never let it stop the robot. */
+async function record(fn) {
+  if (!board || !task) return;
+  try { await fn(board, task); } catch (e) { log(`  Asana: ${e.message}`); }
+}
 git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com');
 
 let handled = 0;
@@ -88,20 +104,41 @@ for (const id of threadIds) {
   const latest = fresh.at(-1);
   const markAll = labelId => Promise.all(fresh.map(m => gmail.modify(m.id, { add: [labelId], remove: ['UNREAD'] })));
 
+  // Log the request in Asana: a task for the thread (made on its first email), and each new email as a comment.
+  task = null;
+  if (board) {
+    const first = thread.messages.find(m => m.fromAddress !== INBOX) || latest;
+    try {
+      task = await board.ticket(id, {
+        name: `[${SITE}] ${first.subject || first.text.slice(0, 60) || 'Change request'}`,
+        notes: `From: ${first.from}\nSite: ${SITE_URL}\nReceived: ${first.date.toISOString().slice(0, 16).replace('T', ' ')} UTC\n\n${first.text}`,
+      });
+    } catch (e) { log(`  Asana: ${e.message}`); }
+    for (const m of fresh.filter(m => m !== first)) {
+      await record((b, t) => b.comment(t, `Email from ${m.from}:\n\n${m.text}${m.attachments.length ? `\n\nAttachments: ${m.attachments.join(', ')}` : ''}`));
+    }
+  }
+
   if (!fresh.every(m => authentic(m, INBOX_DOMAIN))) {
-    log(`Thread ${id}: sender check failed, labelled for Jacob, no reply sent.`);
+    log(`Thread ${id}: sender check failed, labelled for a human, no reply sent.`);
+    await record(async (b, t) => { await b.comment(t, 'Robot: this email failed the sender check (it may not really be from that address), so no reply was sent.'); await b.move(t, 'Needs a human'); });
     await markAll(help);
     continue;
   }
 
   try {
-    const outcome = await handle(thread, latest);
-    log(`Thread ${id}: ${outcome}`);
-    await markAll(outcome.startsWith('needs Jacob') ? help : done);
+    const result = await handle(thread, latest);
+    log(`Thread ${id}: ${result.outcome}`);
+    await record(async (b, t) => {
+      await b.comment(t, `Robot: ${result.note || result.outcome}`);
+      await b.move(t, result.section, { done: result.section === 'Live' || result.section === 'Cancelled' });
+    });
+    await markAll(result.section === 'Needs a human' ? help : done);
   } catch (err) {
     log(`Thread ${id}: went wrong - ${err.message}`);
     reset();
     await send(latest, `Hi${firstName(latest)},\n\nSorry - something went wrong on my side while working on this, and I've flagged it for Jacob to look at by hand. No changes have gone live.`).catch(e => log(`  and the apology failed too: ${e.message}`));
+    await record(async (b, t) => { await b.comment(t, `Robot: something went wrong - ${err.message}`); await b.move(t, 'Needs a human'); });
     await markAll(help);
   }
 }
@@ -120,16 +157,18 @@ async function handle(thread, latest) {
     await send(latest, `Hi${firstName(latest)},\n\nLovely - that's on its way to the live site now.`);
     const live = merged ? await gh.waitForLive(merged) : false;
     await send(latest, live
-      ? `It's live: https://${INBOX_DOMAIN}/ (you may need to refresh, or give it a minute).`
+      ? `It's live: ${SITE_URL} (you may need to refresh, or give it a minute).`
       : `It's taking longer than usual to go live, so I've asked Jacob to check on it.`);
-    return live ? `published #${pr.number}` : `needs Jacob: merged #${pr.number} but no live build seen`;
+    return live
+      ? { outcome: `published #${pr.number}`, section: 'Live', note: `published - ${pr.html_url} merged and live on ${SITE_URL}` }
+      : { outcome: `merged #${pr.number} but no live build seen`, section: 'Needs a human', note: `merged ${pr.html_url}, but Cloudflare's live build didn't finish in time - check it.` };
   }
 
   if (pr && isCancel(said)) {
     await gh.close(pr.number);
     await gh.deleteBranch(branch);
     await send(latest, `Hi${firstName(latest)},\n\nNo problem - I've scrapped that change. The live site hasn't been touched.`);
-    return `cancelled #${pr.number}`;
+    return { outcome: `cancelled #${pr.number}`, section: 'Cancelled', note: `cancelled - closed ${pr.html_url}` };
   }
 
   // Make (more) changes: on top of the open pull request, or fresh from main.
@@ -145,7 +184,9 @@ async function handle(thread, latest) {
     let text = result.reply;
     if (pr && result.status === 'question') text += `\n\nThe last preview is still here in the meantime: ${await previewOf(pr)}`;
     await send(latest, text);
-    return result.status === 'question' ? 'asked a question' : 'needs Jacob: passed on by Claude';
+    return result.status === 'question'
+      ? { outcome: 'asked a question', section: 'Question asked' }
+      : { outcome: 'passed on by Claude', section: 'Needs a human', note: 'passed this on - Claude decided it needs a human.' };
   }
 
   git('add', '-A');
@@ -153,14 +194,14 @@ async function handle(thread, latest) {
   if (!changed.length) {
     reset();
     await send(latest, result.reply + (pr ? `\n\nThe preview is here: ${await previewOf(pr)}` : ''));
-    return 'nothing to change';
+    return { outcome: 'nothing to change', section: pr ? 'Preview sent' : 'Needs a human', note: 'Claude found nothing to change.' };
   }
   const outside = changed.filter(f => !EDITABLE.some(p => f.startsWith(p)));
   if (outside.length) {
     log(`  Claude touched files outside src/ and public/ (${outside.length}); throwing it all away.`);
     reset();
     await send(latest, `Hi${firstName(latest)},\n\nThis one needs a human touch, so I've passed it to Jacob. Nothing has changed on the site.`);
-    return 'needs Jacob: changes outside the allowed folders';
+    return { outcome: 'changes outside the allowed folders', section: 'Needs a human', note: `Claude tried to change files outside src/ and public/ (${outside.join(', ')}), so it was all thrown away.` };
   }
 
   // The same checks a person runs before opening a pull request.
@@ -169,7 +210,7 @@ async function handle(thread, latest) {
     log('  npm test failed:\n' + (test.stdout + test.stderr).split('\n').slice(-25).join('\n'));
     reset();
     await send(latest, `Hi${firstName(latest)},\n\nI tried, but my version broke the site's checks, so I've binned it and passed it to Jacob instead. Nothing has changed on the site.`);
-    return 'needs Jacob: build or link check failed';
+    return { outcome: 'build or link check failed', section: 'Needs a human', note: 'the change broke the build or link check, so it was thrown away. The end of the output:\n\n' + (test.stdout + test.stderr).split('\n').slice(-25).join('\n') };
   }
 
   git('commit', '-q', '-m', `${result.title}\n\nRequested by email to the website robot.`);
@@ -177,6 +218,7 @@ async function handle(thread, latest) {
   const sha = git('rev-parse', 'HEAD');
 
   let number = pr?.number;
+  let prUrl = pr?.html_url;
   if (!number) {
     const created = await gh.createPR({
       title: result.title,
@@ -184,6 +226,7 @@ async function handle(thread, latest) {
       body: `${result.summary}\n\nRequested by email to the website robot. The preview link goes back by email, and replying 'Publish' merges this. Jacob can also merge or close it here as normal.\n\n---\n_Opened by the 'Email change requests' workflow._`,
     });
     number = created.number;
+    prUrl = created.html_url;
     await gh.label(number, ['email-request']).catch(() => {});
   } else {
     await gh.comment(number, `Updated after a reply by email: ${result.summary}\n\n---\n_Generated by the 'Email change requests' workflow._`).catch(() => {});
@@ -191,7 +234,11 @@ async function handle(thread, latest) {
 
   const url = await gh.waitForPreview(number, sha);
   await send(latest, `${result.reply}\n\nHave a look here: ${url}\n(It's a preview copy of the site - the real one hasn't changed yet.)\n\nIf you're happy, reply with the word 'Publish' and it'll go live. If you'd like anything different, just reply and say what. Or reply 'Cancel' to scrap it.`);
-  return `${pr ? 'updated' : 'opened'} #${number}`;
+  return {
+    outcome: `${pr ? 'updated' : 'opened'} #${number}`,
+    section: 'Preview sent',
+    note: `${pr ? 'updated' : 'opened'} ${prUrl}\nWhat changed: ${result.summary}\nPreview: ${url}`,
+  };
 }
 
 // ---------- Claude ----------
@@ -199,7 +246,7 @@ async function handle(thread, latest) {
 function conversation(thread, followUp) {
   const parts = thread.messages.map((m, i) => {
     const robot = m.fromAddress === INBOX;
-    const text = robot ? m.text.split("\n- Jacob's website robot")[0] : m.text;
+    const text = robot ? m.text.split(`\n- ${ROBOT}`)[0] : m.text;
     return [
       `Email ${i + 1} - from ${robot ? 'you (the robot)' : 'the sender'} - ${m.date.toISOString().slice(0, 16).replace('T', ' ')}`,
       i === 0 ? `Subject: ${m.subject}` : null,
@@ -209,7 +256,7 @@ function conversation(thread, followUp) {
   });
   const name = thread.messages.find(m => m.fromAddress !== INBOX)?.from.replace(/<.*>/, '').replace(/"/g, '').trim();
   return [
-    `Today is ${new Date().toISOString().slice(0, 10)}.`,
+    `Today is ${new Date().toISOString().slice(0, 10)}. The website is ${SITE_URL}`,
     followUp
       ? 'This is a reply on a request you have already worked on. Your earlier changes are already on this branch - build on them.'
       : 'This is a new request. The branch is a fresh copy of the live site.',
@@ -281,6 +328,7 @@ function firstName(msg) {
 
 async function send(replyTo, text) {
   await gmail.reply({ from: FROM, to: replyTo.fromAddress, replyTo, text: text + SIGNATURE });
+  await record((b, t) => b.comment(t, `Robot replied:\n\n${text}`));
 }
 
 function git(...args) {
