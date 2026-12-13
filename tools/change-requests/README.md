@@ -46,10 +46,20 @@ logs it holds the full emails, names and addresses.
 - Claude can only read the repository, edit `src/` and `public/`, and run the build. No web
   access, no other commands. Changes anywhere else are thrown away.
 - Nothing goes live without a 'Publish' reply from an allowed sender, after a preview.
-- Claude's spend is capped per email (`CLAUDE_BUDGET_USD`, default $2), and each run handles at
-  most five threads.
+- Each email gets a capped amount of Claude's time (`CLAUDE_BUDGET_USD`, default $2 worth), and
+  each run handles at most five threads.
 - The repository is public, so the logs never contain email addresses or what emails say. The
   pull request itself (title, summary and the change) is public, as all of this site's are.
+
+## What it costs
+
+Nothing extra. It runs on things you already have:
+
+- **GitHub Actions** - free for public repositories like this one.
+- **Claude** - your existing Claude subscription (step 3).
+- **Gmail** - the Gmail API is free. The 'Google Cloud project' in step 2 is only where Google
+  keeps the robot's sign-in details; nothing is billed.
+- **Cloudflare** previews and **Asana** - already part of the set-up.
 
 ## Setting it up (about 30 minutes, once)
 
@@ -76,10 +86,20 @@ Workspace admin:
 
    Open the link, sign in as support@circulardesign.io, allow access. It prints a refresh token.
 
-### 3. Get an Anthropic API key
+### 3. Let the robot use your Claude subscription
 
-At [console.anthropic.com](https://console.anthropic.com/), create a key just for this, and set a
-monthly spend limit on the workspace (£10 is plenty for a trial).
+The robot runs on your existing Claude plan, so there's nothing new to pay for. On your own
+computer, with Claude Code installed and signed in to your Claude account, run:
+
+```bash
+claude setup-token
+```
+
+It prints a long-lived token. That goes in the GitHub secret `CLAUDE_CODE_OAUTH_TOKEN`.
+Its use counts towards your plan's normal limits, like any other Claude Code session.
+
+(If this becomes a service for clients, a pay-as-you-go API key from console.anthropic.com is
+the more usual route: set `ANTHROPIC_API_KEY` instead, and leave the other one empty.)
 
 ### 4. Get an Asana token
 
@@ -95,7 +115,7 @@ Secrets:
 
 | Name | What |
 | --- | --- |
-| `ANTHROPIC_API_KEY` | from step 3 |
+| `CLAUDE_CODE_OAUTH_TOKEN` | from step 3 |
 | `GMAIL_CLIENT_ID` | from step 2 |
 | `GMAIL_CLIENT_SECRET` | from step 2 |
 | `GMAIL_REFRESH_TOKEN` | from step 2 |
