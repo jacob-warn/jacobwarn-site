@@ -9,7 +9,8 @@ import { readingMinutes, getPosts, longDate, isoDate } from '../../lib/posts';
 import { SITE_URL, person } from '../../lib/seo';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('posts', ({ data }) => import.meta.env.DEV || !data.draft);
+  // Posts with a `link` don't get a page of their own: readers go straight there
+  const entries = await getCollection('posts', ({ data }) => (import.meta.env.DEV || !data.draft) && !data.link);
   return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
