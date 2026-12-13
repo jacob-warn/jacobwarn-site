@@ -152,6 +152,8 @@ workflow by hand from the Actions tab if you don't want to wait ten minutes.
 The Asana card says what happened, and the workflow log (Actions > Email change requests) gives
 a short version without any email contents.
 
+- **'... contains a line break'** - shouldn't happen any more (the robot now strips line breaks
+  from the token), but it means the token was pasted across two lines.
 - **'Claude didn't run properly: ... Not logged in'** - the Claude token is missing, mistyped or
   out of date. Run `claude setup-token` again and paste the new token into the
   `CLAUDE_CODE_OAUTH_TOKEN` secret (pencil icon).
