@@ -61,6 +61,25 @@ Nothing extra. It runs on things you already have:
   keeps the robot's sign-in details; nothing is billed.
 - **Cloudflare** previews and **Asana** - already part of the set-up.
 
+### Tracking what each request costs
+
+Every time Claude works on a request, the Asana card gets a comment like
+'Claude run: $0.42 (API-equivalent), 14 turns, 2.3 min', and the top of the card keeps a running
+total: 'Claude cost so far: $0.84 over 2 runs'. A request with a question or a round of changes
+has more than one run.
+
+On a subscription you don't pay these amounts directly - they're what the same work would cost
+at Anthropic's pay-as-you-go API prices. That makes them the right number for pricing client work,
+which would normally run on an API key.
+
+For clients, the other costs to allow for:
+
+- **GitHub Actions** - free on public repositories. Client sites would be private, where the
+  ten-minute inbox check uses Actions minutes even when there's no email (roughly 4,000 short runs
+  a month per site, more than GitHub's free allowance). The fix is to start the robot only when an
+  email arrives (see 'For Circular Design clients, later').
+- **People's time** - checking the 'Needs a human' column, and the odd request the robot hands over.
+
 ## Setting it up (about 30 minutes, once)
 
 ### 1. The mailbox

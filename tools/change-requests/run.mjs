@@ -178,6 +178,11 @@ async function handle(thread, latest) {
 
   const result = runClaude(conversation(thread, Boolean(pr)));
   log(`  Claude says: ${result.status}`);
+  if (usage) {
+    log(`  cost: $${usage.usd.toFixed(2)}, turns: ${usage.turns}, ${usage.minutes.toFixed(1)} min`);
+    const u = usage;
+    await record(b => b.addCost(task, u));
+  }
 
   if (result.status === 'broken') {
     reset();
@@ -274,7 +279,11 @@ function conversation(thread, followUp) {
   ].filter(v => v !== null).join('\n');
 }
 
+/** What the last Claude run cost: API-equivalent dollars, even on a subscription. */
+let usage = null;
+
 function runClaude(prompt) {
+  usage = null;
   // GitHub turns a secret that isn't set into an empty variable. An empty ANTHROPIC_API_KEY can
   // stop Claude Code from using the subscription token, so drop empty ones. Tokens never contain
   // spaces, but copying one from a narrow Terminal window can paste in a line break, so strip those.
@@ -301,13 +310,18 @@ function runClaude(prompt) {
   // they're safe for the public log. Claude's actual answer is never logged.
   let run;
   try { run = JSON.parse(out.stdout); } catch {}
+  usage = run && typeof run.total_cost_usd === 'number' ? {
+    usd: run.total_cost_usd,
+    turns: run.num_turns,
+    minutes: (run.duration_ms || 0) / 60_000,
+    models: Object.keys(run.modelUsage || {}).join(', ') || MODEL,
+  } : null;
   if (out.error) return broken(out.error.message);
   if (run?.is_error || out.status !== 0) {
     const why = (run?.is_error && run.result) || out.stderr || out.stdout || `exit code ${out.status}`;
     return broken(`exit ${out.status}: ${why}`);
   }
   try {
-    if (run.total_cost_usd) log(`  cost: $${run.total_cost_usd.toFixed(2)}, turns: ${run.num_turns}`);
     const text = String(run.result || '');
     const answer = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
     if (!['changed', 'question', 'needs-human'].includes(answer.status) || !answer.reply) throw new Error('bad shape');

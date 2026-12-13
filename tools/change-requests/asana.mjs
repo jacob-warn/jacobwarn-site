@@ -67,6 +67,27 @@ export function connect({ token, project }) {
     comment: (task, text) =>
       call(`/tasks/${task}/stories`, { method: 'POST', body: JSON.stringify({ data: { text: text.slice(0, 60000) } }) }),
 
+    /**
+     * Note what a Claude run cost: a comment for this run, and a running total line in the task's
+     * description ('Claude cost so far: $0.84 over 3 runs') so the whole request's cost is in one place.
+     */
+    async addCost(task, { usd, turns, minutes, models }) {
+      await call(`/tasks/${task}/stories`, {
+        method: 'POST',
+        body: JSON.stringify({ data: { text: `Claude run: $${usd.toFixed(2)} (API-equivalent), ${turns} turns, ${minutes.toFixed(1)} min, ${models}` } }),
+      });
+      const { notes = '' } = await call(`/tasks/${task}?opt_fields=notes`);
+      const line = /^Claude cost so far: \$([\d.]+) over (\d+) runs?$/m;
+      const m = notes.match(line);
+      const total = (m ? Number(m[1]) : 0) + usd;
+      const runs = (m ? Number(m[2]) : 0) + 1;
+      const next = `Claude cost so far: $${total.toFixed(2)} over ${runs} run${runs === 1 ? '' : 's'}`;
+      await call(`/tasks/${task}`, {
+        method: 'PUT',
+        body: JSON.stringify({ data: { notes: m ? notes.replace(line, next) : `${next}\n\n${notes}` } }),
+      });
+    },
+
     async move(task, name, { done } = {}) {
       const gid = await section(name);
       if (gid) await call(`/sections/${gid}/addTask`, { method: 'POST', body: JSON.stringify({ data: { task } }) });
