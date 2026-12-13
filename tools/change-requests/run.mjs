@@ -179,6 +179,12 @@ async function handle(thread, latest) {
   const result = runClaude(conversation(thread, Boolean(pr)));
   log(`  Claude says: ${result.status}`);
 
+  if (result.status === 'broken') {
+    reset();
+    await send(latest, `Hi${firstName(latest)},\n\nSorry - I've hit a technical snag on my side, so I've passed this to Jacob to look at. Nothing has changed on the site.`);
+    return { outcome: 'Claude did not run properly', section: 'Needs a human', note: result.detail };
+  }
+
   if (result.status !== 'changed') {
     reset();
     let text = result.reply;
@@ -269,6 +275,17 @@ function conversation(thread, followUp) {
 }
 
 function runClaude(prompt) {
+  // GitHub turns a secret that isn't set into an empty variable. An empty ANTHROPIC_API_KEY can
+  // stop Claude Code from using the subscription token, so drop empty ones.
+  const claudeEnv = { ...env };
+  for (const k of ['ANTHROPIC_API_KEY', 'CLAUDE_CODE_OAUTH_TOKEN']) {
+    if (claudeEnv[k]) claudeEnv[k] = claudeEnv[k].trim();
+    if (!claudeEnv[k]) delete claudeEnv[k];
+  }
+  if (!claudeEnv.ANTHROPIC_API_KEY && !claudeEnv.CLAUDE_CODE_OAUTH_TOKEN) {
+    return broken('neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY is set in the GitHub secrets');
+  }
+
   const out = spawnSync('claude', [
     '-p',
     '--model', MODEL,
@@ -277,15 +294,18 @@ function runClaude(prompt) {
     '--append-system-prompt', BRIEF,
     '--allowedTools', 'Read,Glob,Grep,Edit(src/**),Write(src/**),Edit(public/**),Write(public/**),Bash(npm run build)',
     '--disallowedTools', 'WebFetch,WebSearch',
-  ], { cwd: ROOT, input: prompt, encoding: 'utf8', maxBuffer: 64 << 20, timeout: 20 * 60_000 });
+  ], { cwd: ROOT, input: prompt, encoding: 'utf8', maxBuffer: 64 << 20, timeout: 20 * 60_000, env: claudeEnv });
 
-  const fallback = {
-    status: 'needs-human',
-    reply: `Hi,\n\nI couldn't quite work this one out, so I've passed it to Jacob. Nothing has changed on the site.`,
-  };
-  if (out.status !== 0) { log(`  Claude exited with ${out.status}${out.error ? ` (${out.error.message})` : ''}`); return fallback; }
+  // Claude Code's own error messages (sign-in, limits, crashes) say nothing about the email, so
+  // they're safe for the public log. Claude's actual answer is never logged.
+  let run;
+  try { run = JSON.parse(out.stdout); } catch {}
+  if (out.error) return broken(out.error.message);
+  if (run?.is_error || out.status !== 0) {
+    const why = (run?.is_error && run.result) || out.stderr || out.stdout || `exit code ${out.status}`;
+    return broken(`exit ${out.status}: ${why}`);
+  }
   try {
-    const run = JSON.parse(out.stdout);
     if (run.total_cost_usd) log(`  cost: $${run.total_cost_usd.toFixed(2)}, turns: ${run.num_turns}`);
     const text = String(run.result || '');
     const answer = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
@@ -298,8 +318,15 @@ function runClaude(prompt) {
     };
   } catch (e) {
     log(`  Couldn't read Claude's answer (${e.message}).`);
-    return fallback;
+    // Claude ran but didn't end with the JSON it was asked for. Its words go to Asana (private) only.
+    return { ...broken(null), detail: `Claude ran but didn't answer in the expected format. What it said:\n\n${String(run?.result || '').slice(0, 4000)}` };
   }
+}
+
+/** Claude couldn't do its job for a technical reason, not a judgement about the request. */
+function broken(why) {
+  if (why) log(`  Claude didn't run properly: ${String(why).trim().split('\n').slice(-6).join(' | ').slice(0, 600)}`);
+  return { status: 'broken', detail: why ? `Claude didn't run properly: ${String(why).trim().slice(-3000)}` : '' };
 }
 
 // ---------- helpers ----------
