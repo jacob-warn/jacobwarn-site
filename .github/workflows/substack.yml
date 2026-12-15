@@ -1,11 +1,11 @@
-# Watches Jacob's Substack. When a new post appears, it's added to the site as a pull request,
+# Checks Jacob's Substack. When there's a new post, it's added to the site as a pull request,
 # Cloudflare builds a preview, and nothing goes live until Jacob approves and merges it.
+# Runs only by hand: Actions tab > 'Substack to site' > 'Run workflow'.
+# (To check automatically again, add back: schedule: - cron: '17 * * * *')
 name: Substack to site
 
 on:
-  schedule:
-    - cron: '17 * * * *'   # every hour, at 17 minutes past
-  workflow_dispatch:        # or run it by hand from the Actions tab
+  workflow_dispatch:
 
 permissions:
   contents: write
