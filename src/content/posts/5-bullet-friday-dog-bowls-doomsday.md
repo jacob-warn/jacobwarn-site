@@ -20,7 +20,7 @@ substack: "https://jacobwarn.substack.com/p/5-bullet-friday-dog-bowls-doomsday"
 
 Good morning festive friends,
 
-It's been a busy two weeks for me, diving into the world of [AI safety](https://bluedot.org/courses), learning lots, and of course getting ready for Christmas! Lots of ideas are bubbling away (some included in the 5 bullets below), as my usual it's start to start the big end-of-year planning! Anyone that knows me will know I take end of reflection pretty seriously! So, without further ado, please enjoy this fortnight's social tips, treats, talking points and tit-bits, all aimed at building a slightly better world!
+It's been a busy two weeks for me, diving into the world of [AI safety](https://bluedot.org/courses), learning lots, and of course getting ready for Christmas! Lots of ideas are bubbling away (some included in the 5 bullets below), as usual it's time to start the big end-of-year planning! Anyone that knows me will know I take end-of-year reflection pretty seriously! So, without further ado, please enjoy this fortnight's social tips, treats, talking points and tit-bits, all aimed at building a slightly better world!
 
 ## What I'm dissecting: [Europe 2031](https://europe2031.ai/)
 
@@ -46,7 +46,7 @@ I've just finished this and it's an incredible piece of work. Lyse Doucet retell
 
 🌐 **My new website is live!** A fresh look and revitalised home for the 5 Bullets!
 
-🎄 **Christmas poetry this Sunday:** join us at Nun for our Christmas Manfa poetry evening at 6pm! Come to read, or just to listen. More here.
+🎄 **Christmas poetry this Sunday:** join us at Nun for our Christmas Manfa poetry evening at 6pm! Come to read, or just to listen. More [here](https://www.instagram.com/p/DgxCujKNkT0/).
 
 ✍️ **Early readers wanted:** my book's first draft is done and I'm polishing it chapter by chapter. If you'd like to give early feedback, get in touch.
 
