@@ -11,4 +11,4 @@ export const TURNSTILE_SITE_KEY = '0x4AAAAAAGpK7BQGxnwjg_yL';
 
 /* PostHog (EU cloud) project API key, starting 'phc_'. Public by design: it can only send
    events, not read them. Leave empty to switch PostHog off. */
-export const POSTHOG_KEY = '';
+export const POSTHOG_KEY = 'phc_vTcydkEiedZE4XBfQAZajv7RAHLvwQ2XFwZjCRo4NR8Q';
