@@ -45,7 +45,7 @@ The approved design is in `prototype/` (v2). Open `prototype/index.html`. Treat 
 - Fonts are self-hosted in `public/fonts/` (woff2, latin and latin-ext), declared in `src/styles/fonts.css`.
 - Newsletter sign-up: a small Worker route (e.g. `/api/subscribe`) calling the MailerLite API. The API key goes in a Cloudflare secret, never in the repo or chat. Add Turnstile for spam.
 - Music videos: lightweight YouTube facade, not full embeds.
-- Analytics: Cloudflare Web Analytics (switched on in the dashboard, no code) plus Matomo on Jacob's own server (`src/components/Analytics.astro`, site ID 14). Both cookieless, so no cookie banner.
+- Analytics: Cloudflare Web Analytics (switched on in the dashboard, no code), Matomo on Jacob's own server (site ID 14) and PostHog (EU cloud, project 'jacobwarn.com', id 412289, key in `src/data/site.ts`), all in `src/components/Analytics.astro`. All cookieless, so no cookie banner. Claude can query PostHog through the PostHog connector.
 
 ## Where things live
 

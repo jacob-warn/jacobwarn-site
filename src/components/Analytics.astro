@@ -1,7 +1,9 @@
 ---
 /* Matomo (Jacob's own server, site ID 14), cookieless, so no consent banner is needed.
    Only runs on the live domain, so previews and local builds don't muddy the numbers.
-   Cloudflare Web Analytics is switched on in the Cloudflare dashboard and needs no code here. */
+   Cloudflare Web Analytics is switched on in the Cloudflare dashboard and needs no code here.
+   PostHog (EU cloud) runs in cookieless mode too, also on the live domain only, and loads after the
+   page is idle so it never slows it down. Its key is POSTHOG_KEY in src/data/site.ts. */
 ---
 <script is:inline>
   if (/^(www\.)?jacobwarn\.com$/.test(location.hostname)) {
@@ -17,5 +19,24 @@
       g.async = true; g.src = u + 'matomo.js';
       document.head.append(g);
     })();
+  }
+</script>
+
+<script>
+  import { POSTHOG_KEY } from '../data/site';
+
+  if (POSTHOG_KEY && /^(www\.)?jacobwarn\.com$/.test(location.hostname)) {
+    const start = () =>
+      import('posthog-js').then(({ default: posthog }) =>
+        posthog.init(POSTHOG_KEY, {
+          api_host: 'https://eu.i.posthog.com',
+          defaults: '2026-08-30',
+          cookieless_mode: 'always', // no cookies or storage, so no banner (switch it on in PostHog's project settings too)
+          person_profiles: 'identified_only',
+          disable_session_recording: true,
+        }),
+      );
+    if ('requestIdleCallback' in window) requestIdleCallback(start, { timeout: 4000 });
+    else setTimeout(start, 2000);
   }
 </script>
