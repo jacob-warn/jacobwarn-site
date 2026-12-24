@@ -5,18 +5,20 @@ date: 2026-12-24
 type: music
 year: "2026"
 tags: ["warn-family"]
-excerpt: "The tenth Warn Family Christmas Song is here, and this year we've taken on the big one: All I Want for Christmas Is You."
+excerpt: "This year, we're going big (we're already home) with Mariah Carey's 'All I Want for Christmas Is You' to celebrate the 10th anniversary of the Warn Family Christmas Song."
 lang: "en"
 ---
 
-The Warn Family Christmas Song is back! This is our tenth, and so far nobody has asked us to stop.
+This year, we're going big (we're already home) with Mariah Carey's *All I Want for Christmas Is You* to celebrate the 10th anniversary of the Warn Family Christmas Song. Join us on this musical and videographic adventure around Glendor gardens as we boogie and bounce to our version of this Christmas classic!
 
-This year we've taken on the big one: *All I Want for Christmas Is You*. It's been really fun to make, and I hope it's just as fun to watch.
+Performed and recorded by the Warn family and filmed on location at Glendor.
 
 A very Merry Christmas and Happy New Year to everyone. 🎁🎄
 
-**[TO FILL IN: who's starring, and any special guests]**
+Starring Jacob Warn, Andy Warn, Maxine Warn, Hannah Bowen-Warn and Aria Bowen-Warn.
 
-✍️ By Mariah Carey and Walter Afanasieff
+✍️ By Mariah Carey
+🎶 Arranged and performed by The Warns
+📽 Recorded and Produced by Jacob Warn
 
-**[TO FILL IN: YouTube link]**
+**[YouTube video goes here]**
