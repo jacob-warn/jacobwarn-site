@@ -22,6 +22,7 @@
 .p-sea    { --pbg: #0b2230; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
 .p-songs  { --pbg: #6e1f2b; --pfg: #f6e9e4; --hl: rgb(255 236 228 / .2); }
 .p-hello  { --pbg: #131513; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
+.p-cover  { --pbg: #131513; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
 
 /* 1. Cover */
 .p-cover .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap) clamp(24px, 5vw, 80px); align-items: center; }
