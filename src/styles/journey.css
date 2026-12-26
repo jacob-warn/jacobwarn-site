@@ -21,6 +21,7 @@
 .p-friday { --pbg: light-dark(#dcebf2, #0f1d29); --pfg: light-dark(#131513, #e6eef2); }
 .p-sea    { --pbg: #0b2230; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
 .p-songs  { --pbg: #6e1f2b; --pfg: #f6e9e4; --hl: rgb(255 236 228 / .2); }
+.p-cover  { --pbg: #131513; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
 .p-hello  { --pbg: #131513; --pfg: #ecebe4; --hl: rgb(117 197 119 / .5); }
 
 /* 1. Cover */
